@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de redesign: página inicial Lumilux</title>
+<meta name="description" content="Proposta de nova página inicial para a Lumilux Materiais Elétricos. Não é o site oficial.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<p class="notice">Proposta de redesign, não é o site oficial da Lumilux. Textos, produtos e contatos foram tirados do site atual em dezembro de 2026.</p>
+
+<header class="ts-register">
+  <nav class="menu" data-ts-menu="Menu" aria-label="Principal">
+    <a href="#conteudo" rel="home" aria-label="Lumilux, início">Lumilux</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#como-orcar">Como orçar</a>
+    <a href="#pagamento">Pagamento</a>
+    <a href="#marcas">Marcas</a>
+    <a href="#contato">Contato</a>
+    <a href="#orcamento" data-ts-keep>Orçamento <span class="count" data-count>0</span></a>
+  </nav>
+
+  <h1 class="title" id="conteudo">350 mil itens de material elétrico. Um orçamento só.</h1>
+  <p class="context">Disjuntores, cabos, automação, iluminação e mais, de 54 marcas. Monte a lista, mande para a nossa equipe e receba o orçamento. Entregamos para todo o Brasil.</p>
+
+  <div class="work">
+    <svg class="plates" viewBox="0 0 1200 400" role="img" aria-labelledby="cabo-alt">
+      <title id="cabo-alt">Desenho de um cabo de controle de cinco vias com a ponta descascada, mostrando a malha e o cobre.</title>
+      <g class="plum" fill="none" stroke="#2b1946">
+        <rect x="0" y="135" width="560" height="130" rx="10" fill="#2b1946" stroke="none"/>
+        <path d="M546 140v120" stroke="#f7f5f0" stroke-width="3"/>
+        <g stroke-width="3">
+          <path d="M572 147l-12 106M596 147l-12 106M620 147l-12 106M644 147l-12 106M656 170l-9 83"/>
+          <path d="M560 147h90M560 253h90"/>
+        </g>
+        <g stroke-width="17">
+          <path d="M650 164C800 164 830 70 1000 70"/>
+          <path d="M650 182C800 182 830 138 1000 138"/>
+          <path d="M650 200C800 200 830 205 1000 205"/>
+          <path d="M650 218C800 218 830 272 1000 272"/>
+          <path d="M650 236C800 236 830 340 1000 340"/>
+        </g>
+        <g stroke="#f7f5f0" stroke-width="2">
+          <path d="M988 61v18M988 129v18M988 196v18M988 263v18M988 331v18"/>
+        </g>
+      </g>
+      <g class="amber" stroke="#f2a20c" fill="none">
+        <rect x="560" y="147" width="90" height="106" fill="#f2a20c" stroke="none"/>
+        <g stroke-width="8" stroke-linecap="round">
+          <path d="M1004 70h104M1004 138h104M1004 205h104M1004 272h104M1004 340h104"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="action">
+    <form class="search" action="https://www.lumilux.com.br/buscar" method="get" role="search">
+      <label for="q">Busque por nome ou código do fabricante</label>
+      <input id="q" name="q" type="search" placeholder="Ex.: LV431852 ou cabo 5 x 4 mm²" autocomplete="off" spellcheck="false">
+      <button class="ts-button" type="submit">Buscar</button>
+      <p class="hint">Atendimento de segunda a sexta, das 8h às 18h, pelo (11) 5091-2400.</p>
+    </form>
+  </div>
+</header>
+
+<main class="ts-flow">
+
+  <section class="piece-2" id="como-orcar" aria-labelledby="h-como">
+    <h2 class="heading" id="h-como">Você monta a lista. A gente responde com o orçamento.</h2>
+    <div class="work">
+      <div class="sheet">
+        <p class="sheet-head">Exemplo de orçamento <span>4 itens</span></p>
+        <table>
+          <thead><tr><th scope="col">Produto</th><th scope="col">Código</th><th scope="col" class="brand-col">Marca</th><th scope="col" class="qty">Qtd.</th></tr></thead>
+          <tbody>
+            <tr><td>Disjuntor NSX250N TM160D tetrapolar</td><td class="code">LV431852</td><td class="brand-col">Schneider</td><td class="qty">2</td></tr>
+            <tr><td>Inversor de frequência CFW500</td><td class="code">14978553</td><td class="brand-col">WEG</td><td class="qty">1</td></tr>
+            <tr><td>Cabo de controle 1000 V blindado 5 × 4 mm²</td><td class="code">—</td><td class="brand-col">Induscabos</td><td class="qty">120 m</td></tr>
+            <tr><td>Conector de derivação perfurante</td><td class="code">CDP-6</td><td class="brand-col">Intelli</td><td class="qty">50</td></tr>
+          </tbody>
+        </table>
+        <p class="sheet-foot">Inclua os itens pelo site ou mande a sua própria lista. O orçamento chega por e-mail ou WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="piece-3">
+    <div class="work">
+      <p class="product-name">Disjuntor NSX250N TM200D Tetrapolar <mark>LV431851</mark> Schneider</p>
+    </div>
+    <p class="context">O código do fabricante faz parte do nome de cada produto. Cole o código na busca e você chega na peça exata, sem navegar por categorias.</p>
+  </div>
+
+  <section class="piece-4" id="produtos" aria-labelledby="h-produtos">
+    <h2 class="heading" id="h-produtos">Produtos por categoria</h2>
+    <div class="work">
+      <div class="explorer">
+        <ul class="cats" data-cats aria-label="Categorias"></ul>
+        <div class="panel" data-panel aria-live="polite"></div>
+      </div>
+      <noscript><p>Veja todas as categorias no <a href="https://www.lumilux.com.br/">site da Lumilux</a>.</p></noscript>
+    </div>
+    <div class="action">
+      <a class="ts-button" data-cat-link href="https://www.lumilux.com.br/categoria/20027113.html">Ver tudo em Instalação Elétrica</a>
+    </div>
+  </section>
+
+  <section class="piece-5" id="pagamento" aria-labelledby="h-pag">
+    <h2 class="pay-label" id="h-pag">Duas formas de pagar um pedido de R$ 10.000,00 (exemplo)</h2>
+    <div class="work"><p class="big-number">R$ 9.500<small>,00</small></p></div>
+    <p class="context">No PIX, 5% de desconto.</p>
+    <div class="other"><p class="big-number">12 × R$ 833<small>,33</small></p></div>
+    <p class="second">No cartão, em até 12 vezes sem juros.</p>
+  </section>
+
+  <section class="piece-6" aria-labelledby="h-limite">
+    <h2 class="heading" id="h-limite">Preço e estoque podem mudar sem aviso. O valor que vale é o do carrinho.</h2>
+    <p class="context">Os preços, prazos e promoções do site valem só para compras pela internet. As fotos são ilustrativas. Se tiver dúvida sobre um item, fale com a equipe antes de fechar o pedido.</p>
+  </section>
+
+  <section class="piece-7" id="marcas" aria-labelledby="h-marcas">
+    <div class="records">
+      <h2 class="heading" id="h-marcas">54 marcas, por categoria</h2>
+      <dl data-brands></dl>
+    </div>
+  </section>
+
+  <section class="piece-8" id="contato" aria-labelledby="h-contato">
+    <div class="work" id="orcamento">
+      <div class="mylist">
+        <h2 id="h-lista">Seu orçamento</h2>
+        <div data-mylist></div>
+      </div>
+    </div>
+    <div class="context contact">
+      <h2 class="heading" id="h-contato">Fale com a equipe</h2>
+      <p><strong>(11) 5091-2400</strong>Telefone e WhatsApp, de segunda a sexta, das 8h às 18h.</p>
+      <p><a href="mailto:contato@lumilux.com.br">contato@lumilux.com.br</a></p>
+      <p>Rua Vieira de Morais, 2110, Campo Belo, São Paulo, SP</p>
+    </div>
+    <div class="action">
+      <a class="ts-button" data-whats href="https://wa.me/551150912400" rel="noopener">Enviar lista pelo WhatsApp</a>
+      <a data-mail href="mailto:contato@lumilux.com.br">Enviar por e-mail</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>
+    <p class="brand">Lumilux</p>
+    <p>Lumilux Materiais Elétricos Ltda.</p>
+    <p>CNPJ 40.334.283/0001-22</p>
+  </div>
+  <div>
+    <p>Sobre a loja</p>
+    <ul>
+      <li><a href="https://www.lumilux.com.br/pagina/quem-somos.html">Quem somos</a></li>
+      <li><a href="https://www.lumilux.com.br/pagina/meios-de-pagamento-e-de-frete.html">Pagamento e frete</a></li>
+      <li><a href="https://www.lumilux.com.br/pagina/politica-de-trocas-e-devolucoes.html">Trocas e devoluções</a></li>
+      <li><a href="https://www.lumilux.com.br/pagina/politica-de-privacidade.html">Privacidade</a></li>
+    </ul>
+  </div>
+  <div>
+    <p>Redes</p>
+    <ul>
+      <li><a href="https://www.instagram.com/lumilux.com.br">Instagram</a></li>
+    </ul>
+    <p style="margin-top:1.5rem">Proposta de redesign. Fonte: Familjen Grotesk (SIL Open Font License).</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
