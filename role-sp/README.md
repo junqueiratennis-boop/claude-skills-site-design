@@ -1,0 +1,9 @@
+# Vingou (nome provisório): guia de rolês em São Paulo
+
+- `proposta/index.html`: apresentação para conversar com o sócio
+- `prototipo/index.html`: protótipo clicável do app
+- `DECISOES.md`: decisões em vigor; valem sobre os relatórios
+- `pesquisa/`: mercado, engenharia e segurança, locais e operação, fiscalização
+- `dados/locais.json`: 40 lugares reais, a confirmar um a um antes de publicar
+
+Os números vieram de resumos de busca. Abra cada fonte antes de mostrar a investidor.

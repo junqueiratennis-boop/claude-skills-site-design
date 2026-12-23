@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "domo-bar",
+    "nome": "Domo Bar",
+    "tipo": "listening bar",
+    "bairro": "Vila Buarque",
+    "regiao": "Centro",
+    "endereco": "Rua Major Sertório, 452",
+    "lat": -23.5462,
+    "lng": -46.649,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "vinil",
+      "intimista",
+      "drinks"
+    ],
+    "publico": [
+      "date",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar de audição com seleção em vinil, cozinha própria e projeto acústico feito para a música.",
+    "destaque_real": "Revelação do Ano, Veja São Paulo, 2023 (fonte: https://www.seudinheiro.com/2026/lifestyle/bares-de-audicao-4-enderecos-em-sao-paulo-onde-a-musica-em-alta-fidelidade-e-a-protagonista-edvl/)",
+    "fonte_url": "https://ma.to/event/guerrinha-at-domo-06-aug-2026",
+    "fonte_data": "2026-08-06",
+    "evidencia": "Evento na casa em ago/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "matiz-bar",
+    "nome": "Matiz",
+    "tipo": "listening bar",
+    "bairro": "República",
+    "regiao": "Centro",
+    "endereco": "Rua Martins Fontes, 91",
+    "lat": -23.5487,
+    "lng": -46.645,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "vinil",
+      "música",
+      "drinks"
+    ],
+    "publico": [
+      "date",
+      "conversar",
+      "sozinho"
+    ],
+    "preco": null,
+    "descricao": "Bar de som de alta qualidade que recebe DJs de vinil, pocket shows e feiras de discos.",
+    "destaque_real": null,
+    "fonte_url": "https://ma.to/venue/matizbarsp",
+    "fonte_data": "2026-07-12",
+    "evidencia": "Feira de discos listada em 12/07/2026; endereço no BaresSP",
+    "status_confirmado": true
+  },
+  {
+    "id": "coda-bar",
+    "nome": "Coda",
+    "tipo": "bar de coquetelaria",
+    "bairro": "Vila Buarque",
+    "regiao": "Centro",
+    "endereco": "Rua Barão de Tatuí, 223",
+    "lat": -23.5403,
+    "lng": -46.654,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "drinks",
+      "intimista"
+    ],
+    "publico": [
+      "date",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar de alta coquetelaria criado pelo bartender Alê D'Agostino.",
+    "destaque_real": "Bar Revelação, Veja São Paulo, 2026 (fonte: https://travel.com.br/?p=79120)",
+    "fonte_url": "https://baressp.com.br/bares/coda",
+    "fonte_data": "2026",
+    "evidencia": "Prêmio de 2026; endereço no BaresSP",
+    "status_confirmado": true
+  },
+  {
+    "id": "bar-da-dona-onca",
+    "nome": "Bar da Dona Onça",
+    "tipo": "bar e restaurante",
+    "bairro": "República",
+    "regiao": "Centro",
+    "endereco": "Avenida Ipiranga, 200 (Edifício Copan)",
+    "lat": -23.5466,
+    "lng": -46.6445,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "clássico",
+      "comida brasileira"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar",
+      "date"
+    ],
+    "preco": null,
+    "descricao": "Bar e restaurante no térreo do Copan, que completou 18 anos em 2026.",
+    "destaque_real": "Prêmio Melhores da Gastronomia 2026, da Prazeres da Mesa, categoria Restaubar (fonte: https://www.folhape.com.br/sabores/premio-melhores-da-gastronomia-2026/493400/)",
+    "fonte_url": "https://baressp.com.br/noticias/bar-da-dona-onca-atinge-a-maioridade-com-a-tradicional-festa-aguas-de-janaina-no-copan",
+    "fonte_data": "2026-03",
+    "evidencia": "Festa de aniversário em mar/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "bar-brahma-centro",
+    "nome": "Bar Brahma Centro",
+    "tipo": "bar com música ao vivo",
+    "bairro": "República",
+    "regiao": "Centro",
+    "endereco": "Avenida São João, 677",
+    "lat": -23.5427,
+    "lng": -46.6402,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "clássico",
+      "samba",
+      "MPB"
+    ],
+    "publico": [
+      "grupo grande",
+      "dançar"
+    ],
+    "preco": null,
+    "descricao": "Bar tradicional na esquina da Ipiranga com a São João, com samba e MPB ao vivo.",
+    "destaque_real": null,
+    "fonte_url": "https://www.riotimesonline.com/sao-paulo-nightlife-thursday-july-2-2026/",
+    "fonte_data": "2026-07-02",
+    "evidencia": "Programação ao vivo listada em jul/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "cortina",
+    "nome": "Cortina (ex-Cineclube Cortina)",
+    "tipo": "bar, cinema e pista",
+    "bairro": "República",
+    "regiao": "Centro",
+    "endereco": "Rua Araújo, 62",
+    "lat": -23.5457,
+    "lng": -46.6445,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "videoarte",
+      "festa",
+      "drinks"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande",
+      "date"
+    ],
+    "preco": null,
+    "descricao": "Bar com videoarte e pista no subsolo, instalado em um antigo estacionamento.",
+    "destaque_real": null,
+    "fonte_url": "https://visitesaopaulo.com/evento/gui-boratto-junior-c-e-analu-2026/",
+    "fonte_data": "2026-09-12",
+    "evidencia": "Evento na casa em set/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "cervejaria-central",
+    "nome": "Cervejaria Central",
+    "tipo": "cervejaria",
+    "bairro": "Vila Buarque",
+    "regiao": "Centro",
+    "endereco": "Rua Jesuíno Pascoal, 101",
+    "lat": -23.543,
+    "lng": -46.6508,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "cerveja artesanal",
+      "calçada",
+      "descontraído"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Brewpub com chope próprio e cozinha comandada pelo Krøzta.",
+    "destaque_real": null,
+    "fonte_url": "https://ma.to/event/calcadao-da-central-12-apr-2026",
+    "fonte_data": "2026-04-12",
+    "evidencia": "Evento na casa em abr/2026; endereço no BaresSP (dez/2025)",
+    "status_confirmado": true
+  },
+  {
+    "id": "cine-joia",
+    "nome": "Cine Joia",
+    "tipo": "casa de shows",
+    "bairro": "Liberdade",
+    "regiao": "Centro",
+    "endereco": "Praça Carlos Gomes, 82",
+    "lat": -23.553,
+    "lng": -46.6353,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "show",
+      "pista"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Casa de shows com agenda ativa de artistas nacionais e internacionais.",
+    "destaque_real": null,
+    "fonte_url": "https://songkick.com/pt/venues/1539788-cine-joia",
+    "fonte_data": "2026",
+    "evidencia": "Agenda 2026-2027 listada no Songkick",
+    "status_confirmado": true
+  },
+  {
+    "id": "al-janiah",
+    "nome": "Al Janiah",
+    "tipo": "bar e espaço cultural",
+    "bairro": "Bixiga",
+    "regiao": "Centro",
+    "endereco": "Rua Rui Barbosa, 269",
+    "lat": -23.5575,
+    "lng": -46.644,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "político",
+      "cultural",
+      "comida árabe"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar",
+      "dançar"
+    ],
+    "preco": null,
+    "descricao": "Espaço político e cultural com bar e restaurante de cozinha árabe.",
+    "destaque_real": null,
+    "fonte_url": "https://www.sympla.com.br/evento/lgc/3626299",
+    "fonte_data": "2026-12-14",
+    "evidencia": "Temporada de teatro na casa de 11/11 a 14/12/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "funilaria-bixiga",
+    "nome": "Funilaria Bixiga",
+    "tipo": "balada",
+    "bairro": "Bixiga",
+    "regiao": "Centro",
+    "endereco": "Rua Rui Barbosa, 572",
+    "lat": -23.56,
+    "lng": -46.6455,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "underground",
+      "samba",
+      "discotecagem"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Casa de festas do Bixiga, com roda de samba às segundas listada nos guias de 2026.",
+    "destaque_real": null,
+    "fonte_url": "https://ra.co/events/2432659",
+    "fonte_data": "2026-05-09",
+    "evidencia": "Festa na casa em 09/05/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "paulista-aberta",
+    "nome": "Paulista Aberta (Ruas Abertas)",
+    "tipo": "rolê gratuito de dia",
+    "bairro": "Avenida Paulista",
+    "regiao": "Centro",
+    "endereco": "Avenida Paulista, da Praça do Ciclista à Praça Oswaldo Cruz",
+    "lat": -23.5614,
+    "lng": -46.6559,
+    "coord_precisao": "rua",
+    "periodos": [
+      "manhã",
+      "tarde"
+    ],
+    "vibes": [
+      "ao ar livre",
+      "gratuito",
+      "rua"
+    ],
+    "publico": [
+      "sozinho",
+      "grupo grande",
+      "date"
+    ],
+    "preco": 0,
+    "descricao": "Avenida fechada para carros aos domingos e feriados, das 9h às 16h, salvo suspensões avisadas pela Prefeitura.",
+    "destaque_real": null,
+    "fonte_url": "https://prefeitura.sp.gov.br/web/se/w/teste-0505",
+    "fonte_data": "2026-12-01",
+    "evidencia": "Calendário oficial com datas de jan/2027; cheque suspensões",
+    "status_confirmado": true
+  },
+  {
+    "id": "minhocao",
+    "nome": "Minhocão (Parque Pres. João Goulart)",
+    "tipo": "rolê gratuito de dia",
+    "bairro": "Santa Cecília",
+    "regiao": "Centro",
+    "endereco": "Elevado Presidente João Goulart",
+    "lat": -23.54,
+    "lng": -46.649,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "manhã",
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "ao ar livre",
+      "gratuito",
+      "rua"
+    ],
+    "publico": [
+      "sozinho",
+      "grupo grande",
+      "date"
+    ],
+    "preco": 0,
+    "descricao": "Via elevada que abre para pedestres e bicicletas nos fins de semana e feriados.",
+    "destaque_real": null,
+    "fonte_url": "https://prefeitura.sp.gov.br/web/santana_tucuruvi/w/confira-o-funcionamento-dos-servi%C3%A7os-municipais-durante-o-feriado-de-12-de-outubro",
+    "fonte_data": "2026-10-08",
+    "evidencia": "Abertura no feriado de 12/10/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "blitz-haus",
+    "nome": "Blitz Haus",
+    "tipo": "balada",
+    "bairro": "Baixo Augusta",
+    "regiao": "Centro",
+    "endereco": "Rua Augusta, 657",
+    "lat": -23.5521,
+    "lng": -46.652,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "festa",
+      "pista"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Casa noturna no Baixo Augusta que recebe festas temáticas, entre elas uma noite latina.",
+    "destaque_real": null,
+    "fonte_url": "https://www.sympla.com.br/evento/rumba-haus-festa-latina/3634070",
+    "fonte_data": "2026-11-19",
+    "evidencia": "Festa na casa em 19 e 20/11/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "bar-do-netao",
+    "nome": "Bar do Netão",
+    "tipo": "bar com pista",
+    "bairro": "Baixo Augusta",
+    "regiao": "Centro",
+    "endereco": "Rua Augusta, 584",
+    "lat": -23.5515,
+    "lng": -46.6512,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "festa",
+      "pop",
+      "pista"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Bar do Baixo Augusta que recebe festas com venda de ingresso, para maiores de 18.",
+    "destaque_real": null,
+    "fonte_url": "https://shotgun.live/pt-br/events/club-scrobble-madonna-slayyyter",
+    "fonte_data": "2026-08-21",
+    "evidencia": "Festa na casa em 21/08/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "tan-tan",
+    "nome": "Tan Tan",
+    "tipo": "bar de coquetelaria",
+    "bairro": "Pinheiros",
+    "regiao": "Oeste",
+    "endereco": "Rua Fradique Coutinho, 153",
+    "lat": -23.5655,
+    "lng": -46.6843,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "drinks",
+      "cozinha asiática"
+    ],
+    "publico": [
+      "date",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar de coquetelaria e cozinha comandado por Thiago Bañares, aberto em 2015.",
+    "destaque_real": "35º no World's 50 Best Bars 2026 (fonte: https://www.seudinheiro.com/2026/lifestyle/50-best-bars-2026-sao-paulo-emplaca-dois-bares-entre-os-melhores-do-mundo-mas-brasil-ainda-tem-presenca-timida-no-ranking/) e 1º entre os bares do Prêmio Paladar 2026 (fonte: https://travel.com.br/?p=79120)",
+    "fonte_url": "https://www.seudinheiro.com/2026/lifestyle/50-best-bars-2026-sao-paulo-emplaca-dois-bares-entre-os-melhores-do-mundo-mas-brasil-ainda-tem-presenca-timida-no-ranking/",
+    "fonte_data": "2026-10",
+    "evidencia": "Ranking anunciado em 07/10/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "eximia-bar",
+    "nome": "Exímia",
+    "tipo": "bar de coquetelaria",
+    "bairro": "Itaim Bibi",
+    "regiao": "Oeste",
+    "endereco": "Rua Manuel Guedes, 369, 2º piso",
+    "lat": -23.585,
+    "lng": -46.679,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "drinks",
+      "intimista"
+    ],
+    "publico": [
+      "date",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar de coquetelaria autoral que reabriu em nova fase no Itaim Bibi em 2026.",
+    "destaque_real": "20º no World's 50 Best Bars 2026 (fonte: https://www.seudinheiro.com/2026/lifestyle/50-best-bars-2026-sao-paulo-emplaca-dois-bares-entre-os-melhores-do-mundo-mas-brasil-ainda-tem-presenca-timida-no-ranking/)",
+    "fonte_url": "https://gironews.com/food-service/eximia-bar-reabre-no-itaim-bibi-com-proposta-autoral-contemporanea/",
+    "fonte_data": "2026-10-08",
+    "evidencia": "Reabertura noticiada em 08/10/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "casa-natura-musical",
+    "nome": "Casa Natura Musical",
+    "tipo": "casa de shows",
+    "bairro": "Pinheiros",
+    "regiao": "Oeste",
+    "endereco": "Rua Artur de Azevedo, 2134",
+    "lat": -23.5655,
+    "lng": -46.6905,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "show",
+      "música brasileira"
+    ],
+    "publico": [
+      "date",
+      "grupo grande",
+      "dançar"
+    ],
+    "preco": null,
+    "descricao": "Casa de shows em Pinheiros com foco em música brasileira.",
+    "destaque_real": null,
+    "fonte_url": "https://www.baressp.com.br/eventos/moveis-coloniais-de-acaju-retorna-aos-palcos-em-show-na-casa-natura",
+    "fonte_data": "2026-09-11",
+    "evidencia": "Show na casa em set/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "clementina",
+    "nome": "Clementina",
+    "tipo": "bar de vinho",
+    "bairro": "Pinheiros",
+    "regiao": "Oeste",
+    "endereco": "Rua João Moura, 613",
+    "lat": -23.56,
+    "lng": -46.6775,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "vinho natural",
+      "descontraído"
+    ],
+    "publico": [
+      "date",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar dedicado a vinhos naturais, orgânicos e biodinâmicos.",
+    "destaque_real": null,
+    "fonte_url": "https://catracalivre.com.br/gira/clementina-som-vinho-clementina-bar-de-vinhos-sp/",
+    "fonte_data": "2026-04-25",
+    "evidencia": "Festa da casa em abr/2026; reconfirmar endereço, há menção a novo espaço no bairro",
+    "status_confirmado": true
+  },
+  {
+    "id": "o-do-borogodo",
+    "nome": "Ó do Borogodó",
+    "tipo": "samba",
+    "bairro": "Pinheiros",
+    "regiao": "Oeste",
+    "endereco": "Rua Horácio Lane, 21",
+    "endereco_confirmado": false,
+    "lat": -23.559,
+    "lng": -46.686,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "samba",
+      "choro",
+      "raiz"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Bar de samba e choro ao vivo fundado em 2001.",
+    "destaque_real": null,
+    "fonte_url": "https://www.riotimesonline.com/sao-paulo-nightlife-friday-july-24-2026/",
+    "fonte_data": "2026-07-24",
+    "evidencia": "Indicado no guia de 24/07/2026; o mesmo site traz outro endereço em fev/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "feira-benedito-calixto",
+    "nome": "Feira da Praça Benedito Calixto",
+    "tipo": "feira",
+    "bairro": "Pinheiros",
+    "regiao": "Oeste",
+    "endereco": "Praça Benedito Calixto",
+    "lat": -23.5584,
+    "lng": -46.6806,
+    "coord_precisao": "rua",
+    "periodos": [
+      "manhã",
+      "tarde"
+    ],
+    "vibes": [
+      "ao ar livre",
+      "antiguidades",
+      "chorinho"
+    ],
+    "publico": [
+      "sozinho",
+      "date",
+      "conversar"
+    ],
+    "preco": 0,
+    "descricao": "Feira de arte, antiguidades e comida aos sábados, com entrada livre.",
+    "destaque_real": null,
+    "fonte_url": "https://bushdrum.com/saopaulo/events/market",
+    "fonte_data": "2026-03-21",
+    "evidencia": "Edição de 21/03/2026 listada; confirmar horário",
+    "status_confirmado": true
+  },
+  {
+    "id": "cupping-cafe",
+    "nome": "Cupping Café",
+    "tipo": "café",
+    "bairro": "Vila Madalena",
+    "regiao": "Oeste",
+    "endereco": "Rua Wisard, 171",
+    "lat": -23.556,
+    "lng": -46.688,
+    "coord_precisao": "rua",
+    "periodos": [
+      "manhã",
+      "tarde"
+    ],
+    "vibes": [
+      "café especial",
+      "tranquilo"
+    ],
+    "publico": [
+      "sozinho",
+      "date",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Cafeteria de cafés especiais na Vila Madalena.",
+    "destaque_real": "81º no World's 100 Best Coffee Shops 2026 (fonte: https://www.riotimesonline.com/brazil-cafes-worlds-100-best-coffee-shops-rio-sao-paulo-2026/)",
+    "fonte_url": "https://www.riotimesonline.com/brazil-cafes-worlds-100-best-coffee-shops-rio-sao-paulo-2026/",
+    "fonte_data": "2026-02",
+    "evidencia": "Ranking de fev/2026; endereço no BaresSP e na Sprudge",
+    "status_confirmado": true
+  },
+  {
+    "id": "beco-do-batman",
+    "nome": "Beco do Batman",
+    "tipo": "rolê gratuito de dia",
+    "bairro": "Vila Madalena",
+    "regiao": "Oeste",
+    "endereco": "Entre as ruas Gonçalo Afonso e Medeiros de Albuquerque",
+    "lat": -23.5566,
+    "lng": -46.6866,
+    "coord_precisao": "rua",
+    "periodos": [
+      "manhã",
+      "tarde"
+    ],
+    "vibes": [
+      "arte de rua",
+      "ao ar livre",
+      "gratuito"
+    ],
+    "publico": [
+      "sozinho",
+      "date",
+      "grupo grande"
+    ],
+    "preco": 0,
+    "descricao": "Galeria de grafite a céu aberto. Obra iniciada em maio de 2026; confirmar se terminou.",
+    "destaque_real": null,
+    "fonte_url": "https://prefeitura.sp.gov.br/web/pinheiros/w/prefeitura-inicia-a-requalifica%C3%A7%C3%A3o-do-beco-do-batman",
+    "fonte_data": "2026-05",
+    "evidencia": "Obra anunciada em mai/2026; confirmar se terminou e se há trechos interditados",
+    "status_confirmado": true
+  },
+  {
+    "id": "pasquim-vila-madalena",
+    "nome": "O Pasquim Bar e Prosa",
+    "tipo": "bar com roda de samba",
+    "bairro": "Vila Madalena",
+    "regiao": "Oeste",
+    "endereco": "Rua Aspicuelta, 524",
+    "lat": -23.5568,
+    "lng": -46.6898,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "samba",
+      "feijoada",
+      "boteco"
+    ],
+    "publico": [
+      "grupo grande",
+      "dançar",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar na Aspicuelta com feijoada e samba ao vivo em datas especiais.",
+    "destaque_real": null,
+    "fonte_url": "https://baressp.com.br/eventos/o-pasquim-bar-e-prosa-promove-9a-edicao-do-tropeca-noel-com-feijoada-e-samba-ao-vivo-na-vespera-de-natal",
+    "fonte_data": "2026-12-24",
+    "evidencia": "Evento marcado para 24/12/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "d-edge",
+    "nome": "D-Edge",
+    "tipo": "balada",
+    "bairro": "Barra Funda",
+    "regiao": "Oeste",
+    "endereco": "Alameda Olga, 170",
+    "endereco_confirmado": false,
+    "lat": -23.527,
+    "lng": -46.665,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "eletrônica",
+      "pista"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Clube de música eletrônica com várias noites fixas na semana.",
+    "destaque_real": null,
+    "fonte_url": "https://de.ra.co/events/2557180",
+    "fonte_data": "2026-10-10",
+    "evidencia": "Noite no clube em out/2026; o RA usa a entrada da Av. Auro Soares de Moura Andrade, 141",
+    "status_confirmado": true
+  },
+  {
+    "id": "blue-space",
+    "nome": "Blue Space",
+    "tipo": "balada LGBTQIA+",
+    "bairro": "Barra Funda",
+    "regiao": "Oeste",
+    "endereco": "Rua Brigadeiro Galvão, 723",
+    "lat": -23.532,
+    "lng": -46.659,
+    "coord_precisao": "rua",
+    "periodos": [
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "drag",
+      "festa",
+      "pista"
+    ],
+    "publico": [
+      "LGBTQIA+",
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Casa noturna aberta em 1996 e conhecida pelos shows de drag.",
+    "destaque_real": null,
+    "fonte_url": "https://shotgun.live/pt-pt/events/teddylatina2026",
+    "fonte_data": "2026-04-30",
+    "evidencia": "Festa na casa em 30/04/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "sesc-pompeia",
+    "nome": "Sesc Pompeia (Comedoria)",
+    "tipo": "centro cultural com bar",
+    "bairro": "Pompeia",
+    "regiao": "Oeste",
+    "endereco": "Rua Clélia, 93",
+    "lat": -23.5262,
+    "lng": -46.6833,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "cultural",
+      "show"
+    ],
+    "publico": [
+      "grupo grande",
+      "sozinho",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Centro cultural com comedoria, shows e exposições, aberto também a quem não tem credencial.",
+    "destaque_real": null,
+    "fonte_url": "https://saopauloparacriancas.com.br/vamos-aproveitar-a-gastronomia-no-sesc-e-quem-nao-e-credenciado-tambem-pode/",
+    "fonte_data": "2026-10",
+    "evidencia": "Guia atualizado em out/2026 com horários da unidade",
+    "status_confirmado": true
+  },
+  {
+    "id": "parque-ibirapuera",
+    "nome": "Parque Ibirapuera e Marquise",
+    "tipo": "parque",
+    "bairro": "Ibirapuera",
+    "regiao": "Sul",
+    "endereco": "Avenida Pedro Álvares Cabral, s/n",
+    "lat": -23.5874,
+    "lng": -46.6576,
+    "coord_precisao": "rua",
+    "periodos": [
+      "manhã",
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "ao ar livre",
+      "gratuito",
+      "esporte"
+    ],
+    "publico": [
+      "sozinho",
+      "grupo grande",
+      "date"
+    ],
+    "preco": 0,
+    "descricao": "Parque aberto das 5h à meia-noite, com a marquise devolvida ao público em janeiro de 2026.",
+    "destaque_real": null,
+    "fonte_url": "https://prefeitura.sp.gov.br/web/sampa-news/w/s%C3%A3o-paulo-472-anos-ap%C3%B3s-reforma-prefeitura-entrega-marquise-do-ibirapuera-novinha-em-folha",
+    "fonte_data": "2026-01",
+    "evidencia": "Reabertura da marquise em 24/01/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "barxareu",
+    "nome": "Barxaréu",
+    "tipo": "boteco",
+    "bairro": "Vila Mariana",
+    "regiao": "Sul",
+    "endereco": "Rua Joaquim Távora, 1150",
+    "lat": -23.59,
+    "lng": -46.642,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "boteco",
+      "descontraído"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Um dos bares mais antigos da Rua Joaquim Távora.",
+    "destaque_real": null,
+    "fonte_url": "https://baressp.com.br/eventos/baratoma-2026-reune-21-bares-em-maratona-gastronomica-na-vila-mariana",
+    "fonte_data": "2026-11-07",
+    "evidencia": "Parada do Baratoma 2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "vinho-no-boteco-vila-mariana",
+    "nome": "Vinho no Boteco (Vila Mariana)",
+    "tipo": "bar de vinho",
+    "bairro": "Vila Mariana",
+    "regiao": "Sul",
+    "endereco": "Rua Joaquim Távora, 1306",
+    "lat": -23.5914,
+    "lng": -46.6428,
+    "coord_precisao": "rua",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "vinho",
+      "descontraído"
+    ],
+    "publico": [
+      "date",
+      "conversar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Bar de vinho em clima de boteco, com cerca de 80 rótulos e opções em taça.",
+    "destaque_real": null,
+    "fonte_url": "https://www.guiadasemana.com.br/gastronomia/noticia/vinho-no-boteco-inaugura-unidade-na-vila-mariana-sao-paulo",
+    "fonte_data": "2025-09-04",
+    "evidencia": "Abertura noticiada; matéria atualizada em set/2025",
+    "status_confirmado": true
+  },
+  {
+    "id": "samba-da-vela",
+    "nome": "Samba da Vela",
+    "tipo": "roda de samba",
+    "bairro": "Santo Amaro",
+    "regiao": "Sul",
+    "endereco": "Casa de Cultura de Santo Amaro, Praça Francisco Ferreira Lopes, 434",
+    "lat": -23.647,
+    "lng": -46.709,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "samba",
+      "raiz",
+      "autoral"
+    ],
+    "publico": [
+      "conversar",
+      "sozinho",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Roda de samba das segundas à noite que dura até a vela se apagar.",
+    "destaque_real": null,
+    "fonte_url": "https://novabrasilfm.com.br/?p=107569",
+    "fonte_data": "2026-08",
+    "evidencia": "Matéria de ago/2026 com dia, hora e endereço",
+    "status_confirmado": true
+  },
+  {
+    "id": "pagode-da-27",
+    "nome": "Pagode da 27",
+    "tipo": "roda de samba",
+    "bairro": "Grajaú",
+    "regiao": "Sul",
+    "endereco": "Rua Manuel Guilherme dos Reis (Rua 27)",
+    "lat": -23.76,
+    "lng": -46.695,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "samba",
+      "rua",
+      "periferia",
+      "comunidade"
+    ],
+    "publico": [
+      "grupo grande",
+      "dançar"
+    ],
+    "preco": 0,
+    "descricao": "Roda de rua criada em 2005, aos domingos, com doação voluntária de alimento.",
+    "destaque_real": "Citado como Patrimônio Cultural de São Paulo (fonte: https://tvtnews.com.br/pagode-da-27-festa-20-anos-no-parque-villa-lobos/)",
+    "fonte_url": "https://tvtnews.com.br/pagode-da-27-festa-20-anos-no-parque-villa-lobos/",
+    "fonte_data": "2026-05-31",
+    "evidencia": "Grupo ativo em 2026; fontes divergem entre 16h e 17h, confirmar roda de rua",
+    "status_confirmado": true
+  },
+  {
+    "id": "the-house-smoked-bbq",
+    "nome": "The House Smoked BBQ",
+    "tipo": "bar e churrasco defumado",
+    "bairro": "Tatuapé",
+    "regiao": "Leste",
+    "endereco": "Rua Mororó, 322",
+    "lat": -23.54,
+    "lng": -46.57,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "churrasco",
+      "boteco"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Bar de defumados americanos no Tatuapé.",
+    "destaque_real": "1º lugar no Comida di Buteco São Paulo 2026 (fonte: https://saopaulosecreto.com/the-house-smoked-bbq-vencedor-comida-di-buteco-sao-paulo-2026-tatuape-zona-leste/)",
+    "fonte_url": "https://saopaulosecreto.com/the-house-smoked-bbq-vencedor-comida-di-buteco-sao-paulo-2026-tatuape-zona-leste/",
+    "fonte_data": "2026",
+    "evidencia": "Resultado do concurso de abr-mai/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "buteco-da-vila",
+    "nome": "Buteco da Vila",
+    "tipo": "boteco",
+    "bairro": "Vila Matilde",
+    "regiao": "Leste",
+    "endereco": "Avenida Melchert, 676",
+    "lat": -23.537,
+    "lng": -46.525,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "boteco",
+      "petiscos"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Boteco de bairro aberto em 2015 na Vila Matilde.",
+    "destaque_real": "3º lugar no Comida di Buteco São Paulo 2026 (fonte: https://saopaulosecreto.com/the-house-smoked-bbq-vencedor-comida-di-buteco-sao-paulo-2026-tatuape-zona-leste/)",
+    "fonte_url": "https://saopaulosecreto.com/the-house-smoked-bbq-vencedor-comida-di-buteco-sao-paulo-2026-tatuape-zona-leste/",
+    "fonte_data": "2026",
+    "evidencia": "Resultado do concurso de abr-mai/2026; endereço no BaresSP",
+    "status_confirmado": true
+  },
+  {
+    "id": "komplexo-tempo",
+    "nome": "Komplexo Tempo",
+    "tipo": "casa de festas e shows",
+    "bairro": "Mooca",
+    "regiao": "Leste",
+    "endereco": "Avenida Henry Ford, 511",
+    "lat": -23.568,
+    "lng": -46.596,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "tarde",
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "festival",
+      "eletrônica",
+      "pista"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Complexo de galpões na Mooca que recebe festas e festivais.",
+    "destaque_real": null,
+    "fonte_url": "https://visitesaopaulo.com/evento/ensaio-da-pipoca-2026/",
+    "fonte_data": "2026-10-10",
+    "evidencia": "Evento na casa em out/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "parque-do-carmo",
+    "nome": "Parque do Carmo",
+    "tipo": "parque",
+    "bairro": "Itaquera",
+    "regiao": "Leste",
+    "endereco": "Avenida Afonso de Sampaio e Souza, 951",
+    "lat": -23.576,
+    "lng": -46.467,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "manhã",
+      "tarde"
+    ],
+    "vibes": [
+      "ao ar livre",
+      "gratuito",
+      "natureza"
+    ],
+    "publico": [
+      "grupo grande",
+      "sozinho",
+      "date"
+    ],
+    "preco": 0,
+    "descricao": "Parque municipal em Itaquera que fez 50 anos em 2026 e sedia a Festa das Cerejeiras.",
+    "destaque_real": null,
+    "fonte_url": "https://prefeitura.sp.gov.br/web/itaquera/w/parque-do-carmo-celebrou-50-anos-com-programa%C3%A7%C3%A3o-especial-para-toda-a-fam%C3%ADlia",
+    "fonte_data": "2026-09-24",
+    "evidencia": "Notícia oficial de set/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "samba-cidade-tiradentes",
+    "nome": "Comunidade do Samba Cidade Tiradentes",
+    "tipo": "roda de samba",
+    "bairro": "Cidade Tiradentes",
+    "regiao": "Leste",
+    "endereco": "Centro Cultural Arte em Construção, Avenida dos Metalúrgicos, 2100",
+    "lat": -23.585,
+    "lng": -46.401,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "tarde"
+    ],
+    "vibes": [
+      "samba",
+      "periferia",
+      "comunidade",
+      "gratuito"
+    ],
+    "publico": [
+      "grupo grande",
+      "dançar",
+      "conversar"
+    ],
+    "preco": 0,
+    "descricao": "Roda mensal gratuita em centro cultural da zona leste, com feira de empreendedoras.",
+    "destaque_real": null,
+    "fonte_url": "https://catracalivre.com.br/vila-mundo/roda-de-samba-da-comunidade-do-samba-cidade-tiradentes-passa-a-integrar-programacao-mensal-do-centro-cultural-arte-em-construcao/",
+    "fonte_data": "2026-08",
+    "evidencia": "Programação anunciada de ago a nov/2026; confirmar calendário 2027",
+    "status_confirmado": true
+  },
+  {
+    "id": "bar-do-luiz-fernandes",
+    "nome": "Bar do Luiz Fernandes",
+    "tipo": "boteco",
+    "bairro": "Mandaqui",
+    "regiao": "Norte",
+    "endereco": "Rua Augusto Tolle, 610",
+    "lat": -23.487,
+    "lng": -46.633,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "boteco",
+      "clássico",
+      "petiscos"
+    ],
+    "publico": [
+      "grupo grande",
+      "conversar"
+    ],
+    "preco": null,
+    "descricao": "Boteco aberto em 1970 e conhecido pelo bolinho de carne.",
+    "destaque_real": "Três categorias do Datafolha em O Melhor de São Paulo 2026, entre elas melhor boteco (fonte: https://www.riotimesonline.com/folha-best-restaurants-bars-sao-paulo-2026-winners/)",
+    "fonte_url": "https://www.riotimesonline.com/folha-best-restaurants-bars-sao-paulo-2026-winners/",
+    "fonte_data": "2026-08",
+    "evidencia": "Prêmio anunciado em 17/08/2026; endereço no BaresSP e Catraca Livre",
+    "status_confirmado": true
+  },
+  {
+    "id": "bar-do-gege",
+    "nome": "Bar do Gegê",
+    "tipo": "bar",
+    "bairro": "Santana",
+    "regiao": "Norte",
+    "endereco": "Rua Professor Lourival Gomes Machado, 260",
+    "lat": -23.498,
+    "lng": -46.639,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "noite"
+    ],
+    "vibes": [
+      "drinks",
+      "descontraído"
+    ],
+    "publico": [
+      "date",
+      "conversar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Bar de drinques autorais e clássicos em uma rua com outros quatro estabelecimentos.",
+    "destaque_real": null,
+    "fonte_url": "https://gironews.com/food-service/bar-do-gege-chega-a-zona-norte-de-sao-paulo-para-fortalecer-a-cena-gastronomica-da-regiao/",
+    "fonte_data": "2026-01-23",
+    "evidencia": "Abertura noticiada em 23/01/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "ctn",
+    "nome": "Centro de Tradições Nordestinas (CTN)",
+    "tipo": "casa de shows e comida nordestina",
+    "bairro": "Limão",
+    "regiao": "Norte",
+    "endereco": "Rua Jacofer, 615",
+    "lat": -23.508,
+    "lng": -46.678,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "tarde",
+      "noite",
+      "madrugada"
+    ],
+    "vibes": [
+      "forró",
+      "show",
+      "comida nordestina"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Espaço de shows, forró e cozinha nordestina na zona norte.",
+    "destaque_real": null,
+    "fonte_url": "https://ncnews.com.br/2026/12/03/ctn-shows-dezembro-2026-joelma-xand-aviao-mari-fernandez/",
+    "fonte_data": "2026-12-03",
+    "evidencia": "Shows anunciados para dez/2026",
+    "status_confirmado": true
+  },
+  {
+    "id": "vila-do-samba",
+    "nome": "Vila do Samba",
+    "tipo": "samba",
+    "bairro": "Casa Verde",
+    "regiao": "Norte",
+    "endereco": "Rua João Rudge, 340",
+    "lat": -23.509,
+    "lng": -46.66,
+    "coord_precisao": "bairro",
+    "periodos": [
+      "tarde",
+      "noite"
+    ],
+    "vibes": [
+      "samba",
+      "feijoada"
+    ],
+    "publico": [
+      "dançar",
+      "grupo grande"
+    ],
+    "preco": null,
+    "descricao": "Casa de samba na Casa Verde com rodas e feijoada em eventos com ingresso.",
+    "destaque_real": null,
+    "fonte_url": "https://baressp.com.br/shows/batuque-de-corda-reune-samba-feijoada-e-lancamento-de-ep-na-vila-do-samba",
+    "fonte_data": "2026-10-04",
+    "evidencia": "Evento na casa em out/2026",
+    "status_confirmado": true
+  }
+]
