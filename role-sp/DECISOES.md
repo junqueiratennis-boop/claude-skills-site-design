@@ -21,3 +21,13 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 14. **Cobrança entra na primeira versão**, não na fase de grupos. É a lição do Kekanto.
 15. **Metas da primeira versão (H):** 600 avaliações confirmadas e 30 casas com nota.
 16. **Quem vende plano não decide selo.** Relato de assédio vai para canal sigiloso, nunca aberto ao dono. Embaixadores são identificados.
+
+## Segunda rodada (pedido dos sócios: fotos reais, chat de quem vai, mais inovação)
+
+17. **Esquenta:** chat de um lugar em uma noite. Entra quem marcou "Eu vou" e confirmou 18+. Abre no dia, some no meio-dia seguinte. Apelido em vez de nome; ninguém vê a lista de quem vai antes de entrar, só a faixa ("10+ pessoas"). Mensagem privada só se os dois aceitarem. Bloquear, denunciar e pedir ajuda sempre à vista. O dono do lugar não lê o chat.
+18. **Turma encontra turma:** quem combina é grupo com grupo, não pessoa sozinha com desconhecido. As duas turmas aceitam antes de conversar.
+19. **Plano B:** lotou ou flopou, a turma vota e troca de lugar sem refazer a combinação.
+20. **Foto com validade:** foto traz data e vai para o arquivo quando fica velha. Foto real só com licença ou autorização, com crédito.
+21. Itens 17 a 19 seguem na segunda fase e dependem de moderação de plantão. Chat, turma e presença de demonstração só em lugar fictício (vale o item 10).
+22. **O diferencial que contamos primeiro:** "Cumpriu?" (a casa promete a noite, quem foi confirma) e "Virou outro lugar" (mudou dono, chef ou preço, a nota se divide em antes e depois). Depois, Plano B e Foto com validade. Os quatro servem para mostrar se o lugar continua bom.
+23. **Esquenta e Turma encontra turma são função social, não diferencial:** já há parecidos (Beetchat, FESTAS, Tinder). Conta única por trás do apelido e mínimo de pessoas para o chat abrir (H: 10).

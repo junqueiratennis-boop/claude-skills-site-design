@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Protótipo do Vingou</title>
-<meta name="claude:search" content="Protótipo clicável do Vingou, um guia de rolês em São Paulo. A pessoa escolhe onde, quando e com quem, vê 40 lugares reais ainda sem nota, abre a ficha, salva, avalia em 30 segundos, monta um grupo e vê o painel do dono. Lembra um app de celular, com ilustração de esquina paulistana que muda de cor conforme a hora.">
+<meta name="claude:search" content="Protótipo clicável do Vingou, um guia de rolês em São Paulo. A pessoa escolhe onde, quando e com quem, vê 40 lugares reais ainda sem nota, confere fichas de exemplo, avalia em 30 segundos, entra no Esquenta, um chat de quem vai na mesma noite, e vê o painel do dono. Lembra um app de celular, com uma esquina paulistana que muda de cor conforme a hora.">
 <style>
 :root{--piso:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cpath fill='%231d1213' fill-rule='evenodd' d='M4,42 24,10 50,10 58,20 66,20 78,36 62,42 46,54 36,44 20,44ZM80,0h80v60h-80ZM84,42 104,10 130,10 138,20 146,20 158,36 142,42 126,54 116,44 100,44ZM0,60h80v60h-80ZM4,102 24,70 50,70 58,80 66,80 78,96 62,102 46,114 36,104 20,104ZM84,102 104,70 130,70 138,80 146,80 158,96 142,102 126,114 116,104 100,104Z'/%3E%3C/svg%3E")}
 :root{color-scheme:light dark;
@@ -46,6 +46,7 @@ nav.baixo{display:flex;border-top:2px solid var(--ink);background:var(--bg);padd
 nav.baixo a{flex:1;min-height:60px;display:grid;place-items:center;align-content:center;gap:2px;text-decoration:none;font-size:13px;font-weight:600;color:var(--soft)}
 nav.baixo svg{width:26px;height:26px}
 nav.baixo a[aria-current]{color:#fff;background:var(--red)}
+nav.baixo[hidden]{display:none}
 nav.baixo a:focus-visible{outline-offset:-5px;box-shadow:none}
 /* topo */
 .topo{background:var(--ceu);color:var(--tceu);transition:background .5s,color .5s}
@@ -161,8 +162,94 @@ svg text{font-family:"Asap",sans-serif}
 .pl p{grid-column:1/-1;font-size:15px}
 .jura{background:var(--red);color:#fff;padding:20px 18px;font:800 23px/1.15 "Sansita",sans-serif}
 .jura span{display:block;max-width:564px;margin:auto}
-#aviso{position:absolute;left:14px;right:14px;bottom:78px;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:6px;font-weight:600;font-size:15px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s;max-width:540px;margin:auto}
+#aviso{z-index:9;position:absolute;left:14px;right:14px;bottom:78px;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:6px;font-weight:600;font-size:15px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s;max-width:540px;margin:auto}
 #aviso.on{opacity:1;transform:none}
+/* cumpriu? e virou outro lugar */
+.prom{border:2px solid var(--ink);border-radius:6px;padding:16px;display:grid;gap:12px}
+.prom h2{margin:0}
+.prom .pq{font:800 21px/1.25 "Sansita",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.prom .duo .bt{padding:8px}
+.tx{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;font-size:15px}
+.tx b{font:800 38px/1 "Sansita",sans-serif}
+.tx i{grid-column:1/-1;height:12px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--w),var(--line) 0)}
+.vir{display:grid;grid-template-columns:1fr 1.25fr;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.vir>div{padding:14px}.vir>div+div{background:var(--ink);color:var(--bg)}
+.vir b{display:block;font:800 52px/1 "Sansita",sans-serif}.vir>div:first-child b{font-size:38px;margin-top:14px}
+.vir span{font-size:14.5px;display:block}
+/* esquenta */
+.hoje{background:var(--red);color:#fff;border-radius:6px;padding:20px 18px;display:grid;gap:12px}
+.hoje h2{font-size:28px;margin:0}
+.hoje .bt{background:var(--sun);border-color:var(--sun);color:#1d1213}
+.hoje .dd{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:600;font-size:15px}
+.hoje :focus-visible{outline-color:#fff;box-shadow:none}
+.lst{border-top:2px solid var(--ink)}
+.lst a{display:grid;grid-template-columns:1fr 24px;gap:2px 12px;align-items:center;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.lst a svg{width:24px;height:24px;transform:rotate(180deg);grid-row:1/3;grid-column:2}
+.lst h2{font-size:21px;margin:0}.lst a:hover h2{text-decoration:underline;text-underline-offset:4px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.ck input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--red)}
+input[type=text]{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);padding:10px 12px;font-size:16px}
+.papo{height:100%;display:flex;flex-direction:column}
+.papo header{background:var(--red);color:#fff;display:flex;align-items:center;gap:4px;padding:8px 6px;flex:none}
+.papo header h1{font-size:21px;line-height:1.1}.papo header p{font-size:14px}
+.papo header div{flex:1}
+.papo header .aj{min-height:44px;border:2px solid #fff;border-radius:6px;background:none;font-weight:700;font-size:15px;padding:0 11px;color:#fff}
+.papo header :focus-visible{outline-color:#fff;box-shadow:none}
+.papo .dm{background:var(--field);color:var(--onfield);font-size:14px;font-weight:600;padding:7px 14px;flex:none}
+.fixo{flex:none;border-bottom:2px solid var(--ink);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:15px}
+.fixo b{font:800 19px/1.15 "Sansita",sans-serif;display:block}
+.fixo .bt{min-height:44px;padding:6px 12px;font-size:15px}
+.msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 6px 12px 14px;list-style:none;margin:0;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msgs:focus-visible{outline-offset:-4px;box-shadow:none}
+.msgs>*{flex:none}
+.msgs>:first-child{margin-top:auto}
+.m{display:flex;align-items:flex-start;max-width:94%}
+.m>div{background:light-dark(#efe9e7,#3a272a);border-radius:4px 14px 14px 14px;padding:8px 13px 9px;overflow-wrap:anywhere}
+.m b{font-size:14.5px}.m time{font-size:13px;color:var(--soft);margin-left:8px;white-space:nowrap}
+.m p{white-space:pre-wrap;line-height:1.38}
+.m.eu{align-self:flex-end;margin-right:8px;max-width:84%}
+.m.eu>div{background:var(--ink);color:var(--bg);border-radius:14px 4px 14px 14px}.m.eu time{color:inherit;opacity:.85}
+.m .ic{color:var(--soft)}
+.m.x>div{background:none;border:1px dashed var(--soft);color:var(--soft);font-size:15px;border-radius:6px}
+.sis{align-self:center;text-align:center;font-size:14px;color:var(--soft);max-width:88%;padding:2px 6px}
+.dig{font-size:14px;color:var(--soft);min-height:21px;padding:0 16px;flex:none}
+.rap{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 8px;flex:none;scrollbar-width:none}
+.rap button{flex:none;min-height:44px;border:2px solid var(--ink);border-radius:6px;background:none;padding:0 11px;font-weight:600;font-size:14.5px}
+.rap button:focus-visible{outline-offset:-5px;box-shadow:none}
+.esc{position:relative;display:flex;gap:8px;align-items:flex-end;border-top:2px solid var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));flex:none}
+.esc textarea{min-height:48px;max-height:120px;resize:none;flex:1}
+.esc .bt{min-height:48px;flex:none}
+.esc span{position:absolute;right:14px;top:-26px;background:var(--ink);color:var(--bg);font-size:13px;padding:2px 8px;border-radius:4px}
+.vt{align-self:stretch;margin-right:8px;border:2px solid var(--ink);border-radius:6px;padding:14px;display:grid;gap:10px}
+.vt h2{font-size:22px;margin:0}
+.vt h2:focus{outline:none;box-shadow:none}
+.vt label{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;padding:10px;border:2px solid var(--line);border-radius:6px;cursor:pointer}
+.vt label:has(:checked){border-color:var(--ink)}
+.vt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red)}
+.vt label p,.vt label i{grid-column:2;font-size:14.5px;line-height:1.4}
+.vt label i{height:8px;background:var(--red);width:var(--w);border-radius:2px;margin-top:4px}
+#folha{position:absolute;inset:0;z-index:8;background:rgb(0 0 0/.6);display:flex}
+#folha>div{background:var(--bg);width:100%;max-width:600px;margin:auto auto 0;max-height:92%;overflow-y:auto;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;border-radius:14px 14px 0 0}
+#folha h2{font-size:26px}#folha h2:focus{outline:none;box-shadow:none}
+.tel{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+.tel b{font:800 42px/1 "Sansita",sans-serif;color:var(--hot)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duas>div{border-top:4px solid var(--ink);padding-top:10px}
+.duas svg{height:66px;max-width:100%;display:block;margin-bottom:8px}
+.duas h2{font-size:20px;margin:0}
+.duas .st{font-weight:700;font-size:15px;margin-top:6px}
+.op{border-top:2px solid var(--ink);padding-top:16px;display:grid;gap:8px}
+.op svg{height:66px;max-width:100%;justify-self:start}.op h2{margin:0}
+/* foto real, quando houver */
+.capa.foto{position:relative;background:#1d1213;color:#fff}
+.capa.foto img{display:block;width:100%;height:290px;object-fit:cover}
+.capa.foto .barra{position:absolute;inset:0 0 auto;z-index:1}
+.capa.foto .ic{background:#1d1213}
+.cred{font-size:14px;color:var(--soft);padding:9px 18px 0}
+.selo-t img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.selo-t.ft{width:104px;height:104px}
+#app:has(.papo) #aviso{bottom:144px}
+#app:has(#folha) #aviso{bottom:auto;top:20px}
 @media(min-width:900px) and (min-height:560px){
  #sala{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,7vw,110px);align-items:center;justify-content:center;padding:28px max(5vw,calc(50vw - 540px));position:relative;isolation:isolate}
  .piso{display:block;position:absolute;inset:auto 0 0;height:104px;z-index:-1;background-size:173px auto}
@@ -189,7 +276,7 @@ svg text{font-family:"Asap",sans-serif}
  <aside id="lado" aria-label="Sobre esta tela">
   <span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg>ingou</span>
   <h2 id="ltit"></h2><p id="ltxt"></p><p class="sim" id="lsim"></p>
-  <div class="pular"><a href="#inicio">Escolher</a><a href="#lugar-bar-exemplo">Ficha com nota</a><a href="#lugar-tan-tan">Ficha real</a><a href="#avaliar">Avaliar</a><a href="#grupo">Grupo</a><a href="#dono">Dono</a></div>
+  <div class="pular"><a href="#inicio">Escolher</a><a href="#lugar-bar-exemplo">Ficha com nota</a><a href="#lugar-tan-tan">Ficha real</a><a href="#lugar-adega-modelo">Virou outro lugar</a><a href="#esquenta">Esquenta</a><a href="#sua-turma">Plano B</a><a href="#turmas">Turmas</a><a href="#avaliar">Avaliar</a><a href="#dono">Dono</a></div>
  </aside>
  <div id="app">
   <main id="tela" tabindex="-1"></main>
@@ -202,6 +289,9 @@ svg text{font-family:"Asap",sans-serif}
 <script>
 {
 // ---------- dados: 40 lugares reais, pesquisa de 23/12/2026 (dados/locais.json) ----------
+// Foto real é opcional em qualquer lugar. Só com licença ou autorização por escrito:
+// foto:{src:'fotos/nome.jpg',autor:'...',licenca:'CC BY 4.0',licenca_url:'https://...',origem_url:'https://...',data:'2026-05-10'}
+// Sem o campo, ou se a imagem falhar, aparece a ilustração.
 const LUGARES = [
 {"id": "al-janiah", "nome": "Al Janiah", "tipo": "bar e espaço cultural", "g": "show", "bairro": "Bixiga", "regiao": "Centro", "endereco": "Rua Rui Barbosa, 269", "periodos": ["noite", "madrugada"], "v": ["alternativo"], "publico": ["grupo grande", "conversar", "dançar"], "preco": null, "descricao": "Espaço político e cultural com bar e restaurante de cozinha árabe.", "rec": [], "evid": "Temporada de teatro na casa de 11/11 a 14/12/2026", "fonte": "https://www.sympla.com.br/evento/lgc/3626299"},
 {"id": "bar-brahma-centro", "nome": "Bar Brahma Centro", "tipo": "bar com música ao vivo", "g": "samba", "bairro": "República", "regiao": "Centro", "endereco": "Avenida São João, 677", "periodos": ["tarde", "noite", "madrugada"], "v": ["animado", "raiz"], "publico": ["grupo grande", "dançar"], "preco": null, "descricao": "Bar tradicional na esquina da Ipiranga com a São João, com samba e MPB ao vivo.", "rec": [], "evid": "Programação ao vivo listada em jul/2026", "fonte": "https://www.riotimesonline.com/sao-paulo-nightlife-thursday-july-2-2026/"},
@@ -248,9 +338,9 @@ const LUGARES = [
 // Lugares fictícios: os únicos que mostram nota, selo e patrocínio
 const CRIT = ['Vibe','Atendimento','Preço justo','Som e espaço','Segurança e respeito'];
 const DEMO = [
- {id:'bar-exemplo',nome:'Bar Exemplo',tipo:'boteco',g:'boteco',bairro:'Pinheiros',regiao:'Oeste',endereco:'Endereço fictício',periodos:['tarde','noite'],v:['animado','raiz'],publico:['grupo grande','date','conversar'],preco:'Até R$ 100 por pessoa',descricao:'Boteco inventado para mostrar a ficha de um lugar que está em alta.',demo:1,
+ {id:'bar-exemplo',nome:'Bar Exemplo',tipo:'boteco',g:'boteco',bairro:'Pinheiros',regiao:'Oeste',endereco:'Endereço fictício',periodos:['tarde','noite'],v:['animado','raiz'],publico:['grupo grande','date','conversar'],preco:'Até R$ 100 por pessoa',descricao:'Boteco inventado para mostrar a ficha de um lugar que está em alta.',demo:1,prom:'Samba às 21h\nEntrada R$ 30',cump:[68,74],
   nota:9.0,antes:8.7,serie:[8.7,8.7,8.8,8.8,8.9,8.9,9.0],crit:[9.2,8.8,8.5,9.2,9.4],critAntes:[8.9,8.6,8.2,8.8,9.0],conf:46,volta:89,visita:1,selo:53},
- {id:'adega-modelo',nome:'Adega Modelo',tipo:'adega',g:'vinho',bairro:'Pinheiros',regiao:'Oeste',endereco:'Endereço fictício',periodos:['tarde','noite'],v:['tranquilo','intimista'],publico:['date','conversar','grupo grande'],preco:'Até R$ 100 por pessoa',descricao:'Adega inventada para mostrar o que acontece quando um lugar cai.',demo:1,
+ {id:'adega-modelo',nome:'Adega Modelo',tipo:'adega',g:'vinho',bairro:'Pinheiros',regiao:'Oeste',endereco:'Endereço fictício',periodos:['tarde','noite'],v:['tranquilo','intimista'],publico:['date','conversar','grupo grande'],preco:'Até R$ 100 por pessoa',descricao:'Adega inventada para mostrar o que acontece quando um lugar muda.',demo:1,virou:61,cump:[35,44],
   nota:7.7,antes:8.4,serie:[8.4,8.4,8.3,8.1,8.0,7.8,7.7],crit:[8.4,6.1,7.6,7.8,8.6],critAntes:[8.5,8.9,7.8,8.0,8.8],conf:28,volta:71,visita:3},
  {id:'boteco-ficticio',nome:'Boteco Fictício',tipo:'boteco',g:'boteco',bairro:'Pinheiros',regiao:'Oeste',endereco:'Endereço fictício',periodos:['tarde','noite'],v:['animado'],publico:['grupo grande','date','conversar'],preco:'Até R$ 50 por pessoa',descricao:'Casa inventada que acabou de abrir e paga para aparecer. Mesmo assim, segue sem nota.',demo:1,patro:1,nota:null,conf:4}
 ];
@@ -277,23 +367,68 @@ const DES={
  cafe:D('<path d="M9 18h25v12c0 8-5 12-12.500 12S9 38 9 30z"/><path d="M34 21c9-1 9 12-1 12" fill="none"/><path fill="#7c3410" d="M9 18h25v5H9z"/><path d="M17 12c-3-4 3-4 0-8M26 12c-3-4 3-4 0-8" fill="none"/>'),
  dia:D('<circle cx="35" cy="12" r="7" fill="#ffc935"/><path fill="#7c3410" d="M17 28h6v15h-6z"/><path fill="#3f8f4e" d="M20 7c8 0 10 6 9 9 6 3 5 14-5 14h-9C5 30 4 19 11 16c-1-4 3-9 9-9z"/><path d="M4 43h40" fill="none"/>')};
 const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC={volta:I('<path d="M15 5l-7 7 7 7"/>'),salvar:I('<path d="M6 3h12v18l-6-5-6 5z"/>'),ok:I('<path d="M4 13l5 6L20 5"/>'),rua:I('<path d="M4 20V9l8-6 8 6v11z"/><path d="M9 20v-7h6v7"/>'),nota:I('<path d="M4 4h16v13H11l-5 4v-4H4z"/><path d="M8.500 10.500l2.500 3 5-6"/>'),grupo:I('<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9.500" r="2.800"/><path d="M2 20c0-8 12-8 12 0M15.500 14.500c4-1 6.500 1.500 6.500 5.500"/>'),dono:I('<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M9 20v-5h6v5"/>')};
+const IC={volta:I('<path d="M15 5l-7 7 7 7"/>'),salvar:I('<path d="M6 3h12v18l-6-5-6 5z"/>'),ok:I('<path d="M4 13l5 6L20 5"/>'),rua:I('<path d="M4 20V9l8-6 8 6v11z"/><path d="M9 20v-7h6v7"/>'),nota:I('<path d="M4 4h16v13H11l-5 4v-4H4z"/><path d="M8.500 10.500l2.500 3 5-6"/>'),grupo:I('<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9.500" r="2.800"/><path d="M2 20c0-8 12-8 12 0M15.500 14.500c4-1 6.500 1.500 6.500 5.500"/>'),mais:I('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.6"/>'),papo:I('<path d="M3 4h13v9H9l-4 3.500V13H3z"/><path d="M19 8h2v9h-2v3.500L15 17h-4"/>'),dono:I('<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M9 20v-5h6v5"/>')};
 const V=`<svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg>`;
 const PONTAS=Array.from({length:42},(_,i)=>{const r=i%2?47:52,a=i*Math.PI/21;return (60+r*Math.sin(a)).toFixed(1)+','+(60-r*Math.cos(a)).toFixed(1)}).join(' ');
 const TAMPA=`<svg class="tampa" viewBox="0 0 120 120" role="img" aria-label="Selo Vale o Rolê"><polygon points="${PONTAS}" fill="#d32a17" stroke="#1d1213" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="60" r="39" fill="#ffc935" stroke="#1d1213" stroke-width="2.500"/><path d="M44 44l13 17 22-33" fill="none" stroke="#1d1213" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="78" text-anchor="middle" style="font:800 14px Sansita,sans-serif" fill="#1d1213">Vale o</text><text x="60" y="92" text-anchor="middle" style="font:800 14px Sansita,sans-serif" fill="#1d1213">Rolê</text></svg>`;
 const QR=(()=>{let r='';const olho=(x,y)=>`<path d="M${x} ${y}h7v7h-7z"/><path fill="#fff" d="M${x+1} ${y+1}h5v5h-5z"/><path d="M${x+2} ${y+2}h3v3h-3z"/>`;for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if((x*7+y*13+x*y*3)%5<2)r+=`M${x} ${y}h1v1h-1z`}return `<svg viewBox="0 0 21 21" role="img" aria-label="Desenho de um QR de exemplo, não funciona"><path d="${r}"/>${olho(0,0)}${olho(14,0)}${olho(0,14)}</svg>`})();
 
+// ---------- esquenta: chat de uma noite (tudo fictício) ----------
+const CASA='bar-exemplo', MAX=300, FAIXA='10+ pessoas';
+const ROTEIRO={
+ noite:[['Caju','19:41','alguém já chegou? tô saindo do trampo agora'],['Lu da ZL','19:44','cheguei faz 10 min. tá de boa, peguei mesa na calçada'],['Pipoca','19:46','mano, a coxinha daí é boa msm ou é lenda?'],['Lu da ZL','19:47','é boa. pede a de queijo tb'],['Nanda','19:52','primeira vez que vou num rolê sozinha. alguém anima trocar ideia?'],['Caju','19:53','cola com a gente! somos 3, do lado do balcão'],['Vitão','20:03','passa o zap aí Nanda, te busco em casa'],['Lu da ZL','20:04','meio nada a ver isso, hein. aqui todo mundo se encontra lá dentro'],['Pipoca','20:09','que som rola hj?'],['Caju','20:11','sambinha às 21h, tá na promessa da casa']],
+ turma:[['Bia','19:20','fechou então? 21h lá'],['Dudu','19:22','fechou. só não me deixa esperando igual sábado kkkk'],['Téo','19:31','vou atrasar uns 15, guarda lugar'],['Bia','19:33','sempre né Téo']],
+ duas:[['Jô','20:20','e aí, turma! a gente já tá se arrumando'],['Bia','20:21','opa! aqui somos 4. junta as mesas?'],['Jô','20:22','bora. a gente procura vocês lá dentro']]};
+const GENTE={noite:['Caju','Lu da ZL','Pipoca','Nanda'],turma:['Bia','Dudu','Téo'],duas:['Jô','Marcinha','Bia']};
+const RAPIDAS={noite:['Tem fila?','Alguém no metrô?','Quem quer dividir mesa?'],turma:['Já tô chegando','Guarda meu lugar','Quem falta?'],duas:['Junta as mesas?','Que horas chegam?','Tem fila?']};
+// respostas simuladas: a primeira regra que combinar com o texto responde
+const RESP=[
+ [/fila|lotad|cheio|vazio/,['tem uma filinha, coisa de 10 min','tá andando rápido, relaxa']],
+ [/metr[oô]|trem|[oô]nibus|carona|uber/,['vou de metrô tb. a gente se acha lá dentro, perto do balcão','de metrô é sussa. só olha o horário da volta']],
+ [/mesa|dividir|lugar|junta/,['bora! cabe mais 2 na nossa','cola aí, a gente puxa uma cadeira']],
+ [/som|m[uú]sica|samba|banda|toca/,['samba às 21h, tá na promessa da casa','hj é samba. levo meu pandeiro imaginário']],
+ [/pre[cç]o|caro|barato|quanto|cover|entrada/,['a entrada prometida é R$ 30','a gente divide a conta e fica suave']],
+ [/sozinh|primeira vez|conhecer/,['relaxa, metade veio sozinha tb kkk','cola na mesa, sem erro']],
+ [/falta/,['por aqui tá todo mundo a caminho','só falta um atrasado, como sempre']],
+ [/hora|cheg|saindo|atras|indo/,['suave, te vejo lá','demorou! avisa quando entrar']],
+ [/^(oi|ol[aá]|opa|e a[ií]|salve|boa|bom)/,['salve!','opa, chega mais','e aí! vem que o papo tá bom']]];
+const SOLTAS=['kkkk boa','fechou','demorou','aí sim','justo','tô dentro'];
+const MOTIVOS=['Assédio ou insistência','Discriminação','Golpe ou venda','Outro motivo'];
+const PLANOB=['pasquim-vila-madalena','clementina','tan-tan'];
+const TURMAS={a:{n:5,clima:'Conversar e petiscar',h:'21h'},b:{n:3,clima:'Dançar mais tarde',h:'22h'}};
+const NOMES=[...new Set([...Object.values(GENTE).flat(),'Vitão'])];
+const FECHADAS=['papo','sua-turma','turmas','duas-turmas'];
+const meioDia=()=>{const d=new Date();d.setDate(d.getDate()+(d.getHours()<5?0:1));d.setHours(12,0,0,0);return d.getTime()};
+const novoEsq=()=>({ok:false,idade:false,apelido:'',regras:false,fim:0,acabou:false,bloq:[],den:{},part:[],salas:{noite:[],turma:[],duas:[]},tt:{e:'nada',q:''},pb:{e:'nada',v:''},destino:''});
+const ehObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o), ehTxt=(x,n=60)=>typeof x==='string'&&x.length<=n;
+// valida o que veio do navegador; o que está fora do formato é descartado
+const limpaEsq=o=>{const z=novoEsq();if(!ehObj(o))return z;
+ if(o.acabou===true)return{...z,acabou:true};
+ if(o.ok!==true)return{...z,idade:o.idade===true,regras:o.regras===true,apelido:ehTxt(o.apelido,16)?o.apelido:''};
+ if(!ehTxt(o.apelido,16)||!o.apelido.trim()||typeof o.fim!=='number')return z;
+ if(o.fim<Date.now())return{...z,acabou:true};
+ const nomes=a=>Array.isArray(a)?a.filter(n=>NOMES.includes(n)):[];
+ const sala=k=>Array.isArray(o.salas?.[k])?o.salas[k].filter(m=>ehObj(m)&&ehTxt(m.t,MAX)&&ehTxt(m.id)&&(m.sis===true?m.h==='':/^\d\d:\d\d$/.test(m.h)&&(m.eu===true||NOMES.includes(m.de)))).slice(-200).map(m=>({id:m.id,de:m.eu||m.sis?'':m.de,h:m.h,t:m.t,eu:m.eu===true,sis:m.sis===true,aj:m.aj===true})):[];
+ return{...z,ok:true,idade:true,regras:true,apelido:o.apelido,fim:Math.min(o.fim,Date.now()+36*36e5),bloq:nomes(o.bloq),part:nomes(o.part),
+  den:ehObj(o.den)?Object.fromEntries(Object.entries(o.den).filter(([,v])=>MOTIVOS.includes(v))):{},
+  salas:{noite:sala('noite'),turma:sala('turma'),duas:sala('duas')},
+  tt:Object.hasOwn(TURMAS,String(o.tt?.q))&&['enviada','aceita'].includes(o.tt.e)?{e:o.tt.e,q:o.tt.q}:z.tt,
+  pb:ehObj(o.pb)&&((o.pb.e==='aberto'&&o.pb.v==='')||(['aberto','votado','mudou'].includes(o.pb.e)&&PLANOB.includes(o.pb.v)))?{e:o.pb.e,v:o.pb.v}:z.pb}};
+const limpaProm=o=>ehObj(o)&&ehTxt(o.o,40)&&o.o.trim()&&ehTxt(o.e,40)?{o:o.o,e:o.e}:null;
+const limpaCump=o=>ehObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=>acha(k)?.demo&&typeof v==='boolean')):{};
+
+
 // ---------- estado ----------
 const novoVoto=()=>({lugar:'bar-exemplo',n:[null,null,null,null,null],volta:null,qr:false});
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const SAB=(()=>{const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return iso(d)})(); // próximo sábado
-let S={f:{onde:'',quando:'',quem:'',tipos:[],vibes:[],gratis:false,lgbt:false,q:'',mais:false},salvos:[],votos:{},voto:novoVoto(),gr:{lugar:'bar-exemplo',dia:SAB,hora:'20:00',lim:8,tom:'conversar'},resposta:''};
-const guarda=()=>{try{localStorage.setItem('vingou-proto',JSON.stringify({salvos:S.salvos,votos:S.votos,ultimo:S.ultimo}))}catch(e){}};
+let S={f:{onde:'',quando:'',quem:'',tipos:[],vibes:[],gratis:false,lgbt:false,q:'',mais:false},salvos:[],votos:{},voto:novoVoto(),gr:{lugar:'bar-exemplo',dia:SAB,hora:'20:00',lim:8,tom:'conversar'},resposta:'',esq:novoEsq(),prom:null,cump:{}};
+const guarda=()=>{try{localStorage.setItem('vingou-proto',JSON.stringify({salvos:S.salvos,votos:S.votos,ultimo:S.ultimo,esq:S.esq.ok||S.esq.acabou?S.esq:null,prom:S.prom,cump:S.cump}))}catch(e){}};
 // o que vem do navegador pode estar velho ou quebrado: só passa o que tem o formato certo
 const votoOk=v=>!!v&&typeof v==='object'&&Array.isArray(v.n)&&v.n.length===5&&v.n.every(x=>NIVEL.some(n=>n[1]===x))&&typeof v.volta==='boolean'&&typeof v.qr==='boolean';
 const limpaSalvos=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&acha(x)))]:[];
 const limpaVotos=o=>o&&typeof o==='object'?Object.fromEntries(Object.entries(o).filter(([k,v])=>acha(k)&&votoOk(v)).map(([k,v])=>[k,{lugar:k,n:v.n,volta:v.volta,qr:v.qr}])):{};
-try{const g=JSON.parse(localStorage.getItem('vingou-proto')||'{}')||{};S.salvos=limpaSalvos(g.salvos);S.votos=limpaVotos(g.votos);S.ultimo=S.votos[g.ultimo]?g.ultimo:null}catch(e){}
+try{const g=JSON.parse(localStorage.getItem('vingou-proto')||'{}')||{};S.salvos=limpaSalvos(g.salvos);S.votos=limpaVotos(g.votos);S.esq=limpaEsq(g.esq);S.prom=limpaProm(g.prom);S.cump=limpaCump(g.cump);S.ultimo=S.votos[g.ultimo]?g.ultimo:null}catch(e){}
 
 const $=s=>document.querySelector(s), tela=$('#tela');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -319,9 +454,15 @@ const LIMPO={onde:'',quando:'',quem:'',tipos:[],vibes:[],gratis:false,lgbt:false
 
 // ---------- pedaços ----------
 const bSalvar=(l,x='')=>`<button class="ic ${x}" data-salvar="${l.id}" aria-pressed="${S.salvos.includes(l.id)}" aria-label="Salvar ${esc(l.nome)}">${IC.salvar}</button>`;
-const item=l=>`<li><a href="#lugar-${l.id}"><span class="selo-t" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span><span style="flex:1;display:block">
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const temFoto=l=>!!(l.foto&&l.foto.src&&l.foto.autor&&l.foto.licenca&&!l.fotoFalhou);
+const elo=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const dFoto=d=>{const m=/^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(d||'');return m?new Date(+m[1],m[2]-1,+(m[3]||1)):null};
+const credito=l=>{const f=l.foto,d=dFoto(f.data),velha=d&&Date.now()-d>365*864e5;return `<p class="cred">Foto: ${elo(f.origem_url,f.autor)}, ${elo(f.licenca_url,f.licenca)}. ${d?'Feita em '+d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'.':'Data não informada.'}${velha?' O lugar pode ter mudado.':''}</p>`};
+const quadro=l=>temFoto(l)?`<span class="selo-t ft"><img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" loading="lazy" data-foto="${l.id}"></span>`:`<span class="selo-t" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span>`;
+const item=l=>`<li><a href="#lugar-${l.id}">${quadro(l)}<span style="flex:1;display:block">
  <h3>${esc(l.nome)}</h3><span class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</span>
- ${l.demo&&l.nota===null?`<p class="d">${esc(l.descricao)}</p><p class="sn">Ainda sem nota (exemplo)</p>`:l.demo?`<p class="sn"><span class="nt">${n1(l.nota)}</span> <small>de 10 (exemplo)</small></p><p class="d">Última visita comprovada ${l.visita===1?'ontem':`há ${l.visita} dias`}. ${l.nota>l.antes?'Subiu':'Caiu'} ${n1(Math.abs(l.nota-l.antes))} em 90 dias.</p>`
+ ${l.demo&&l.nota===null?`<p class="d">${esc(l.descricao)}</p><p class="sn">Ainda sem nota (exemplo)</p>`:l.demo?`<p class="sn"><span class="nt">${n1(l.nota)}</span> <small>de 10 (exemplo)</small></p><p class="d">Última visita comprovada ${l.visita===1?'ontem':`há ${l.visita} dias`}. ${l.nota>l.antes?'Subiu':'Caiu'} ${n1(Math.abs(l.nota-l.antes))} em 90 dias.${l.virou?' Trocou de dono.':''}</p>`
  :`<p class="d">${esc(l.descricao)}</p>${l.rec.map(r=>`<p class="pr">${esc(r[0])}</p>`).join('')}<p class="sn">Ainda sem nota · ${preco(l)}<br>${l.endConf===false?'Endereço a confirmar<br>':''}${l.periodos.map(cap).join(', ')}</p>`}
  </span></a>${bSalvar(l)}</li>`;
 const barra=(t,l,cl='')=>`<div class="barra cheio ${cl}"><button class="ic" id="voltar" aria-label="Voltar">${IC.volta}</button><span class="t">${esc(t)}</span>${l?bSalvar(l,'fx'):''}</div>`;
@@ -357,24 +498,27 @@ T.inicio=()=>{const f=S.f;return `<header class="topo cheio"><div class="in"><sp
  </div>
  <div id="res">${resultados()}</div></div>`};
 T.lugar=id=>{const l=acha(id);if(!l)return T.salvos();const v=S.votos[id];
- const capa=`<div style="background:${GRUPOS[l.g][1]}" class="capa cheio">${barra('',l)}<div class="fig">${DES[l.g]}</div></div><div class="calcada cheio" aria-hidden="true"></div>${l.demo?'<div class="tira cheio"><span>Lugar fictício. Tudo nesta ficha é só demonstração.</span></div>':''}`;
+ const capa=`${temFoto(l)?`<div class="capa foto cheio">${barra('',l)}<img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" data-foto="${id}"></div>`:`<div style="background:${GRUPOS[l.g][1]}" class="capa cheio">${barra('',l)}<div class="fig">${DES[l.g]}</div></div>`}<div class="calcada cheio" aria-hidden="true"></div>${l.demo?'<div class="tira cheio"><span>Lugar fictício. Tudo nesta ficha é só demonstração.</span></div>':''}${temFoto(l)?credito(l):''}`;
  const cab=`<div>${l.patro?'<p class="rot" style="margin-bottom:8px"><b>Patrocinado</b><span>Pagar não muda a nota</span></p>':''}<h1 tabindex="-1">${esc(l.nome)}</h1><p class="meta" style="margin-top:6px">${esc(cap(l.tipo))} · ${esc(l.bairro)}${l.demo?'':' · '+(l.regiao==='Centro'?'Centro':'Zona '+l.regiao.toLowerCase())}</p><p style="margin-top:12px">${esc(l.descricao)}</p></div>
  <ul class="hrs" aria-label="Períodos">${PER.map(p=>`<li class="${l.periodos.includes(p[0])?'s':''}">${p[2]}<span class="sr">${l.periodos.includes(p[0])?': indicado':': não indicado'}</span></li>`).join('')}</ul>`;
- const acoes=`<div class="pilha" style="gap:10px"><a class="bt v l" href="#avaliar" data-avaliar="${id}">Avaliar em 30 segundos</a><a class="bt l" href="#grupo" data-grupo="${id}">Chamar a turma</a></div>`;
- if(l.demo&&l.nota===null) return capa+`<div class="pad pilha f" style="gap:22px">${cab}<div class="sem"><strong>Ainda sem nota</strong><div class="tr" aria-hidden="true"><i style="display:block;height:100%;width:${l.conf*10}%;background:var(--bg)"></i></div><p>${l.conf} de 10 avaliadores confirmados (exemplo). A casa paga pelo destaque, mas a nota só aparece quando chegar a 10.</p></div>${acoes}</div>`;
+ const vou=id===CASA?`<div><a class="bt v l" href="#${S.esq.ok?'papo':'entrar'}" data-dest="papo">${S.esq.ok?'Abrir o Esquenta':'Eu vou hoje'}</a><p class="nota-p" style="margin-top:6px">${FAIXA} marcaram que vão (exemplo). Ninguém vê a lista.</p></div>`:`<a class="bt v l" href="#vou-${id}">Eu vou</a>`;
+ const acoes=`<div class="pilha" style="gap:10px"><a class="bt l" href="#avaliar" data-avaliar="${id}">Avaliar em 30 segundos</a><a class="bt l" href="#grupo" data-grupo="${id}">Chamar a turma</a></div>`;
+ if(l.demo&&l.nota===null) return capa+`<div class="pad pilha f" style="gap:22px">${cab}<div class="sem"><strong>Ainda sem nota</strong><div class="tr" aria-hidden="true"><i style="display:block;height:100%;width:${l.conf*10}%;background:var(--bg)"></i></div><p>${l.conf} de 10 avaliadores confirmados (exemplo). A casa paga pelo destaque, mas a nota só aparece quando chegar a 10.</p></div>${vou}${acoes}</div>`;
  if(l.demo) return capa+`<div class="pad pilha f" style="gap:26px">${cab}
- <div><div class="big"><span class="n" style="${l.nota>l.antes?'color:var(--ink)':''}">${n1(l.nota)}</span><p><b>de 10</b><br>${l.conf} avaliações confirmadas em 90 dias<br>${l.volta}% voltariam</p></div></div>
- <div class="av"><h2>${l.nota>l.antes?'Continua bom, e subindo':'Era melhor há 90 dias'}</h2><p>Última visita comprovada: <b>${l.visita===1?'ontem':`há ${l.visita} dias`}</b>, ${dBr(dataEm(-l.visita))}.</p>${linha(l)}</div>
+ ${vou}${virou(l)||''}
+ ${l.virou?'':`<div><div class="big"><span class="n" style="${l.nota>l.antes?'color:var(--ink)':''}">${n1(l.nota)}</span><p><b>de 10</b><br>${l.conf} avaliações confirmadas em 90 dias<br>${l.volta}% voltariam</p></div></div>`}
+ ${cumpriu(l)}
+ <div class="av"><h2>${l.nota>l.antes?'Continua bom, e subindo':'Caiu depois da mudança'}</h2><p>Última visita comprovada: <b>${l.visita===1?'ontem':`há ${l.visita} dias`}</b>, ${dBr(dataEm(-l.visita))}.</p>${linha(l)}</div>
  ${l.selo?`<div class="av big">${TAMPA}<div><h2 style="margin-bottom:6px">Selo Vale o Rolê</h2><p>Vence em <b>${dBr(dataEm(l.selo))}</b>. Sem visita recente e nota alta, a casa perde.</p></div></div>`:`<div class="av"><h2>Sem selo</h2><p>O selo pede que 80% voltariam. Hoje são ${l.volta}%. A nota mínima será definida no teste.</p></div>`}
  <div class="av"><h2>De onde vem a nota</h2>${barras(l,!l.selo)}${l.selo?'':'<p class="nota-p">O risco vertical marca a nota de 90 dias atrás.</p>'}</div>${acoes}</div>`;
  return capa+`<div class="pad pilha f" style="gap:22px">${cab}
- <div class="sem"><strong>Ainda sem nota</strong><div class="tr" aria-hidden="true"></div><p>0 de 10 avaliadores confirmados. A nota só aparece com 10 pessoas que provaram ter ido, 5 delas nos últimos 180 dias.</p></div>
+ <div class="sem"><strong>Ainda sem nota</strong><div class="tr" aria-hidden="true"></div><p>0 de 10 avaliadores confirmados. A nota só aparece com 10 pessoas que provaram ter ido, 5 delas nos últimos 180 dias.</p></div>${vou}
  ${v?`<div class="tira" style="border-radius:6px"><span>Seu rascunho: ${n1(notaDe(v))}. Só você vê, e não conta como nota do lugar.</span></div>`:''}
  ${l.rec.length?`<div class="av"><h2>Reconhecimento</h2>${l.rec.map(r=>`<p>${esc(r[0])}. <a href="${esc(r[1])}" target="_blank" rel="noopener">Ver a fonte</a></p>`).join('')}</div>`:''}
  <div class="av"><h2>Antes de ir</h2><p>${l.endConf===false?`<b>Endereço a confirmar.</b> As fontes divergem. Um dos endereços achados: ${esc(l.endereco)}`:esc(l.endereco)}</p><p>${preco(l)}. Confirme também o horário com a casa.</p>
  <p style="margin-top:10px"><a class="bt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.nome+(l.endConf===false?'':', '+l.endereco)+', São Paulo')}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
  <p class="nota-p" style="margin-top:12px">O que achamos na pesquisa de 23/12/2026: ${esc(l.evid)}. <a href="${esc(l.fonte)}" target="_blank" rel="noopener">Ver a fonte</a></p></div>${acoes}</div>`};
-T.salvos=()=>{const s=TODOS.filter(l=>S.salvos.includes(l.id));return `<div class="pad pilha g"><h1 tabindex="-1" style="font-size:34px">Seus salvos</h1>${s.length?`<p>No app pronto, se um lugar daqui cair de nota, você recebe o motivo.</p><ul class="l" style="border-top:2px solid var(--ink)">${s.map(item).join('')}</ul>`:`<div style="width:130px">${DES.boteco}</div><p>Nada por aqui ainda. Toque na fitinha ao lado de um lugar para guardar.</p><a class="bt v" href="#inicio">Achar um rolê</a>`}</div>`};
+T.salvos=()=>{const s=TODOS.filter(l=>S.salvos.includes(l.id));return `<div class="pad pilha g"><h1 tabindex="-1" style="font-size:34px">Seus salvos</h1>${s.length?`<p>No app pronto, se um lugar daqui cair de nota, você recebe o motivo.</p>${s.some(l=>l.virou)?`<div class="tira" style="border-radius:6px"><span>A Adega Modelo trocou de dono. A nota agora se divide: ${n1(acha('adega-modelo').antes)} antes e ${n1(acha('adega-modelo').nota)} depois (exemplo). <a href="#lugar-adega-modelo">Ver o que mudou</a></span></div>`:''}<ul class="l" style="border-top:2px solid var(--ink)">${s.map(item).join('')}</ul>`:`<div style="width:130px">${DES.boteco}</div><p>Nada por aqui ainda. Toque na fitinha ao lado de um lugar para guardar.</p><a class="bt v" href="#inicio">Achar um rolê</a>`}</div>`};
 T.avaliar=()=>{const v=S.voto,l=acha(v.lugar);return barra('Avaliar')+`<form class="pad pilha g" id="fav" novalidate style="gap:24px;padding-top:4px"><h1 tabindex="-1" style="font-size:34px">Como foi o rolê?</h1>
  <div><label class="c" for="vlugar">Lugar</label><select id="vlugar">${optLug(v.lugar)}</select><p class="nota-p" id="vtipo" style="margin-top:8px">${l.demo?'Lugar fictício: você vai ver o resultado completo.':'Lugar real: sua avaliação fica só como rascunho seu.'}</p></div>
  <div class="qr" id="qrbox">${qr()}</div>
@@ -404,45 +548,186 @@ T.dono=()=>{const l=acha('adega-modelo');return `<div class="tira cheio"><span>A
  <div style="display:flex;gap:14px;align-items:center"><span class="selo-t" style="background:${GRUPOS.vinho[1]}">${DES.vinho}</span><div><h1 tabindex="-1" style="font-size:32px">Adega Modelo</h1><p class="meta">Painel do dono · plano Na Boa</p><a href="#lugar-adega-modelo" class="lk">Ver como o público vê</a></div></div>
  <div class="num"><div><b>412</b><span>visitas ao perfil em 30 dias</span></div><div><b>63</b><span>pessoas salvaram</span></div><div><b>28</b><span>presenças em 90 dias</span></div></div>
  <div class="av"><h2>Sua nota caiu de 8,4 para 7,7. Quem puxou foi o atendimento.</h2>${barras(l,true)}<p class="nota-p">O risco vertical marca a nota de 90 dias atrás.</p></div>
+ <div class="av pilha" style="gap:12px"><h2 style="margin:0">Prometa a noite</h2><div class="pilha" style="gap:12px" id="pbox">${promDono()}</div></div>
  <div class="av"><h2>Sexta é o dia mais cheio, e o que mais reclama</h2>${[['Qua',3],['Qui',5],['Sex',11],['Sáb',7],['Dom',2]].map(([d,n])=>`<div class="cr"><span>${d}</span><b>${n===1?'1 presença':n+' presenças'}</b><i style="--w:${n/11*100}%;${n===11?'--c:var(--hot)':''}"></i></div>`).join('')}<p>Na sexta, das 20h às 22h, o atendimento ficou em 5,2.</p><p class="nota-p" style="margin-top:6px">Presenças e notas por dia e horário fazem parte do Na Boa. A nota e os critérios são públicos e grátis.</p></div>
  <div class="av pilha" style="gap:12px"><h2 style="margin:0">Responda quem reclamou</h2><div class="fala"><b>Cliente de exemplo, nota 5,5</b><p>O vinho é ótimo, mas esperei 40 minutos para ser atendido na sexta.</p><p style="font-size:14px;margin-top:4px">Presença confirmada (exemplo)</p></div><div id="rbox">${resp()}</div></div>
  </div><div class="jura cheio"><span>Pagar não muda a nota, o selo nem a ordem dos resultados.</span></div><div class="pad"><h2 style="font:800 26px/1.1 Sansita,sans-serif">Planos</h2><p class="nota-p" style="margin:6px 0 14px">Preços são hipótese a testar com 20 donos.</p>
- ${[['Na Área','Grátis','Perfil, QR, nota e critérios, resposta a avaliações, 1 evento por mês e número de visitas ao perfil.'],['Na Boa','R$ 149/mês','Tudo do Na Área, com presenças e notas por dia e horário, evolução mês a mês e eventos sem limite.'],['No Destaque','R$ 399/mês','Tudo do Na Boa, comparação com a média do bairro e posição sempre marcada como “Patrocinado”.']].map(p=>`<div class="pl"><h3>${p[0]}</h3><b>${p[1]}</b><p>${p[2]}</p></div>`).join('')}</div>`};
+ ${[['Na Área','Grátis','Perfil, QR, promessa da noite, nota e critérios, resposta a avaliações, 1 evento por mês e número de visitas ao perfil.'],['Na Boa','R$ 149/mês','Tudo do Na Área, com presenças e notas por dia e horário, evolução mês a mês e eventos sem limite.'],['No Destaque','R$ 399/mês','Tudo do Na Boa, comparação com a média do bairro e posição sempre marcada como “Patrocinado”.']].map(p=>`<div class="pl"><h3>${p[0]}</h3><b>${p[1]}</b><p>${p[2]}</p></div>`).join('')}</div>`};
 const MOD='Oi! Obrigado por contar. Esperar 40 minutos está fora do que a gente quer entregar. Colocamos mais uma pessoa no salão às sextas. Se quiser falar direto, estamos por aqui.';
 const resp=()=>S.resposta?`<div class="resp"><b>Resposta da Adega Modelo</b><p style="white-space:pre-wrap">${esc(S.resposta)}</p></div><button class="lk" id="editar">Editar resposta</button><p class="nota-p">Simulação: nada foi publicado.</p>`:`<label class="c" for="rtxt">Sua resposta</label><textarea id="rtxt" rows="6">${esc(S.rasc??MOD)}</textarea><button class="bt v" id="responder" style="margin-top:10px">Responder em público</button><p class="nota-p" style="margin-top:8px">Dono responde, mas não apaga crítica.</p>`;
+
+// ---------- cumpriu? (promessa da noite) ----------
+const promessa=l=>l.id==='adega-modelo'?S.prom&&[S.prom.o,S.prom.e].filter(Boolean).join('\n'):l.prom;
+const cumpriu=l=>{const p=promessa(l),v=S.cump[l.id],ok=l.cump[0]+(v===true?1:0),t=l.cump[1]+(v===undefined?0:1),x=Math.round(ok/t*100);
+ return `<section class="prom" id="prom"><h2>Cumpriu?</h2>${p?`<p>A casa prometeu para hoje:</p><p class="pq">${esc(p)}</p>${v===undefined?`<div class="duo"><button class="bt" id="cp-s">Cumpriu</button><button class="bt" id="cp-n">Não cumpriu</button></div><p class="nota-p">No app, só responde quem provou que foi. Aqui é simulação.</p>`:`<p><b>Você disse que ${v?'cumpriu':'não cumpriu'}.</b> <button class="lk" id="cp-d">Desfazer</button></p>`}`:'<p>Sem promessa publicada para hoje.</p>'}
+ <div class="tx" style="--w:${x}%"><b>${x}%</b><span>das respostas dizem que a casa cumpriu: ${ok} de ${t} em 30 dias (exemplo)</span><i></i></div></section>`};
+const virou=l=>l.virou?`<section><h2>Virou outro lugar</h2><p style="margin-bottom:12px">Trocou de dono em <b>${dBr(dataEm(-90))}</b>. A nota recomeçou, e a antiga ficou guardada à parte.</p><div class="vir"><div><span>Antes</span><b>${n1(l.antes)}</b><span>${l.virou} avaliações</span></div><div><span>Depois, a que vale</span><b>${n1(l.nota)}</b><span>${l.conf} avaliações confirmadas<br>${l.volta}% voltariam</span></div></div><p class="nota-p" style="margin-top:10px">Mudança confirmada pelo novo dono (exemplo). ${S.salvos.includes(l.id)?'Você salvou, então recebeu o aviso.':'Quem salvou o lugar recebe um aviso.'}</p></section>`:'';
+const promDono=()=>{const p=S.prom;return p?`<div class="fala"><b>Publicada para hoje</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(promessa(acha('adega-modelo')))}</p></div><p><a href="#lugar-adega-modelo" class="lk">Ver na ficha</a></p><button class="bt" id="promre">Trocar promessa</button><p class="nota-p">Simulação: só aparece neste navegador.</p>`
+ :`<div><label class="c" for="po">O que vai ter</label><input type="text" id="po" maxlength="40" value="${esc(S.promr?.o??'Degustação às 20h')}"></div><div><label class="c" for="pe">Entrada ou regra</label><input type="text" id="pe" maxlength="40" value="${esc(S.promr?.e??'Entrada grátis')}"></div><button class="bt v" id="promok">Publicar promessa</button><p class="nota-p">Quem for responde se a casa cumpriu. A taxa fica pública.</p>`};
+
+// ---------- peças do chat ----------
+const lugarTurma=()=>acha(S.esq.pb.e==='mudou'?S.esq.pb.v:CASA);
+const quandoSome=()=>{const d=new Date(S.esq.fim||meioDia());return (d.toDateString()===new Date().toDateString()?'hoje':'amanhã')+' ao meio-dia'};
+const listaDe=k=>[...ROTEIRO[k].map(([de,h,t],i)=>({id:k+i,de,h,t})),...S.esq.salas[k]];
+const relogio=k=>{const l=listaDe(k).filter(m=>m.h),[a,b]=l[l.length-1].h.split(':').map(Number),t=(a*60+b+1)%1440;return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const PES=(n,c)=>{const cor=['#ffc935','#a9d9ef','#f0a9a0','#fff','#d32a17'],p=['#7a4526','#c98a5e','#5a301b','#e0aa83','#8b5433'];return `<svg viewBox="0 0 ${n*34+14} 74" aria-hidden="true" stroke="#1d1213" stroke-width="2">${Array.from({length:n},(_,i)=>`<g transform="translate(${24+i*34} ${i%2?3:0})"><path fill="${cor[(i+c)%5]}" d="M-18 73V46q0-16 18-16t18 16v27z"/><circle cy="15" r="13" fill="${p[(i+c)%5]}"/><path fill="#1d1213" d="M-14 14C-16-6 15-8 15 11 6 13-2 9-5 6-6 11-9 13-14 14z"/></g>`).join('')}</svg>`};
+const DEMOTIRA='<div class="tira cheio"><span>Segunda fase. Pessoas e mensagens fictícias.</span></div>';
+const balao=m=>{const E=S.esq,i=esc(m.id);
+ if(m.sis)return `<li class="sis">${esc(m.t)}${m.aj?'<br><button class="lk" data-folha="ajuda">Ver ajuda</button>':''}</li>`;
+ if(m.eu)return `<li class="m eu"><div><b>${esc(E.apelido)}</b><time>${esc(m.h)}</time><p>${esc(m.t)}</p></div></li>`;
+ if(E.bloq.includes(m.de))return '';
+ if(Object.hasOwn(E.den,m.id))return `<li class="m x"><div>Mensagem denunciada e escondida. No app, a moderação responderia em até 1 hora.<br><button class="lk" data-desden="${i}">Desfazer</button></div></li>`;
+ return `<li class="m"><div><b>${esc(m.de)}</b><time>${esc(m.h)}</time><p>${esc(m.t)}</p></div><button class="ic" data-folha="msg" data-id="${i}" aria-label="Bloquear ou denunciar ${esc(m.de)}">${IC.mais}</button></li>`};
+const votacao=()=>{const p=S.esq.pb;if(p.e==='nada'||p.e==='mudou')return '';const vot=p.e==='votado',outro=PLANOB.find(x=>x!==p.v);
+ return `<li class="vt" id="vt"><h2 tabindex="-1">Lotou ou flopou. Para onde a turma vai?</h2>${PLANOB.map(id=>{const l=acha(id),n=vot?(id===p.v?3:id===outro?1:0):0;return `<label><input type="radio" name="pb" id="pb-${id}" value="${id}" ${p.v===id?'checked':''} ${vot?'disabled':''}><b>${esc(l.nome)}${vot?`: ${n} ${n===1?'voto':'votos'}`:''}</b><p>${esc(cap(l.tipo))}, ${esc(l.bairro)}. ${esc(l.descricao)}</p>${vot?`<i style="--w:${n*25}%"></i>`:''}</label>`}).join('')}
+ <p class="nota-p">Lugares reais. Não sabemos se estão abertos ou cheios: ligue antes de ir.${vot?' Os votos dos amigos são simulados.':''}</p>${vot?`<button class="bt v" id="pbok">Mudar o convite</button><button class="bt" id="pbre">Votar de novo</button>`:'<button class="bt v" id="pbvota">Votar</button><button class="bt" id="pbnao">Deixar como está</button>'}</li>`};
+const fixo=k=>{const l=lugarTurma(),m=S.esq.pb.e==='mudou';
+ if(k==='turma')return `<div class="fixo" id="fixo"><div><span>${m?'O convite mudou para':'Convite: hoje, 21h'}</span><b>${esc(l.nome)}</b></div>${m?'<button class="bt" id="pbcop">Copiar convite</button>':'<button class="bt" id="pbabre">Lotou? Plano B</button>'}</div>`;
+ return k==='duas'&&m?`<div class="fixo" id="fixo"><div><span>Sua turma votou em ir para</span><b>${esc(l.nome)}</b></div></div>`:''};
+const rasc={}, esperas=new Set();
+const papo=k=>`<div class="papo" data-sala="${k}"><header><button class="ic" id="voltar" aria-label="Voltar">${IC.volta}</button><div><h1 tabindex="-1">${{noite:'Bar Exemplo',turma:'Sua turma',duas:'As duas turmas'}[k]}</h1><p>${k==='noite'?FAIXA:k==='turma'?'4 pessoas':`${4+TURMAS[S.esq.tt.q].n} pessoas`}, some ${quandoSome().replace(' ao meio-dia',' 12h')}</p></div><button class="aj" data-folha="ajuda">Ajuda</button><button class="ic" data-folha="sala" aria-label="Opções do Esquenta">${IC.mais}</button></header>
+ <p class="dm">Demonstração: gente, mensagens e horários fictícios.</p>${fixo(k)}
+ <ul class="msgs" role="log" aria-label="Mensagens" tabindex="0">${listaDe(k).map(balao).join('')}${k==='turma'?votacao():''}</ul><p class="dig" id="dig"></p>
+ <div class="rap" role="group" aria-label="Perguntas rápidas">${RAPIDAS[k].map(t=>`<button data-rap="${t}">${t}</button>`).join('')}</div>
+ <form class="esc" id="fmsg"><label class="sr" for="txt">Sua mensagem</label><textarea id="txt" rows="1" maxlength="${MAX}" placeholder="Escreva aqui" enterkeyhint="send">${esc(rasc[k]||'')}</textarea><span id="cont" hidden></span><button class="bt v">Enviar</button></form></div>`;
+const salaAtual=()=>tela.querySelector('.papo')?.dataset.sala;
+const fim=()=>{const u=tela.querySelector('.msgs');if(u)u.scrollTop=u.scrollHeight};
+const poe=(k,m)=>{m={id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),h:m.sis?'':relogio(k),...m};S.esq.salas[k].push(m);guarda();
+ if(salaAtual()===k){const u=tela.querySelector('.msgs'),v=u.querySelector('#vt'),perto=m.eu||u.scrollHeight-u.scrollTop-u.clientHeight<140;v?v.insertAdjacentHTML('beforebegin',balao(m)):u.insertAdjacentHTML('beforeend',balao(m));if(perto)fim()}};
+const depois=(ms,f)=>{const t=setTimeout(()=>{esperas.delete(t);f()},ms);esperas.add(t)};
+const paraEsperas=()=>{esperas.forEach(clearTimeout);esperas.clear();esperandoTurma=false};
+let vez=0, esperandoTurma=false;
+const responde=(k,t)=>{const livres=GENTE[k].filter(n=>!S.esq.bloq.includes(n)),x=t.toLowerCase();
+ if(/socorro|me ajud|ajuda|ass[eé]di|me seguindo|passando mal|com medo|perigo/.test(x)){poe(k,{sis:true,aj:true,t:'Precisa de ajuda agora? Ligue 190 ou procure a equipe da casa.'});return}
+ if((x.match(/\d/g)||[]).length>=8)poe(k,{sis:true,t:'Cuidado ao passar telefone aqui. Prefira combinar dentro do lugar.'});
+ if(!livres.length){poe(k,{sis:true,t:'Você bloqueou todo mundo que responderia nesta demonstração.'});return}
+ const r=(RESP.find(([re])=>re.test(x))||[0,SOLTAS])[1],de=livres[vez%livres.length],txt=r[vez%r.length];vez++;
+ const dig=v=>{if(salaAtual()===k)$('#dig').textContent=v};
+ depois(500,()=>dig(de+' está digitando…'));
+ depois(1700,()=>{dig('');if(S.esq.ok&&!S.esq.bloq.includes(de))poe(k,{de,t:txt})})};
+const envia=(k,t)=>{t=t.trim().slice(0,MAX);if(!t){avisa('Escreva algo antes de enviar');$('#txt').focus();return false}poe(k,{eu:true,t});responde(k,t);return true};
+const zera=(x={})=>{paraEsperas();S.esq={...novoEsq(),...x};for(const k in rasc)delete rasc[k];guarda()};
+
+// telas
+T.esquenta=()=>{const E=S.esq,ok=E.ok;return DEMOTIRA+`<div class="pad pilha g" style="gap:20px"><div><h1 tabindex="-1" style="font-size:36px">Esquenta</h1><p style="margin-top:8px">O papo de quem vai ao mesmo lugar, só naquela noite. Abre com 10 pessoas ou mais e some no dia seguinte.</p></div>
+ ${E.acabou?`<div class="hoje"><h2>O Esquenta acabou</h2><p>As mensagens sumiram ao meio-dia. Foi ao rolê? Conte como estava.</p><a class="bt" href="#avaliar" data-avaliar="${CASA}">Avaliar o Bar Exemplo</a><button class="bt" id="denovo" style="background:none;color:#fff;border-color:#fff">Abrir uma nova noite</button></div>`
+ :`<div class="hoje"><h2>Hoje no Bar Exemplo</h2><p class="dd"><span>${FAIXA} (exemplo)</span><span>Some ${quandoSome()}</span></p>${ok?'<a class="bt" href="#papo">Abrir o papo</a>':'<a class="bt" href="#entrar" data-dest="papo">Eu vou hoje</a>'}</div>`}
+ <div class="lst"><a href="#sua-turma"><h2>Sua turma</h2><span class="meta">${E.pb.e==='mudou'?`O convite mudou para ${esc(lugarTurma().nome)}`:'Lotou ou flopou? Votem no Plano B'}</span>${IC.volta}</a>
+ <a href="#turmas"><h2>Turma encontra turma</h2><span class="meta">${{nada:'Junte a sua com outra que vai hoje',enviada:'Proposta enviada, esperando as duas',aceita:'As duas aceitaram. O papo está aberto'}[E.tt.e]}</span>${IC.volta}</a>
+ <a href="#grupo"><h2>Montar um convite</h2><span class="meta">Lugar, dia e texto pronto para o WhatsApp</span>${IC.volta}</a></div></div>`};
+const idade=()=>S.esq.idade?'<b>Conta única e 18+ confirmados</b><p class="nota-p">Simulação. Guardaríamos só o “18+: sim”, sem documento.</p>':'<b>Uma conta por pessoa, só para maiores de 18</b><p class="nota-p" style="margin:4px 0 10px">Os outros veem o apelido. Por trás dele há uma conta única: quem for expulso não volta com outro nome.</p><button type="button" class="bt" id="idok">Simular checagem</button>';
+T.entrar=()=>{const E=S.esq;return barra('Entrar no Esquenta')+DEMOTIRA+`<form class="pad pilha g" id="fent" novalidate style="gap:22px"><div><h1 tabindex="-1" style="font-size:33px">Hoje no Bar Exemplo</h1><p style="margin-top:8px">${FAIXA} marcaram que vão (exemplo). Com menos de 10, o papo não abre. Os apelidos só aparecem lá dentro, e tudo some ${quandoSome()}.</p></div>
+ <div class="qr" id="idbox" style="display:block">${idade()}</div>
+ <div><label class="c" for="apelido">Seu apelido</label><input type="text" id="apelido" maxlength="16" autocomplete="off" value="${esc(E.apelido)}" aria-describedby="apd"><p class="nota-p" id="apd" style="margin-top:6px">Não use nome completo, telefone nem @.</p></div>
+ <div><h2>Combinados</h2><ul class="reg">${['Não é não. Insistir tira você do papo.','Encontro é dentro do lugar, nunca na casa de alguém.','Sem ofensa, venda ou foto dos outros.','O dono do lugar não lê o papo. A moderação só vê o que for denunciado.'].map(t=>`<li>${IC.ok}<span>${t}</span></li>`).join('')}</ul><label class="ck" style="margin-top:10px"><input type="checkbox" id="regras" ${E.regras?'checked':''}>Li e topo os combinados</label></div>
+ <p class="erro" id="eerro" role="alert"></p><button class="bt v l">Entrar no papo</button></form>`};
+T.papo=()=>papo('noite');T['sua-turma']=()=>papo('turma');T['duas-turmas']=()=>papo('duas');
+T.turmas=()=>{const t=S.esq.tt,o=TURMAS[t.q],c=barra('Turma encontra turma')+DEMOTIRA;
+ if(t.e==='nada')return c+`<div class="pad pilha g"><div><h1 tabindex="-1" style="font-size:33px">Turmas que vão hoje</h1><p style="margin-top:8px">Você vê tamanho e clima, nunca nomes. O papo só abre se as duas turmas aceitarem.</p></div>${Object.entries(TURMAS).map(([k,x],i)=>`<section class="op">${PES(x.n,i*2+1)}<h2>${x.n} pessoas</h2><p>${x.clima}. Chegam às ${x.h}.</p><button class="bt v" data-propor="${k}">Propor juntar as turmas</button></section>`).join('')}</div>`;
+ const ac=t.e==='aceita';return c+`<div class="pad pilha g"><h1 tabindex="-1" style="font-size:33px">${ac?'As duas toparam':'Esperando as duas'}</h1><div class="duas"><div>${PES(4,0)}<h2>Sua turma</h2><p>4 pessoas</p><p class="st" id="st1">${ac?'Aceitou (simulado)':'Votando…'}</p></div><div>${PES(o.n,t.q==='a'?1:3)}<h2>A outra</h2><p>${o.n} pessoas. ${o.clima}</p><p class="st">${ac?'Aceitou (simulado)':'Ainda não respondeu'}</p></div></div>
+ <p>${ac?'O papo das duas turmas está aberto. Agora aparecem os apelidos.':'O papo continua fechado até as duas aceitarem.'}</p>${ac?'<a class="bt v l" href="#duas-turmas">Abrir o papo das turmas</a><button class="bt l" id="ttsair">Separar as turmas</button>':'<button class="bt l" id="ttsair">Cancelar proposta</button>'}</div>`};
+T.vou=id=>{const l=acha(id);return barra('Esquenta')+`<div class="pad pilha g"><div style="width:120px">${DES[l.g]}</div><h1 tabindex="-1" style="font-size:33px">O Esquenta daqui abre no lançamento</h1><p>${l.demo?`A demonstração do papo roda só no Bar Exemplo.`:`${esc(l.nome)} é um lugar real, então não mostramos gente nem mensagem inventada. Ninguém marcou presença ainda.`}</p><p>Depois do lançamento, o papo abre quando 10 pessoas ou mais marcarem que vão.</p><div class="pilha" style="gap:10px"><a class="bt v l" href="#${S.esq.ok?'papo':'entrar'}" data-dest="papo">Ver a demonstração</a><a class="bt l" href="#grupo" data-grupo="${id}">Chamar a turma por convite</a></div></div>`};
+const aceita=()=>{if(S.esq.tt.e!=='enviada'||esperandoTurma)return;esperandoTurma=true;
+ depois(1100,()=>{const s=$('#st1');if(s)s.textContent='Aceitou (simulado)'});
+ depois(2800,()=>{esperandoTurma=false;S.esq.tt={e:'aceita',q:S.esq.tt.q};guarda();if($('#st1')){if(location.hash==='#turmas')mostra();else{passos--;location.replace('#turmas')}}avisa('A outra turma aceitou (simulado)')})};
+const refazSala=()=>{const k=salaAtual();if(!k)return;const u=tela.querySelector('.msgs'),y=u.scrollTop;u.innerHTML=listaDe(k).map(balao).join('')+(k==='turma'?votacao():'');u.scrollTop=y;$('#fixo')?.remove();tela.querySelector('.dm').insertAdjacentHTML('afterend',fixo(k))};
+
+// folha que sobe: ajuda, opções e denúncia
+let antes=null;
+const FOLHA={
+ ajuda:()=>`<h2 tabindex="-1">Precisa de ajuda?</h2><div class="tel"><b>190</b><span>Emergência: ligue para a polícia.</span><b>180</b><span>Violência contra a mulher.</span></div><p>Se estiver no lugar, vá até o balcão e fale com a equipe da casa.</p><button class="bt v" id="equipe">Avisar a equipe da casa</button><p class="nota-p" id="eqr" role="status">Este protótipo não liga nem avisa ninguém de verdade.</p>`,
+ sala:()=>`<h2 tabindex="-1">Esta noite</h2><p>O papo some ${quandoSome()}. O dono do lugar não lê. Seu apelido aqui é <b>${esc(S.esq.apelido)}</b>.</p>${S.esq.bloq.length?`<div><b>Bloqueados</b>${S.esq.bloq.map(n=>`<p style="display:flex;justify-content:space-between;align-items:center">${esc(n)} <button class="lk" data-desbloq="${esc(n)}">Desbloquear</button></p>`).join('')}</div>`:''}<button class="bt" id="simfim">Simular o meio-dia seguinte</button><button class="bt" id="sairesq">Não vou mais: sair e apagar</button>`,
+ msg:id=>{const m=listaDe(salaAtual()).find(x=>x.id===id),n=esc(m.de);return `<h2 tabindex="-1">${n}</h2><p style="overflow-wrap:anywhere">“${esc(m.t)}”</p><button class="bt v" data-denabre="${esc(id)}">Denunciar mensagem</button><button class="bt" data-bloq="${n}">Bloquear ${n}</button>${S.esq.part.includes(m.de)?`<p class="nota-p">Pedido de conversa enviado (simulado). Só abre se ${n} aceitar.</p>`:`<button class="bt" data-part="${n}">Pedir conversa particular</button>`}`},
+ den:id=>`<h2 tabindex="-1">O que aconteceu?</h2><p>A mensagem some para você na hora. Quem escreveu não fica sabendo quem denunciou.</p>${MOTIVOS.map(x=>`<button class="bt" data-den="${esc(id)}" data-mot="${x}">${x}</button>`).join('')}`};
+const trava=v=>{tela.inert=$('nav.baixo').inert=$('#lado').inert=v};
+const abre=(t,id)=>{$('#aviso').classList.remove('on');$('#folha')?.remove();const f=document.createElement('div');f.id='folha';f.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${{ajuda:'Ajuda',sala:'Opções',msg:'Mensagem',den:'Denunciar'}[t]}">${FOLHA[t](id)}<button class="bt" data-fecha>Fechar</button></div>`;$('#app').append(f);trava(true);f.querySelector('h2').focus()};
+const fecha=(volta=true)=>{const f=$('#folha');if(f){f.remove();trava(false);if(volta)(antes?.isConnected?antes:$('#txt'))?.focus()}antes=null};
+document.addEventListener('keydown',e=>{const f=$('#folha');
+ if(f&&e.key==='Escape')fecha();
+ else if(f&&e.key==='Tab'){const b=[...f.querySelectorAll('button')],a=document.activeElement;if(e.shiftKey&&(a===b[0]||a.tagName==='H2')){e.preventDefault();b[b.length-1].focus()}else if(!e.shiftKey&&a===b[b.length-1]){e.preventDefault();b[0].focus()}}
+ else if(e.target.id==='txt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#fmsg').requestSubmit()}});
+const convPB=()=>{const l=lugarTurma();return `Mudança de plano: o Bar Exemplo (lugar fictício) lotou.\nAgora é no ${l.nome}, em ${l.bairro}. Endereço: ${l.endereco}.\nMesma turma, hoje. Ponto de encontro: dentro do lugar.\nVou confirmar com a casa se está aberta e tem lugar.`};
+const copia=(t,falha)=>{try{navigator.clipboard.writeText(t).then(()=>avisa('Convite copiado'),falha)}catch(x){falha()}};
+const trocaProm=f=>{const l=acha(rota()[1]);f(l.id);guarda();$('#prom').outerHTML=cumpriu(l);($('#cp-d')||$('#cp-s')).focus()};
+// devolve true quando o toque era daqui
+const toqueEsq=(b,d)=>{const E=S.esq,k=salaAtual();
+ if(d.dest)E.destino=d.dest;
+ if(d.folha){antes=b;abre(d.folha,d.id)}
+ else if('fecha' in d)fecha();
+ else if(d.rap)envia(k,d.rap);
+ else if(d.denabre)abre('den',d.denabre);
+ else if(d.den){E.den[d.den]=d.mot;guarda();fecha(false);refazSala();[...tela.querySelectorAll('[data-desden]')].find(x=>x.dataset.desden===d.den)?.focus();avisa('Denúncia registrada (simulação)')}
+ else if(d.desden){delete E.den[d.desden];guarda();refazSala();$('#txt').focus()}
+ else if(d.bloq){if(!E.bloq.includes(d.bloq))E.bloq.push(d.bloq);guarda();fecha(false);refazSala();$('#txt').focus();avisa(`Você bloqueou ${d.bloq}. Vocês não se veem mais.`)}
+ else if(d.desbloq){E.bloq=E.bloq.filter(n=>n!==d.desbloq);guarda();refazSala();abre('sala')}
+ else if(d.part){E.part.push(d.part);guarda();fecha();avisa(`Pedido enviado (simulado). Só abre se ${d.part} aceitar.`)}
+ else if(b.id==='equipe')$('#eqr').textContent='Simulação: no app, a equipe receberia um aviso. Ninguém foi avisado agora.';
+ else if(b.id==='idok'){E.idade=true;$('#idbox').innerHTML=idade();avisa('Conta e idade confirmadas (simulação)');$('#apelido').focus()}
+ else if(b.id==='simfim'){fecha(false);zera({acabou:true});location.hash='esquenta'}
+ else if(b.id==='sairesq'){fecha(false);zera();location.hash='esquenta';setTimeout(()=>avisa('Você saiu e suas mensagens foram apagadas'),150)}
+ else if(b.id==='denovo'){zera();mostra()}
+ else if(d.propor){E.tt={e:'enviada',q:d.propor};guarda();mostra()}
+ else if(b.id==='ttsair'){paraEsperas();E.tt={e:'nada',q:''};E.salas.duas=[];guarda();mostra()}
+ else if(b.id==='pbabre'){if(E.pb.e==='nada')E.pb={e:'aberto',v:''};guarda();refazSala();$('#vt').scrollIntoView();$('#vt h2').focus({preventScroll:true})}
+ else if(b.id==='pbnao'){E.pb={e:'nada',v:''};guarda();refazSala();$('#pbabre').focus()}
+ else if(b.id==='pbvota'){if(!E.pb.v){avisa('Escolha um dos três lugares');$('#vt input').focus();return true}E.pb.e='votado';guarda();refazSala();fim();$('#pbok').focus();avisa('Sua turma votou (simulado)')}
+ else if(b.id==='pbre'){E.pb.e='aberto';guarda();refazSala();fim();$('#pb-'+E.pb.v).focus()}
+ else if(b.id==='pbok'){E.pb.e='mudou';guarda();refazSala();poe('turma',{sis:true,t:`A turma decidiu. O convite agora é para ${acha(E.pb.v).nome}. Confirme com a casa antes de ir.`});fim();$('#pbcop').focus()}
+ else if(b.id==='pbcop')copia(convPB(),()=>avisa('Não deu para copiar neste navegador'));
+ else if(b.id==='cp-s'||b.id==='cp-n')trocaProm(i=>S.cump[i]=b.id==='cp-s');
+ else if(b.id==='cp-d')trocaProm(i=>delete S.cump[i]);
+ else if(b.id==='promok'){const o=$('#po').value.trim(),e=$('#pe').value.trim();if(!o){avisa('Escreva o que vai ter');$('#po').focus();return true}S.prom={o,e};delete S.cump['adega-modelo'];guarda();$('#pbox').innerHTML=promDono();$('#promre').focus();avisa('Promessa publicada (simulação)')}
+ else if(b.id==='promre'){S.promr=S.prom;S.prom=null;guarda();$('#pbox').innerHTML=promDono();$('#po').focus()}
+ else return false;
+ return true};
 
 // ---------- texto ao lado do celular ----------
 const LADO={
  inicio:['Três escolhas e a lista já muda','Onde, quando e com quem. Troque a hora do rolê e veja a rua mudar junto. O resto dos filtros fica guardado, para não pesar.','São 40 lugares reais da pesquisa de dezembro de 2026. Nenhum tem nota, porque ninguém avaliou ainda.'],
  real:['Lugar real, sem nota inventada','A ficha mostra só o que tem fonte: prêmio, endereço e o sinal mais recente de que a casa está ativa. A nota fica vazia até 10 pessoas provarem que foram.','Endereços e horários vieram de resumos de busca. Precisam de confirmação antes do lançamento.'],
- demo:['Aqui está a nossa diferença','Outros guias dão a nota. A gente mostra se ela ainda vale: última visita comprovada, tendência em 90 dias e um selo que vence.','Lugar fictício. Todos os números desta tela são de demonstração.'],
+ demo:['Aqui está a nossa diferença','Outros guias dão a nota. A gente mostra se ela ainda vale: última visita comprovada, se a casa cumpriu o que prometeu e um selo que vence.','Lugar fictício. Todos os números desta tela são de demonstração.'],
  patro:['Pagou, apareceu, e segue sem nota','O destaque compra posição, sempre com o rótulo “Patrocinado”. Não compra nota nem selo.','Lugar fictício que acabou de abrir.'],
+ virou:['Virou outro lugar','Trocou de dono, chef ou preço? A nota se divide em antes e depois. A antiga fica guardada, e quem salvou recebe aviso.','Adega fictícia. No app, a mudança precisa de fonte ou confirmação do dono.'],
+ esquenta:['O papo de quem vai hoje','Quem marcou “Eu vou” conversa antes de sair de casa. Serve para achar mesa, companhia e saber se tem fila.','Segunda fase. Só abre com 10 pessoas ou mais, idade checada e moderação de plantão.'],
+ entrar:['Apelido na frente, conta única atrás','Entrar pede checagem de idade, apelido e os combinados. Antes disso, só se vê a faixa de pessoas, nunca uma lista.','A checagem é simulada.'],
+ papo:['Um chat com hora para acabar','Escreva ou toque numa pergunta rápida. Nos três pontos ao lado de cada mensagem dá para bloquear e denunciar. A do Vitão está ali para testar.','Todo mundo aqui é fictício e as respostas são automáticas. O que você escreve fica só neste navegador.'],
+ 'sua-turma':['Lotou? A turma vota e segue','O Plano B abre uma votação com três opções. A que ganha vira o novo convite, sem refazer a combinação.','Os amigos e os votos são simulados. As opções são lugares reais, só com fatos da nossa base.'],
+ turmas:['Turma encontra turma','Quem combina é grupo com grupo. Cada lado vê tamanho e clima, e as duas turmas precisam aceitar.','As turmas e o aceite são simulados.'],
+ 'duas-turmas':['As duas toparam','Só agora os apelidos aparecem. Bloquear, denunciar e pedir ajuda continuam à vista.','Conversa simulada.'],
+ vou:['Lugar real, papo vazio','Não inventamos gente em lugar de verdade. O Esquenta daqui só abre no lançamento.','Use a demonstração para ver o papo funcionando.'],
  salvos:['O que você guardou','Salvar serve para voltar depois e para receber um aviso se o lugar piorar.','O aviso de queda ainda não existe neste protótipo.'],
  avaliar:['Trinta segundos, seis toques','Cinco critérios, um “voltaria?” e a prova de que você foi. Sem texto obrigatório.','O QR é simulado e nada é publicado. Avaliação de lugar real fica só como rascunho seu.'],
  resultado:['A conta fica à mostra','Quem avalia entende quanto a opinião pesa e por quê. Isso ajuda a confiar na nota dos outros.','Resultado de demonstração.'],
  grupo:['Sair junto, com cuidado','O convite sai pronto para o WhatsApp. O encontro é sempre dentro do lugar, e quem está de fora não vê nomes.','Segunda fase. Só abre com verificação de idade e gente de plantão na moderação.'],
- dono:['O dono vê o que consertar','Em vez de só uma nota, o painel aponta o critério que derrubou a casa e deixa responder na hora. O plano pago acrescenta a análise por dia e horário.','Adega fictícia. Preços dos planos são hipótese a testar com 20 donos.']};
-const NAV=[['inicio','Rolês','rua'],['salvos','Salvos','salvar'],['avaliar','Avaliar','nota'],['grupo','Grupo','grupo'],['dono','Sou dono','dono']];
+ dono:['O dono vê o que consertar','O painel aponta o critério que derrubou a nota, publica a promessa da noite e deixa responder na hora. O plano pago acrescenta a análise por dia e horário.','Adega fictícia. Preços dos planos são hipótese a testar com 20 donos.']};
+const NAV=[['inicio','Rolês','rua'],['salvos','Salvos','salvar'],['esquenta','Esquenta','papo'],['avaliar','Avaliar','nota'],['dono','Sou dono','dono']];
 
 // ---------- rotas ----------
 const hora=()=>$('#sala').dataset.h=(PER.find(p=>p[0]===S.f.quando)||PER[2])[1];
-const rota=()=>{const h=location.hash.slice(1);if(h.startsWith('lugar-')&&acha(h.slice(6)))return['lugar',h.slice(6)];if(h==='resultado'&&!S.votos[S.ultimo])return['avaliar'];return[T[h]&&h!=='lugar'?h:'inicio']};
+const rota=()=>{const h=location.hash.slice(1);
+ if(h.startsWith('vou-')&&acha(h.slice(4)))return h.slice(4)===CASA?[S.esq.ok?'papo':'entrar']:['vou',h.slice(4)];
+ if(S.esq.ok&&S.esq.fim<Date.now())zera({acabou:true});
+ if(FECHADAS.includes(h)&&!S.esq.ok){if(S.esq.acabou)return['esquenta'];S.esq.destino=h;return['entrar']}
+ if(h==='entrar'&&S.esq.ok)return['papo'];
+ if(h==='duas-turmas'&&S.esq.tt.e!=='aceita')return['turmas'];if(h.startsWith('lugar-')&&acha(h.slice(6)))return['lugar',h.slice(6)];if(h==='resultado'&&!S.votos[S.ultimo])return['avaliar'];return[Object.hasOwn(T,h)&&h!=='lugar'&&h!=='vou'?h:'inicio']};
 const rol={};let atual='',passos=0;
 const mostra=(foco=true)=>{const[r,id]=rota(),chave=r+(id||'');if(atual)rol[atual]=tela.scrollTop;
- tela.innerHTML=T[r](id);hora();
- const lk=r==='lugar'?(acha(id).patro?'patro':acha(id).demo?'demo':'real'):r;
+ fecha(false);tela.innerHTML=T[r](id);hora();$('nav.baixo').hidden=!!salaAtual();if(salaAtual()){cresce();fim()}if(r==='turmas')aceita();
+ const lk=r==='lugar'?(acha(id).patro?'patro':acha(id).virou?'virou':acha(id).demo?'demo':'real'):r;
  [$('#ltit').textContent,$('#ltxt').textContent,$('#lsim').textContent]=LADO[lk];
- const nv=r==='lugar'?'inicio':r==='resultado'?'avaliar':r;
+ const nv=r==='lugar'?'inicio':r==='resultado'?'avaliar':[...FECHADAS,'entrar','vou','grupo'].includes(r)?'esquenta':r;
  $('nav.baixo').innerHTML=NAV.map(([k,t,i])=>`<a href="#${k}" ${k===nv?'aria-current="page"':''}>${IC[i]}<span>${t}</span></a>`).join('');
  tela.scrollTop=['inicio','salvos'].includes(r)?rol[chave]||0:0;atual=chave;
  if(foco)$('#aviso').classList.remove('on');
  if(foco)tela.querySelector('h1')?.focus({preventScroll:true})};
+const cresce=()=>{const t=$('#txt');t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,120)+'px';const c=$('#cont'),n=t.value.length;c.hidden=n<MAX-60;c.textContent=`${n} de ${MAX}`};
 const refaz=()=>{$('#res').innerHTML=resultados()};
 const sinc=()=>{const y=tela.scrollTop;mostra(false);tela.scrollTop=y};
 
 // ---------- toques ----------
 addEventListener('hashchange',()=>{passos++;mostra()});
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(toqueEsq(b,d))return;
  if(b.id==='voltar'){if(passos>0){passos-=2;history.back()}else location.hash='inicio';return}
  if(d.salvar){const on=!S.salvos.includes(d.salvar);S.salvos=on?[...S.salvos,d.salvar]:S.salvos.filter(x=>x!==d.salvar);b.setAttribute('aria-pressed',on);guarda();avisa(on?'Salvo':'Tirado dos salvos');if(rota()[0]==='salvos'){sinc();tela.querySelector('h1').focus({preventScroll:true})}return}
  if(d.quando){S.f.quando=S.f.quando===d.quando?'':d.quando;document.querySelectorAll('[data-quando]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.quando===S.f.quando));hora();refaz();return}
@@ -460,7 +745,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(b.id==='editar'){S.rasc=S.resposta;S.resposta='';$('#rbox').innerHTML=resp();$('#rtxt').focus()}
 });
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='busca'){S.f.q=t.value;refaz()}
+ if(t.id==='txt'){rasc[salaAtual()]=t.value;cresce()}
+ else if(t.id==='apelido')S.esq.apelido=t.value;
+ else if(t.id==='regras')S.esq.regras=t.checked;
+ else if(t.name==='pb'){S.esq.pb.v=t.value;guarda()}
+ else if(t.id==='po'||t.id==='pe')S.promr={o:$('#po').value,e:$('#pe').value};
+ else if(t.id==='busca'){S.f.q=t.value;refaz()}
  else if(t.dataset.f){S.f[t.dataset.f]=t.value;refaz()}
  else if(t.id==='vlugar'){S.voto.lugar=t.value;$('#vtipo').textContent=acha(t.value).demo?'Lugar fictício: você vai ver o resultado completo.':'Lugar real: sua avaliação fica só como rascunho seu.'}
  else if(/^c\d$/.test(t.name)){S.voto.n[+t.name[1]]=+t.value}
@@ -468,12 +758,20 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='rtxt')S.rasc=t.value;
  else if(t.id==='glugar'||t.id==='gdia'||t.id==='ghora'||t.name==='tom'){S.gr[{glugar:'lugar',gdia:'dia',ghora:'hora'}[t.id]||'tom']=t.value;const x=passou();$('#gerro').textContent=x?ERRO_DIA:'';$('#gdia').setAttribute('aria-invalid',x);$('#convite').value=msg()}
 });
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='fav')return;const v=S.voto,f=v.n.findIndex(x=>x===null),i=f>=0?f:v.volta===null?5:-1;
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='fmsg'){const k=salaAtual(),t=$('#txt');if(envia(k,t.value)){t.value='';rasc[k]='';cresce();t.focus()}return}
+ if(e.target.id==='fent'){const E=S.esq,a=E.apelido.trim().replace(/\s+/g,' '),[m,q]=!E.idade?['Falta a checagem de conta e idade.','#idok']:a.length<2?['Escolha um apelido com pelo menos 2 letras.','#apelido']:/@|\d{5}/.test(a)?['Tire o telefone ou o @ do apelido.','#apelido']:NOMES.some(n=>limpo(n)===limpo(a))?['Já tem alguém com esse apelido nesta noite.','#apelido']:!E.regras?['Falta aceitar os combinados.','#regras']:[];
+  $('#eerro').textContent=m||'';if(m){$(q).focus();return}
+  const dst=FECHADAS.includes(E.destino)?E.destino:'papo';S.esq={...novoEsq(),ok:true,idade:true,regras:true,apelido:a,fim:meioDia()};guarda();
+  if(location.hash==='#'+dst)mostra();else{passos--;location.replace('#'+dst)}return}
+ if(e.target.id!=='fav')return;const v=S.voto,f=v.n.findIndex(x=>x===null),i=f>=0?f:v.volta===null?5:-1;
  if(i>=0){$('#ferro').textContent=`Falta responder: ${i<5?CRIT[i]:'Você voltaria?'}`;const c=$('#cr'+i);c.scrollIntoView({block:'center'});c.querySelector('input').focus({preventScroll:true});avisa($('#ferro').textContent);return}
  S.votos[v.lugar]=structuredClone(v);S.ultimo=v.lugar;S.voto=novoVoto();guarda();location.hash='resultado'});
 
+document.addEventListener('error',e=>{const id=e.target.dataset?.foto;if(id){acha(id).fotoFalhou=true;sinc()}},true);
+
 // ---------- começa ----------
-const comeca=d=>{if(d&&d.f)S={...S,...d,salvos:limpaSalvos(d.salvos),votos:limpaVotos(d.votos)};mostra(false)};
+const comeca=d=>{if(d&&d.f)S={...S,...d,salvos:limpaSalvos(d.salvos),votos:limpaVotos(d.votos),esq:limpaEsq(d.esq),prom:limpaProm(d.prom),promr:limpaProm(d.promr),cump:limpaCump(d.cump)};mostra(false)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(comeca):comeca(hot?.data);
 }
