@@ -1,0 +1,17 @@
+{
+  "name": "vingou-piloto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Piloto da Vingou: votação da turma, código da casa e Cumpriu?",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13 <25" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning servidor.js",
+    "exemplo": "node --disable-warning=ExperimentalWarning scripts/exemplo.js",
+    "copia": "node --disable-warning=ExperimentalWarning scripts/copia.js",
+    "test": "node --disable-warning=ExperimentalWarning --test testes/regras.test.js testes/seguranca.test.js testes/painel.test.js testes/auditoria.test.js",
+    "test:tela": "node --disable-warning=ExperimentalWarning --test testes/tela.test.js"
+  },
+  "dependencies": { "qrcode-generator": "2.0.4" },
+  "devDependencies": { "jsqr": "1.4.0" }
+}

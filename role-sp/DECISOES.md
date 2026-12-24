@@ -44,3 +44,10 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 28. **Lançamento em 15/2/2027, com teto de R$ 2.500.** Vale o plano de `marketing/plano.md`, com os critérios de parar. O teto não inclui registro do nome, advogado nem hospedagem.
 29. **O piloto tem só três funções de verdade:** código que muda sozinho na casa, resposta "Cumpriu?" e votação da turma por link. Chat, nota pública, selo e cobrança automática ficam fora do piloto.
 30. **Trava:** se as três não funcionarem em celular de verdade até 5/2, a data muda.
+
+## Depois da auditoria do piloto
+
+31. **Um código não vale para uma multidão.** Cada código aceita poucas respostas antes de mudar (H: 10). Um pico fora do comum marca a noite como "conferir" no painel e ela não entra em número divulgado até um sócio olhar.
+32. **Só responde depois da hora prometida.**
+33. **Relatos de segurança têm senha própria**, separada do painel. Quem vende plano não recebe.
+34. **O QR prova que alguém esteve perto do código, não que são pessoas diferentes.** Dizer isso sempre que falarmos da resposta.
