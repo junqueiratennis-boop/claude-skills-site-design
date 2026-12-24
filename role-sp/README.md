@@ -4,7 +4,7 @@
 - `prototipo/index.html`: protótipo clicável do app
 - `donos/`: página para donos de lugares, com o vídeo de apresentação
 - `videos/`: filme para donos de bar e animação do grupo de amigos (geradores em `fonte/animacao/`)
-- `marketing/`: plano de lançamento e peças prontas
+- `marketing/`: plano de lançamento, agenda até 15/2 e peças prontas
 - `pesquisa/concorrencia.md`: o que funciona na concorrência
 - `fonte/`: arquivos que geram as páginas (`python3 fonte/build.py`)
 - `DECISOES.md`: decisões em vigor; valem sobre os relatórios

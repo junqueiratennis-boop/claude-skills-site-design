@@ -38,3 +38,9 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 25. **Entra na página do dono: "Publique a noite uma vez".** O dono preenche atração, hora e entrada e recebe a imagem para o story. Primeiro teste é feito à mão, com 5 casas.
 26. **Lançamento: Circuito Vingou (H).** 10 casas em Pinheiros e Vila Madalena, 3 fins de semana, uma promessa por noite, resposta só de quem provou que foi. Entrada grátis para a casa. Um anfitrião do bairro, não vários influenciadores.
 27. **Fica para depois:** "Melhor que o último?" (Top 10 pessoal). Não prometer aumento de receita ou movimento a donos.
+
+## Plano aprovado pelos sócios (24/12/2026)
+
+28. **Lançamento em 15/2/2027, com teto de R$ 2.500.** Vale o plano de `marketing/plano.md`, com os critérios de parar. O teto não inclui registro do nome, advogado nem hospedagem.
+29. **O piloto tem só três funções de verdade:** código que muda sozinho na casa, resposta "Cumpriu?" e votação da turma por link. Chat, nota pública, selo e cobrança automática ficam fora do piloto.
+30. **Trava:** se as três não funcionarem em celular de verdade até 5/2, a data muda.
