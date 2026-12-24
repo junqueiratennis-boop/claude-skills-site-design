@@ -1,0 +1,88 @@
+[
+ {
+  "t": "Era bom.\nNinguém avisou\nque piorou.",
+  "s": "",
+  "bg": "k",
+  "img": [],
+  "leg": "Sabe aquele rolê que era bom, e ninguém avisou que piorou?",
+  "dur": 5.2
+ },
+ {
+  "t": "O guia que mostra\nse o lugar\ncontinua bom",
+  "s": "Rolês em São Paulo",
+  "bg": "r",
+  "img": [
+   "s1"
+  ],
+  "leg": "O Vingou é um guia de rolês em São Paulo, que mostra se o lugar continua bom.",
+  "dur": 6.06
+ },
+ {
+  "t": "Escolha a hora\ne veja os lugares",
+  "s": "Bar, samba, balada, parque",
+  "bg": "w",
+  "img": [
+   "alto"
+  ],
+  "leg": "Você escolhe a hora e a região, e vê os lugares: bar, samba, balada, parque.",
+  "dur": 7.26
+ },
+ {
+  "t": "Nota de quem\nfoi de verdade",
+  "s": "A visita recente pesa mais",
+  "bg": "y",
+  "img": [
+   "s3"
+  ],
+  "leg": "A nota vem de quem provou que foi. E a visita recente pesa mais que a antiga.",
+  "dur": 6.54
+ },
+ {
+  "t": "Cumpriu?",
+  "s": "A casa promete, quem foi confirma",
+  "bg": "w",
+  "img": [
+   "s4"
+  ],
+  "leg": "A casa prometeu samba às nove? Quem foi conta se ela cumpriu.",
+  "dur": 5.58
+ },
+ {
+  "t": "Esquenta:\no papo de quem\nvai hoje",
+  "s": "Some no dia seguinte",
+  "bg": "r",
+  "img": [
+   "s5"
+  ],
+  "leg": "No Esquenta, você conversa com quem vai ao mesmo lugar naquela noite. No dia seguinte, o papo some.",
+  "dur": 8.38
+ },
+ {
+  "t": "É dono\nde um lugar?",
+  "s": "Perfil grátis",
+  "bg": "y",
+  "img": [
+   "s6"
+  ],
+  "leg": "É dono de um lugar? O perfil é grátis. Você responde às avaliações, e vê o que precisa melhorar.",
+  "dur": 8.55
+ },
+ {
+  "t": "Pagar nunca\nmuda a nota",
+  "s": "",
+  "bg": "k",
+  "img": [
+   "s6"
+  ],
+  "leg": "E pagar nunca muda a nota.",
+  "dur": 3.14
+ },
+ {
+  "t": "",
+  "s": "",
+  "bg": "fim",
+  "img": [],
+  "leg": "Vingou. Qual vai ser o rolê?",
+  "dur": 5.94
+ }
+]

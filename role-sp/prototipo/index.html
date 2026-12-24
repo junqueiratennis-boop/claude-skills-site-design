@@ -383,7 +383,7 @@ T.inicio=()=>{const f=S.f,c=`<span class="logo" role="img" aria-label="Vingou">$
  <div class="seg" role="group" aria-label="Quando">${PER.map(p=>`<button data-quando="${p[0]}" id="q-${p[1]}" aria-pressed="${f.quando===p[0]}">${p[2]}</button>`).join('')}</div>
  <div class="duo"><select id="onde" data-f="onde" aria-label="Região">${opt(ONDE,f.onde)}</select><button class="bt" id="bfil" data-folha="filtros">${tFiltros()}</button></div>
  <div id="res">${resultados()}</div>
- <footer class="pe"><a class="lk" href="#dono">Sou dono de um lugar</a></footer></div>`};
+ <footer class="pe"><a class="lk" href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf" target="_blank" rel="noopener">Sou dono de um lugar</a><a class="lk" href="#dono">Ver o painel do dono</a></footer></div>`};
 const mapa=l=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.nome+(l.endConf===false?'':', '+l.endereco)+', São Paulo')}`;
 T.lugar=id=>{const l=acha(id),v=S.votos[id],f=temFoto(l),real=!l.demo;
  const topo=`<div class="capa ${f?'foto':'cheio'}" ${f?'':`style="background:${GRUPOS[l.g][1]}"`}>${barra(bSalvar(l))}${f?`<img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" data-foto="${id}">`:`<div class="fig">${DES[l.g]}</div>`}</div>${f?credito(l):''}`;

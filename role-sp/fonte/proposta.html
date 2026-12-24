@@ -7,29 +7,10 @@
 <meta name="claude:search" content="Proposta do Vingou, um guia de rolês em São Paulo que mostra se o lugar continua bom. Página curta para conversa entre sócios: a ideia, o problema, quatro diferenças, três planos, onde começa e o que decidir. Concorrência, cálculo da nota, segurança, custos e fontes ficam num bloco fechado. Visual limpo, em vermelho e amarelo.">
 <style>
 {{BASE}}
-.b{padding:clamp(64px,8vw,120px) max(6vw,20px)}
-.b>*{max-width:1180px;margin-inline:auto}
-h1{font-size:clamp(42px,6.2vw,80px);line-height:1;max-width:14ch}
-h2{font-size:clamp(33px,4.4vw,54px);max-width:18ch}
-p{max-width:60ch}.ld{font-size:clamp(19px,1.8vw,23px)}.p{font-size:15px}
-.red{background:var(--red);color:#fff}.sun{background:var(--sun);color:#1d1213;--ink:#1d1213}
-.red :focus-visible{outline-color:#fff;box-shadow:none}
-.bt{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;border-radius:8px;background:var(--sun);color:#1d1213;font-weight:700;font-size:18px;text-decoration:none}.bt:hover{background:#ffd866}
-.cp{background:var(--red);color:#fff;padding:32px max(6vw,20px) clamp(56px,6vw,90px)}.cp>*{max-width:1180px;margin-inline:auto}
-.cp .logo{display:flex;font-size:34px}.cp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(36px,5vw,72px)}
-.cp .in>div{display:grid;gap:26px;justify-items:start}.cp .in:not(:has(figure)){grid-template-columns:1fr}
-.cp h1{font-size:clamp(42px,5.4vw,70px)}
-.cp figure{margin:0}.cp img{display:block;width:100%;height:auto;border-radius:12px}.cp figcaption{font-size:14px;margin-top:8px}.cp figcaption a{display:inline-block;padding-block:2px}
-.cp :focus-visible{outline-color:#fff;box-shadow:none}
-.av{padding:16px max(6vw,20px);background:#1d1213;color:#fff;font-size:16px}.av p{max-width:1180px;margin:auto}
+{{PAG}}.av{padding:16px max(6vw,20px);background:#1d1213;color:#fff;font-size:16px}.av p{max-width:1180px;margin:auto}
 .um{display:grid;grid-template-columns:auto 1fr;gap:24px 64px;align-items:center}.um b{font:800 clamp(130px,21vw,270px)/.8 "Sansita",sans-serif;color:var(--hot)}.um>div{display:grid;gap:18px}
-.li{list-style:none;margin:clamp(30px,4vw,48px) auto 0;padding:0}.li>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 40px;padding:22px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);align-items:baseline}
-.li p,.pc p{font-size:clamp(17px,1.5vw,20px)}
-.li h3{font-size:clamp(24px,2.6vw,33px)}
 .dois{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(16px,6vw,90px);margin-top:clamp(40px,6vw,80px)!important}
 .dois figure{margin:0}.dois img{display:block;width:100%;height:auto;border:7px solid #1d1213;border-radius:30px;outline:1px solid var(--line)}.dois figcaption{margin-top:12px;font-size:16px}
-.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:clamp(30px,4vw,48px)!important}.pc b{display:block;font:800 clamp(34px,4.4vw,54px)/1.1 "Sansita",sans-serif}.pc h3{font-size:21px;margin-bottom:4px}
-.nt{margin-top:34px!important;display:grid;gap:10px}
 /* detalhes */
 .det>summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;font:800 clamp(25px,3vw,36px)/1.1 "Sansita",sans-serif;border-block:1px solid var(--line)}
 .det>summary::after{content:"";width:13px;height:13px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 8px 6px}.det[open]>summary::after{transform:rotate(225deg)}
@@ -62,7 +43,7 @@ p{max-width:60ch}.ld{font-size:clamp(19px,1.8vw,23px)}.p{font-size:15px}
  <div class="dois"><figure><img src="{{TELA1}}" width="624" height="1280" loading="lazy" alt="Tela inicial do app com a lista de lugares"><figcaption>Lugares reais, ainda sem nota{{TELACRED}}</figcaption></figure><figure><img src="{{TELA2}}" width="624" height="1280" loading="lazy" alt="Ficha do Bar Exemplo, com nota 9,0"><figcaption>Ficha de um bar fictício</figcaption></figure></div></section>
 <section class="b" id="dinheiro"><h2>O perfil é grátis. A casa paga por mais.</h2>
  <div class="pc"><div><h3>Na Área</h3><b>Grátis</b><p>Perfil, nota e resposta ao cliente.</p></div><div><h3>Na Boa</h3><b>R$ 149/mês</b><p>Análise por dia e horário.</p></div><div><h3>No Destaque</h3><b>R$ 399/mês</b><p>Posição marcada como “Patrocinado”.</p></div></div>
- <div class="nt"><p class="ld"><b>Pagar nunca muda a nota.</b></p><p>Preços são hipótese. Dez casas no Na Boa dão R$ 1.490 por mês.</p></div></section>
+ <div class="nt"><p class="ld"><b>Pagar nunca muda a nota.</b></p><p>Preços são hipótese. Dez casas no Na Boa dão R$ 1.490 por mês.</p><p><a class="donos" href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf">Ver a página para donos</a></p></div></section>
 <section class="b red" id="onde"><h2>Começa em Pinheiros e Vila Madalena</h2>
  <ol class="li"><li><h3>Validar</h3><p>2 a 3 semanas. Conversar com quem sai e com donos.</p></li><li><h3>Primeira versão</h3><p>6 a 10 semanas. Guia, avaliação e cobrança.</p></li><li><h3>Chat e turmas</h3><p>8 a 12 semanas. Só com idade verificada e gente de plantão.</p></li><li><h3>A cidade</h3><p>6 a 8 semanas. Outros bairros. App nas lojas só depois.</p></li></ol></section>
 <section class="b" id="decisoes"><h2>O que vocês decidem agora</h2>
@@ -162,7 +143,7 @@ const desenha=()=>{if(!svg.clientWidth)return;const W=svg.clientWidth,H=svg.clie
 const roG=new ResizeObserver(desenha);roG.observe(svg);desenha();
 // lista de fontes, tirada dos próprios links da página
 const nomes={'b9.com.br':'B9','meioemensagem.com.br':'Meio & Mensagem','kantar.com':'Kantar','exame.com':'Exame','play.google.com':'Google Play','mobiletime.com.br':'Mobile Time','centraldovarejo.com.br':'Central do Varejo','borae.app':'Boraê','apps.apple.com':'App Store','scc10.com.br':'SCC10','support.google.com':'Google','tudocelular.com':'TudoCelular','phys.org':'Phys.org','em360tech.com':'EM360Tech','app.dealroom.co':'Dealroom','www12.senado.leg.br':'Senado','crunchbase.com':'Crunchbase','baguete.com.br':'Baguete','open.spotify.com':'Spotify','brborala.com':'Bora La','eshoje.com.br':'ES Hoje','gironews.com':'Giro News','timeout.com':'Time Out','seudinheiro.com':'Seu Dinheiro','riotimesonline.com':'Rio Times','planalto.gov.br':'Planalto','gov.br':'ANPD','noticias.stf.jus.br':'STF','vercel.com':'Vercel','supabase.com':'Supabase','maptiler.com':'MapTiler','resend.com':'Resend','developers.cloudflare.com':'Cloudflare','boca.com.br':'BoCA (dólar PTAX)','telesintese.com.br':'TeleSíntese'};
-const vistos=new Map();document.querySelectorAll('main a[href^="http"]:not(figcaption a)').forEach(a=>{const h=new URL(a.href).hostname.replace(/^www\./,'');if(!vistos.has(a.href))vistos.set(a.href,nomes[h]||h)});
+const vistos=new Map();document.querySelectorAll('main a[href^="http"]:not(figcaption a):not(.donos)').forEach(a=>{const h=new URL(a.href).hostname.replace(/^www\./,'');if(!vistos.has(a.href))vistos.set(a.href,nomes[h]||h)});
 const tot={};for(const n of vistos.values())tot[n]=(tot[n]||0)+1;const k={};
 $('#fl').innerHTML=[...vistos].map(([u,n])=>{k[n]=(k[n]||0)+1;return `<a href="${u.replace(/"/g,'&quot;')}">${n.replace('&','&amp;')}${tot[n]>1?' '+k[n]:''}</a>`}).join(', ')+'.';
 document.querySelectorAll('main a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});

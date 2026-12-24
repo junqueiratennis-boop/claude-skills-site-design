@@ -1,4 +1,4 @@
-"""Gera prototipo/index.html e proposta/index.html. Uso: python3 fonte/build.py (precisa de Pillow).
+"""Gera prototipo/, proposta/ e donos/index.html. Uso: python3 fonte/build.py (precisa de Pillow).
 
 Fotos: coloque em fotos/<id-do-lugar>.jpg (ids em dados/locais.json).
 A do Beco do Batman também abre a proposta.
@@ -109,9 +109,11 @@ if __name__ == '__main__':
     TELACRED = TELACRED and f'<br><small>Fotos: {TELACRED}</small>'
     CAPA = c and (f'<figure><img src="{c["src"]}" width="960" height="640" alt="Rua de pedra e muros grafitados no Beco do Batman"><figcaption>Beco do Batman. Foto: <a href="{c["origem_url"]}">{c["autor"]}</a>, '
         f'<a href="{c["licenca_url"]}">{c["licenca"]}</a>, {c["data"][:4]}, reduzida.</figcaption></figure>') or ''
-    v = dict(JS=le('app.js'), CSS=le('app.css'), BASE=le('base.css'), FONTS=FONTS, V=VV, DATA=DATA, CAPA=CAPA, TELACRED=TELACRED)
+    v = dict(JS=le('app.js'), CSS=le('app.css'), PAG=le('pagina.css'), BASE=le('base.css'), FONTS=FONTS, V=VV, DATA=DATA, CAPA=CAPA, TELACRED=TELACRED)
+    # a página dos donos usa os mesmos ícones do app
+    v['DES'] = v['JS'][v['JS'].index('const D='):v['JS'].index('const IC=')]
     for i in '12': v['TELA'+i] = 'data:image/webp;base64,'+b64((F/f'telas/tela{i}.webp').read_bytes()) if (F/f'telas/tela{i}.webp').exists() else ''
-    for src, out in (('app.html', 'prototipo'), ('proposta.html', 'proposta')):
+    for src, out in (('app.html', 'prototipo'), ('proposta.html', 'proposta'), ('donos.html', 'donos')):
         if not (F/src).exists(): continue
         h = le(src)
         for k, x in v.items(): h = h.replace('{{'+k+'}}', x)

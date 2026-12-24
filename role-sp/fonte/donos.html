@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vingou para donos</title>
+<meta name="claude:search" content="Página do Vingou para quem é dono de bar, balada ou adega em São Paulo. A pessoa preenche nome, tipo, bairro, frase, período e foto e vê a ficha do app se montar ao vivo. Traz um vídeo de apresentação do Vingou, o que o dono ganha, três planos com preço em teste e perguntas comuns. Visual limpo, em vermelho e amarelo. Nada é enviado.">
+<style>
+{{BASE}}
+{{PAG}}
+html{scroll-behavior:smooth}
+.cp{padding-bottom:0;overflow:hidden}.cp .in{align-items:end}.cp .in>div{align-self:center;padding-bottom:clamp(48px,6vw,90px)}
+.cp h1{max-width:13ch}.cp .in p a,.cp .ln{font-weight:600}
+.cp .ln{display:inline-flex;align-items:center;min-height:44px}
+.cp figure{justify-self:center;width:min(330px,80%);height:clamp(250px,42vw,500px);overflow:hidden}.cp img{border:9px solid #1d1213;border-radius:38px}
+/* montar perfil */
+.mt{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:clamp(36px,7vw,100px);align-items:start;margin-top:clamp(30px,4vw,48px)!important}
+form{display:grid;gap:20px}label.c,legend{font-weight:600;display:block;margin-bottom:6px;padding:0}fieldset{border:0;margin:0;padding:0}
+input[type=text],select,textarea{width:100%;min-height:52px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);padding:11px 13px;font-size:17px}
+::placeholder{color:var(--soft);opacity:1}option{color:var(--ink);background:var(--bg)}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:7px 7px;background-position:right 19px center,right 12px center;background-repeat:no-repeat}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.per{display:flex;flex-wrap:wrap;gap:8px}.per label{position:relative;min-height:46px;padding:0 15px;border-radius:8px;background:var(--fill);font-weight:600;font-size:16px;display:flex;align-items:center;cursor:pointer}
+.per input,.arq input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.per label:has(:checked){background:var(--ink);color:var(--bg)}
+.per label:has(:focus-visible),.arq label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+.arq{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.arq label{position:relative;overflow:hidden;border:1px solid var(--soft);border-radius:8px;min-height:52px;padding:0 20px;font-weight:700;display:flex;align-items:center;cursor:pointer}
+.lk{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.erro{color:var(--hot);font-weight:600}.erro:empty{display:none}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+.ficha{border:10px solid #1d1213;border-radius:42px;overflow:hidden;background:var(--bg);outline:1px solid var(--line)}
+.foto{aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden}.foto svg{width:92px;height:92px}.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ficha .t{padding:20px 20px 28px;display:grid;gap:14px;overflow-wrap:anywhere}.ficha h3{font-size:32px;margin-bottom:4px}
+.tag{justify-self:start;background:var(--field);color:var(--onfield);font-size:14px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:4px}
+.sem{font:800 23px/1.1 "Sansita",sans-serif}.eu{background:var(--red);color:#fff;border-radius:8px;min-height:50px;display:grid;place-items:center;font-weight:700}
+/* vídeo */
+.vd{position:relative;margin-top:clamp(28px,4vw,44px)!important}
+.vd video{display:block;width:100%;aspect-ratio:16/9;background:#1d1213;border-radius:12px}
+.vd button{position:absolute;inset:0;margin:auto;width:92px;height:92px;border:0;border-radius:50%;background:var(--sun);color:#1d1213;cursor:pointer;display:grid;place-items:center}.vd button:hover{background:#ffd866}
+.vd button svg{width:40px;height:40px;margin-left:6px}
+.vd :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #1d1213}
+#vfim{margin-top:14px;display:grid;gap:4px}
+/* perguntas */
+.pg{margin-top:clamp(24px,3vw,40px)!important;border-top:1px solid var(--line)}
+.pg details{border-bottom:1px solid var(--line)}.pg summary{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:800 clamp(21px,2.2vw,27px)/1.15 "Sansita",sans-serif}
+.pg summary::after{content:"";flex:none;width:11px;height:11px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 8px 6px}.pg [open] summary::after{transform:rotate(225deg)}
+.pg p{padding-bottom:26px}
+.fm{display:grid;gap:24px;justify-items:start}.fm textarea{color:var(--ink);line-height:1.45}
+button.bt{border:0;cursor:pointer}
+@media(max-width:860px){.vd button{width:68px;height:68px;inset:0 0 34px}.vd button svg{width:30px;height:30px;margin-left:4px}.mt{grid-template-columns:minmax(0,1fr)}.ficha{width:min(370px,100%);justify-self:center}.cp figure{display:none}.cp .in>div{padding-bottom:64px}}
+</style>
+<style>/* fontes embutidas: Sansita e Asap (Omnibus-Type, licença OFL) */
+{{FONTS}}</style>
+</head>
+<body>
+<header class="cp"><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span>
+ <div class="in"><div><h1>Atraia a gente certa e mostre que sua casa continua boa</h1><p class="ld">O Vingou é um guia de rolês de São Paulo. Está em teste, antes do lançamento.</p><a class="bt" href="#perfil">Montar meu perfil</a><a class="ln" href="https://claude.ai/artifact/EKvx7iz4u77Ji49DCYNdHr">Ver o app</a></div>
+ <figure><img src="{{TELA2}}" width="624" height="1280" alt="Ficha de um bar fictício no app, com nota 9,0"></figure></div></header>
+<main>
+<section class="b sun" id="video"><h2>Veja o Vingou em 1 minuto</h2>
+ <div class="vd"><video id="v" controls playsinline preload="metadata" poster="vingou.jpg" src="vingou.mp4"><track kind="captions" srclang="pt-BR" label="Português" src="vingou.vtt" default></video><button type="button" id="toca" aria-label="Tocar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2l17 10L5 22z"/></svg></button></div>
+ <div id="vfim"><p id="verro" role="status" hidden><b>O vídeo não abriu.</b> Atualize a página e tente de novo.</p><p class="p">Protótipo com dados de exemplo. Voz sintética.</p></div></section>
+<section class="b" id="perfil"><h2>Monte seu perfil</h2>
+ <div class="mt"><form id="f" novalidate>
+  <div><label class="c" for="nome">Nome do lugar</label><input type="text" id="nome" maxlength="60" autocomplete="off" placeholder="Bar da Esquina Fictícia" aria-describedby="nerro"><p class="erro" id="nerro" role="alert"></p></div>
+  <div class="duo"><div><label class="c" for="tipo">Tipo</label><select id="tipo"></select></div><div><label class="c" for="bairro">Bairro</label><input type="text" id="bairro" maxlength="40" autocomplete="off" placeholder="Pinheiros"></div></div>
+  <div><label class="c" for="frase">Uma frase</label><input type="text" id="frase" maxlength="120" autocomplete="off" placeholder="Samba, coxinha e mesa na calçada."></div>
+  <fieldset><legend>Quando é bom ir</legend><div class="per" id="per"></div></fieldset>
+  <div class="arq"><label><span id="ft">Escolher foto</span><input type="file" id="foto" accept="image/*" aria-describedby="priv"></label><button type="button" class="lk" id="semfoto" hidden>Tirar foto</button></div>
+  <p class="erro" id="ferro" role="alert"></p>
+  <p class="p soft" id="priv">Nada é enviado. Fica só no seu aparelho.</p></form>
+ <div class="ficha" id="ficha" role="group" aria-label="Prévia da ficha no app"></div></div></section>
+<section class="b red" id="ganha"><h2>O que você ganha</h2>
+ <ul class="li"><li><h3>Sua resposta</h3><p>Responda cada avaliação em público.</p></li><li><h3>O que consertar</h3><p>Veja o que puxou a nota: atendimento, preço ou som.</p></li><li><h3>Cumpriu?</h3><p>Prometa a noite. Quem foi confirma se você cumpriu.</p></li></ul></section>
+<section class="b sun" id="planos"><h2>Pagar nunca muda a nota</h2>
+ <div class="pc"><div><h3>Na Área</h3><b>Grátis</b><p>Perfil, nota e resposta.</p></div><div><h3>Na Boa</h3><b>R$ 149/mês</b><p>Análise por dia e horário.</p></div><div><h3>No Destaque</h3><b>R$ 399/mês</b><p>Posição marcada como “Patrocinado”.</p></div></div>
+ <p class="nt">Preço em teste.</p></section>
+<section class="b" id="perguntas"><h2>Perguntas de dono</h2>
+ <div class="pg"><details><summary>E se eu receber nota ruim?</summary><p>Você vê o que puxou a nota, conserta e responde. Avaliação velha perde força com o tempo.</p></details>
+ <details><summary>Posso apagar avaliação?</summary><p>Não. Você pode responder e contestar. Quem vende os planos não decide nota nem selo.</p></details>
+ <details><summary>Como provam que a pessoa foi?</summary><p>Ela lê um código no seu balcão, que muda sozinho. Sem ele, a avaliação pesa um quarto. A nota só aparece com 10 pessoas que provaram ter ido.</p></details></div></section>
+<section class="b red" id="fim"><div class="fm"><h2>O cadastro abre no lançamento</h2><p class="ld">Copie o resumo do seu perfil e mande para quem te mostrou esta página.</p><button type="button" class="bt" id="copiar">Copiar meu perfil</button><p id="cop" role="status"></p><textarea id="resumo" rows="7" readonly hidden aria-label="Resumo do perfil"></textarea></div></section>
+</main>
+<script>
+{
+{{DES}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIPOS={'Bar':['boteco','#ffc935'],'Balada':['balada','#f0a9a0'],'Adega':['vinho','#f0a9a0'],'Samba':['samba','#a9d9ef'],'Casa de shows':['show','#ffc935'],'Café':['cafe','#a9d9ef']};
+const PER=['Manhã','Tarde','Noite','Madrugada'],TXT={nome:60,bairro:40,frase:120},CHAVE='vingou-dono';
+const EX={nome:'Bar da Esquina Fictícia',bairro:'Pinheiros',frase:'Samba, coxinha e mesa na calçada.'};
+$('#tipo').innerHTML=Object.keys(TIPOS).map(t=>`<option>${t}</option>`).join('');
+$('#per').innerHTML=PER.map((p,i)=>`<label><input type="checkbox" id="per${i}" value="${p}">${p}</label>`).join('');
+let S={nome:'',tipo:'Bar',bairro:'',frase:'',per:['Noite']},foto='';
+// só aceita o que tem o formato certo
+const limpa=d=>{const o={};for(const k in TXT)o[k]=typeof d?.[k]==='string'?d[k].slice(0,TXT[k]):'';o.tipo=Object.hasOwn(TIPOS,String(d?.tipo))?d.tipo:'Bar';o.per=Array.isArray(d?.per)?PER.filter(p=>d.per.includes(p)):['Noite'];return o};
+const tem=()=>Object.keys(TXT).some(k=>S[k].trim());
+const ficha=()=>{const ex=!tem()&&!foto,v=k=>(ex?EX[k]:S[k]).trim(),[g,cor]=TIPOS[S.tipo],nome=v('nome')||'Nome do lugar';
+ $('#ficha').innerHTML=`<div class="foto" style="background:${cor}">${foto?`<img src="${foto}" alt="Sua foto">`:DES[g]}</div><div class="t"><span class="tag">${ex?'Exemplo fictício':'Prévia, não publicada'}</span><div><h3>${esc(nome)}</h3><p class="soft">${esc(S.tipo)} · ${esc(v('bairro')||'Bairro')}</p></div><p class="sem">Ainda sem nota</p>${v('frase')?`<p>${esc(v('frase'))}</p>`:''}${S.per.length?`<p>Combina com: <b>${S.per.join(', ').toLowerCase()}</b></p>`:''}<div class="eu" aria-hidden="true">Eu vou</div></div>`};
+const guarda=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){}};
+$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#f').addEventListener('input',e=>{if(e.target.id==='foto')return;for(const k in TXT)S[k]=$('#'+k).value;S.tipo=$('#tipo').value;S.per=PER.filter((p,i)=>$('#per'+i).checked);if(S.nome.trim())$('#nerro').textContent='';diz('');$('#resumo').hidden=true;guarda();ficha()});
+// foto: reduzida aqui mesmo, sem sair do aparelho
+let vez=0;
+const poeFoto=u=>{if(foto)URL.revokeObjectURL(foto);foto=u;$('#ft').textContent=u?'Trocar foto':'Escolher foto';$('#semfoto').hidden=!u;ficha()};
+$('#foto').addEventListener('change',async e=>{const a=e.target.files[0];e.target.value='';if(!a)return;const n=++vez;$('#ferro').textContent='';$('#ft').textContent='Abrindo…';const u=URL.createObjectURL(a);
+ try{const i=new Image();i.src=u;await i.decode();const w=i.naturalWidth||800,h=i.naturalHeight||600,k=Math.min(1,1000/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(n!==vez)return;if(!b)throw 0;poeFoto(URL.createObjectURL(b))}
+ catch(x){if(n===vez){$('#ferro').textContent='Não deu para abrir esse arquivo. Tente uma foto JPG ou PNG.';$('#ft').textContent=foto?'Trocar foto':'Escolher foto'}}
+ finally{URL.revokeObjectURL(u)}});
+$('#semfoto').addEventListener('click',()=>{vez++;poeFoto('');$('#foto').focus()});
+// vídeo
+const v=$('#v'),bt=$('#toca');
+bt.addEventListener('click',()=>{v.play()?.catch(()=>{});v.focus()});
+v.addEventListener('play',()=>bt.hidden=true);v.addEventListener('ended',()=>bt.hidden=false);
+const caiu=()=>{bt.hidden=true;$('#verro').hidden=false};v.addEventListener('error',caiu);if(v.error)caiu();
+// resumo
+const diz=t=>$('#cop').textContent=t;
+const resumo=()=>['Meu perfil para o Vingou','Nome: '+S.nome.trim(),'Tipo: '+S.tipo,'Bairro: '+(S.bairro.trim()||'a preencher'),'Frase: '+(S.frase.trim()||'a preencher'),'Período: '+(S.per.join(', ').toLowerCase()||'a preencher'),'Foto: '+(foto?'mando junto com esta mensagem':'ainda não escolhi')].join('\n');
+$('#copiar').addEventListener('click',async()=>{if(!S.nome.trim()){$('#nerro').textContent='Escreva o nome do lugar primeiro.';$('#nome').focus();return}
+ const t=$('#resumo');t.value=resumo();try{await navigator.clipboard.writeText(t.value);t.hidden=true;diz(foto?'Copiado. Mande a foto junto.':'Copiado. Agora é só colar.')}catch(e){t.hidden=false;t.focus();t.select();diz('Copie o texto abaixo.')}});
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+// volta com o que a pessoa já tinha digitado (a foto não é guardada)
+const comeca=d=>{let l;try{l=JSON.parse(localStorage.getItem(CHAVE))}catch(e){}S=limpa(d?.per?d:l);for(const k in TXT)$('#'+k).value=S[k];$('#tipo').value=S.tipo;PER.forEach((p,i)=>$('#per'+i).checked=S.per.includes(p));ficha()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(comeca):comeca(hot?.data);
+}
+</script>
+</body>
+</html>
