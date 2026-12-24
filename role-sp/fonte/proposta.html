@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta do Vingou</title>
+<meta name="claude:search" content="Proposta do Vingou, um guia de rolês em São Paulo que mostra se o lugar continua bom. Página curta para conversa entre sócios: a ideia, o problema, quatro diferenças, três planos, onde começa e o que decidir. Concorrência, cálculo da nota, segurança, custos e fontes ficam num bloco fechado. Visual limpo, em vermelho e amarelo.">
+<style>
+{{BASE}}
+.b{padding:clamp(64px,8vw,120px) max(6vw,20px)}
+.b>*{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(42px,6.2vw,80px);line-height:1;max-width:14ch}
+h2{font-size:clamp(33px,4.4vw,54px);max-width:18ch}
+p{max-width:60ch}.ld{font-size:clamp(19px,1.8vw,23px)}.p{font-size:15px}
+.red{background:var(--red);color:#fff}.sun{background:var(--sun);color:#1d1213;--ink:#1d1213}
+.red :focus-visible{outline-color:#fff;box-shadow:none}
+.bt{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;border-radius:8px;background:var(--sun);color:#1d1213;font-weight:700;font-size:18px;text-decoration:none}.bt:hover{background:#ffd866}
+.cp{background:var(--red);color:#fff;padding:32px max(6vw,20px) clamp(56px,6vw,90px)}.cp>*{max-width:1180px;margin-inline:auto}
+.cp .logo{display:flex;font-size:34px}.cp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(36px,5vw,72px)}
+.cp .in>div{display:grid;gap:26px;justify-items:start}.cp .in:not(:has(figure)){grid-template-columns:1fr}
+.cp h1{font-size:clamp(42px,5.4vw,70px)}
+.cp figure{margin:0}.cp img{display:block;width:100%;height:auto;border-radius:12px}.cp figcaption{font-size:14px;margin-top:8px}.cp figcaption a{display:inline-block;padding-block:2px}
+.cp :focus-visible{outline-color:#fff;box-shadow:none}
+.av{padding:16px max(6vw,20px);background:#1d1213;color:#fff;font-size:16px}.av p{max-width:1180px;margin:auto}
+.um{display:grid;grid-template-columns:auto 1fr;gap:24px 64px;align-items:center}.um b{font:800 clamp(130px,21vw,270px)/.8 "Sansita",sans-serif;color:var(--hot)}.um>div{display:grid;gap:18px}
+.li{list-style:none;margin:clamp(30px,4vw,48px) auto 0;padding:0}.li>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 40px;padding:22px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);align-items:baseline}
+.li p,.pc p{font-size:clamp(17px,1.5vw,20px)}
+.li h3{font-size:clamp(24px,2.6vw,33px)}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(16px,6vw,90px);margin-top:clamp(40px,6vw,80px)!important}
+.dois figure{margin:0}.dois img{display:block;width:100%;height:auto;border:7px solid #1d1213;border-radius:30px;outline:1px solid var(--line)}.dois figcaption{margin-top:12px;font-size:16px}
+.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:clamp(30px,4vw,48px)!important}.pc b{display:block;font:800 clamp(34px,4.4vw,54px)/1.1 "Sansita",sans-serif}.pc h3{font-size:21px;margin-bottom:4px}
+.nt{margin-top:34px!important;display:grid;gap:10px}
+/* detalhes */
+.det>summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;font:800 clamp(25px,3vw,36px)/1.1 "Sansita",sans-serif;border-block:1px solid var(--line)}
+.det>summary::after{content:"";width:13px;height:13px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 8px 6px}.det[open]>summary::after{transform:rotate(225deg)}
+.det section{padding:44px 0;border-bottom:1px solid var(--line);display:grid;gap:18px}
+.det section>*{margin-top:0!important}.det section p{max-width:68ch}
+.det h2{font-size:30px;max-width:none}.det h3{font-size:20px;max-width:none}.det h3+p,.det h3+ul{margin-top:6px}
+.det li p,.det .menu p{font-size:17px}
+.det ul,.det ol{margin:0;padding-left:20px}.det li{margin-bottom:8px}.det li>b:first-child{display:block}.det .lug br{display:none}.det .n{font:800 34px/1.2 "Sansita",sans-serif;display:block}
+.dor,.fl,.lei,.ft,.cu,.on,.nun,.gx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 48px}
+.q>div{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:4px 28px;padding:14px 0;border-top:1px solid var(--line)}.q .cab{font-weight:600}
+.menu>div{padding:12px 0;border-top:1px solid var(--line)}.menu .li{display:flex;justify-content:space-between;margin:0;font-weight:700}
+.fs{display:grid;gap:18px}.fs>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px}.fs p{grid-column:2}
+.fs .tk{align-self:center;height:16px;background:var(--line);border-radius:3px}.fs .tk i{display:block;height:100%;margin-left:var(--a);width:var(--w);background:var(--red);border-radius:3px}
+.cu .r{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;margin-bottom:12px}.cu .r i{grid-column:1/-1;height:8px;width:var(--w);background:var(--red);border-radius:2px}
+.conta{display:grid;gap:14px}#graf{width:100%;height:340px;display:block;font-family:"Asap",sans-serif}
+.det ol.dc>li{margin-bottom:22px}
+@media(max-width:760px){.cp .in{grid-template-columns:minmax(0,1fr);padding-top:26px}.cp figure{order:-1}.um,.li>li,.pc,.q>div,.fs>div{grid-template-columns:minmax(0,1fr)}.q .cab{display:none}.fs p{grid-column:1}.li>li{padding:20px 0}}
+</style>
+<style>/* fontes embutidas: Sansita e Asap (Omnibus-Type, licença OFL) */
+{{FONTS}}</style>
+</head>
+<body>
+<header class="cp"><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span>
+ <div class="in"><div><h1>O guia de rolês que mostra se o lugar continua bom</h1><p class="ld">Para quem sai em São Paulo e para quem tem bar. A nota vem com a data da última visita comprovada.</p><a class="bt" href="https://claude.ai/artifact/EKvx7iz4u77Ji49DCYNdHr">Abrir o protótipo</a></div>{{CAPA}}</div></header>
+<div class="av"><p>Os números vieram de resumos de busca. Confira cada fonte antes de mostrar a um investidor.</p></div>
+<main>
+<section class="b" id="problema"><div class="um"><b>68%</b><div><h2>dos jovens vão sempre aos mesmos lugares</h2><p>Millennials e geração Z, em <a href="https://www.b9.com.br/heineken-tinder-bares-hei-app/">pesquisa da Onepoll para a Heineken</a>, 2025. O país não foi confirmado.</p><p class="ld">A ideia não é inédita: já há mais de dez apps parecidos. Não achamos neles um histórico de visitas comprovadas.</p></div></div></section>
+<section class="b sun" id="diferente"><h2>O que nos deixaria diferentes</h2>
+ <ul class="li"><li><h3>Cumpriu?</h3><p>A casa promete a noite. Quem foi diz se ela cumpriu.</p></li><li><h3>Virou outro lugar</h3><p>Trocou de dono ou de chef? A nota recomeça.</p></li><li><h3>Plano B</h3><p>Lotou? A turma vota e o convite muda.</p></li><li><h3>Foto com validade</h3><p>Toda foto tem data. A velha sai de cena.</p></li></ul>
+ <div class="dois"><figure><img src="{{TELA1}}" width="624" height="1280" loading="lazy" alt="Tela inicial do app com a lista de lugares"><figcaption>Lugares reais, ainda sem nota{{TELACRED}}</figcaption></figure><figure><img src="{{TELA2}}" width="624" height="1280" loading="lazy" alt="Ficha do Bar Exemplo, com nota 9,0"><figcaption>Ficha de um bar fictício</figcaption></figure></div></section>
+<section class="b" id="dinheiro"><h2>O perfil é grátis. A casa paga por mais.</h2>
+ <div class="pc"><div><h3>Na Área</h3><b>Grátis</b><p>Perfil, nota e resposta ao cliente.</p></div><div><h3>Na Boa</h3><b>R$ 149/mês</b><p>Análise por dia e horário.</p></div><div><h3>No Destaque</h3><b>R$ 399/mês</b><p>Posição marcada como “Patrocinado”.</p></div></div>
+ <div class="nt"><p class="ld"><b>Pagar nunca muda a nota.</b></p><p>Preços são hipótese. Dez casas no Na Boa dão R$ 1.490 por mês.</p></div></section>
+<section class="b red" id="onde"><h2>Começa em Pinheiros e Vila Madalena</h2>
+ <ol class="li"><li><h3>Validar</h3><p>2 a 3 semanas. Conversar com quem sai e com donos.</p></li><li><h3>Primeira versão</h3><p>6 a 10 semanas. Guia, avaliação e cobrança.</p></li><li><h3>Chat e turmas</h3><p>8 a 12 semanas. Só com idade verificada e gente de plantão.</p></li><li><h3>A cidade</h3><p>6 a 8 semanas. Outros bairros. App nas lojas só depois.</p></li></ol></section>
+<section class="b" id="decisoes"><h2>O que vocês decidem agora</h2>
+ <ol class="li"><li><h3>O nome</h3><p>Vingou? Falta buscar no INPI e nas redes.</p></li><li><h3>O bairro</h3><p>Quem visita cerca de 10 donos por semana?</p></li><li><h3>O plantão</h3><p>Quem cuida do chat na sexta e no sábado?</p></li><li><h3>A verba</h3><p>Quanto vai para advogado e checagem de idade?</p></li><li><h3>O teste de preço</h3><p>Quais 20 casas vão ouvir “R$ 149”?</p></li></ol>
+ <details class="det" id="detalhes" style="margin-top:clamp(64px,8vw,110px)"><summary>Ver detalhes e fontes</summary>
+<section><h2>O problema, com ressalvas</h2>
+ <div class="dor"><div><span class="n">68%</span><p>dos millennials e da geração Z vão sempre aos mesmos lugares. <a href="https://www.b9.com.br/heineken-tinder-bares-hei-app/">Onepoll para a Heineken, 2025</a></p></div>
+ <div><span class="n">66%</span><p>gostariam de variar, na mesma pesquisa. São 1.000 pessoas, e quem pagou tem interesse no tema. O país da amostra não foi confirmado.</p></div>
+ <div><span class="n">4,3</span><p>é a nota média do setor no Google. A média é alta, então a nota sozinha ajuda pouco a escolher. <a href="https://www.meioemensagem.com.br/marketing/media-avaliacoes-restaurantes-google">Abrasel e Reclame Aqui, 2025</a></p></div></div>
+ <div class="fecha"><p>A outra metade da dor é a que deu origem à ideia: o lugar era bom, piorou e ninguém avisou. Não achamos pesquisa que meça isso. É a primeira pergunta para as 20 conversas com quem sai.</p><p>Joga contra: a geração Z reduziu em <a href="https://www.kantar.com/brazil/Inspiration/Consumo/2025/queda-bebidas-alcoolicas-geracoes">31%</a> as idas a bares e restaurantes (Kantar, 1º trimestre de 2025). Por isso o guia inclui café, parque, feira e samba de dia.</p></div>
+</section>
+<section><h2>Quem já faz algo parecido</h2>
+ <div class="q"><div class="cab"><span>Quem</span><span>O que já faz</span><span>O espaço que sobra</span></div>
+ <div><h3>Heineken e Ambev</h3><p>O <a href="https://exame.com/marketing/heineken-lanca-app-que-da-match-entre-os-consumidores-e-bares-de-sao-paulo/">Hei App</a> combina pessoas e bares em São Paulo. O <a href="https://play.google.com/store/apps/details?id=br.com.pedidadehoje&hl=de&gl=US">Pedida de Hoje</a> passou de 500 mil downloads.</p><p>São guias de cervejaria. Falta alguém neutro.</p></div>
+ <div><h3>iFood</h3><p>Lançou reserva e desconto no salão em <a href="https://www.mobiletime.com.br/noticias/29/04/2026/ifood-anuncia-app-para/">abril de 2026</a> e já fala em <a href="https://centraldovarejo.com.br/ifood-investe-na-tagme-e-expande-o-comer-fora-para-mais-de-50-cidades/">mais de 50 cidades</a>.</p><p>O foco é restaurante e desconto, não balada, samba ou grupo.</p></div>
+ <div><h3>Boraê, Role360 e Rolê App</h3><p>Mostram <a href="https://www.borae.app/">o clima do lugar</a>, <a href="https://apps.apple.com/br/app/role360/id6757920224">se está lotado</a> e <a href="https://apps.apple.com/br/app/rol%C3%AA-app/id6760318798">quem vai</a>.</p><p>Dizem como está agora. Não achamos neles um histórico de visitas comprovadas.</p></div>
+ <div><h3>Que Barbada</h3><p>O bar paga mensalidade, como na nossa ideia. Tinha uns <a href="https://scc10.com.br/economia/negocios/aplicativo-que-promete-facilitar-o-happy-hour-esta-disponivel-em-blumenau/">20 mil usuários e 300 locais em 4 cidades</a>, em 2022.</p><p>Atua no Sul. Vale ligar para os fundadores antes de gastar.</p></div></div>
+</section>
+<section><h2>O alerta do Kekanto</h2><p>Recebeu <a href="https://www.baguete.com.br/noticias/kekanto-recebe-aporte-de-us-55-milhoes">US$ 5,5 milhões e tinha cerca de 3 milhões de visitantes por mês</a>. Segundo o resumo de um <a href="https://open.spotify.com/episode/0csleE0p1TM3iUUnHKog2Y?si=a93ed7262ea347a8">podcast com o cofundador</a>, não achou um jeito sustentável de ganhar com o guia. O guia <a href="https://www.crunchbase.com/organization/kekanto">acabou</a>. O delivery criado a partir dele foi <a href="https://app.dealroom.co/companies/delivery_direto">vendido à Locaweb em 2019</a>. Nossa lição: ter casa pagando já no piloto, antes de crescer.</p><p>Teve público e dinheiro, e o guia acabou.</p></section>
+<section><h2>Nossa aposta</h2><p>Mapa, avaliação, chat e “quem vai” qualquer um copia. Um histórico datado de visitas comprovadas leva tempo para juntar. Cada lugar mostra quando foi visitado, se subiu ou caiu em 90 dias e até quando o selo vale. É uma aposta nossa, ainda sem prova.</p></section>
+<section><h2>As quatro diferenças</h2><ol class="nv"><li><h3>Cumpriu?</h3><p>A casa promete a noite: samba às 21h, entrada R$ 30. Quem foi responde com um toque, e a ficha mostra quanto ela cumpre. Não achamos isso em guia de bar.</p></li>
+ <li><h3>Virou outro lugar</h3><p>Trocou de dono, chef ou preço? A nota se divide em antes e depois, e quem salvou recebe aviso. No Google, se muda o dono e o nome fica, <a href="https://support.google.com/business/answer/3098204?hl=en">as avaliações continuam as mesmas</a>.</p></li>
+ <li><h3>Plano B</h3><p>Lotou ou flopou? A turma vota entre três lugares, e o convite muda sem recomeçar a combinação. Há apps de votação e apps de lotação. Não achamos um que junte os dois.</p></li>
+ <li><h3>Foto com validade</h3><p>Toda foto mostra a data. A velha vai para o arquivo, e a ficha avisa que está desatualizada.</p></li></ol><p>Busca curta, por trechos, sem testar os apps. “Não achamos” não quer dizer que não exista.</p></section>
+<section><h2>Chat e turmas</h2><p><b>Esquenta:</b> quem marca “Eu vou” entra num chat do lugar, com apelido. Abre com 10 pessoas ou mais e some no meio-dia seguinte.</p><p><b>Turma encontra turma:</b> grupo combina com grupo, e o papo só abre se os dois aceitarem.</p><p>Isto é função social, não diferencial. O <a href="https://www.tudocelular.com/tech/noticias/n269146/tinder-lanca-recurso-roles-grupo-turma-amigos-app.html">Tinder já junta turmas</a>, o <a href="https://www.baguete.com.br/noticias/beetchat-o-snapchat-da-balada">Beetchat</a> já fez chat de balada que se apaga, e o <a href="https://apps.apple.com/us/app/festas/id6759345874?l=pt-BR">FESTAS</a> é parecido.</p><p>Um chat anônimo por proximidade, o Yik Yak, <a href="https://phys.org/news/2017-05-anonymous-app-yik-yak.html">fechou em 2017</a> depois de <a href="https://em360tech.com/tech-articles/why-did-yik-yak-fail-how-messaging-app-died">casos de assédio</a>. Por isso há uma conta única por trás de cada apelido, e o chat fica para a segunda fase.</p></section>
+<section><h2>Como funciona</h2><div class="fl"><div><h3>Para quem sai</h3><ol class="ps"><li><b>Escolhe três coisas</b>Onde, quando e com quem. Sem cadastro.</li><li><b>Compara com data</b>Nota, última visita comprovada e tendência.</li><li><b>Vai e prova que foi</b>Lê um QR que muda sozinho, para não valer foto.</li><li><b>Avalia em 30 segundos</b>Vibe, atendimento, preço, som e espaço, segurança. E se voltaria.</li></ol></div>
+ <div><h3>Para o dono</h3><ol class="ps"><li><b>Monta o perfil de graça</b>Prova que a casa é sua com CNPJ e ligação.</li><li><b>Recebe o QR</b>E a etiqueta “Acabou de abrir”, se for novo.</li><li><b>Vê o que puxou a nota</b>A nota e os critérios são grátis. A análise por dia e horário é paga.</li><li><b>Responde em público</b>Pode explicar e contestar. Não pode apagar crítica.</li></ol></div></div>
+ </section>
+<section><h2>Como a nota é calculada</h2>
+ <div class="gx"><svg id="graf" role="img" aria-label="Média comum: 9,0 na época boa, 8,2 hoje e 8,7 com avaliações suspeitas. Nossa nota: 8,6, 6,8 e 7,0."></svg>
+ <div class="conta"><p>Exemplo calculado, com um bar fictício: 40 notas 9 de um ano e meio atrás e 12 notas 5,5 do último mês.</p><p><b>Ninguém começa com nota alta.</b> Toda casa começa com o peso de 10 notas 7. Por isso 40 notas 9 dão 8,6.</p><p><b>Avaliação velha perde força.</b> O peso cai pela metade a cada 180 dias.</p><p><b>Nota sem presença quase não pesa.</b> Com 20 notas 10 sem prova, a média comum sobe para 8,7. A nossa vai só a 7,0.</p><p><b>O ponto fraco é o QR.</b> Se ele puder ser fotografado, 20 presenças falsas levam a nota a 8,2. Por isso o código precisa mudar sozinho e ter limite por noite.</p><p><b>Pouca gente não vira nota.</b> Ela aparece com 10 pessoas confirmadas, 5 delas nos últimos 180 dias.</p><p class="p">Os pesos são escolhas iniciais, a ajustar no teste.</p></div></div>
+</section>
+<section><h2>Como a casa ganha e perde o selo</h2><div><p style="margin-top:14px">Revisão a cada três meses, com o motivo público. O primeiro só sai depois de 90 dias no ar.</p></div><div><h3>Como ganha</h3><ul class="c"><li>30 avaliações confirmadas em 90 dias</li><li>Nota mínima, geral e de segurança, a definir no teste</li><li>80% dizem que voltariam</li><li>Duas visitas anônimas pagas por nós</li></ul><h3 style="margin-top:22px">Como perde</h3><ul class="c"><li>30 dias abaixo da nota mínima a definir no teste</li><li>Menos de 70% voltariam</li><li>Avaliação comprada. Denúncia grave suspende</li></ul><p class="p" style="margin-top:8px">Todos os cortes são hipóteses.</p></div></section>
+<section><h2>Planos e dinheiro</h2>
+ <div class="menu"><div><div class="li"><span>Na Área</span><i></i><b>Grátis</b></div><p>Perfil, QR, promessa da noite, nota e critérios, resposta às avaliações e um evento por mês.</p></div><div><div class="li"><span>Na Boa</span><i></i><b>R$ 149/mês</b></div><p>Presenças e notas por dia e horário, evolução mês a mês e eventos sem limite.</p></div><div><div class="li"><span>No Destaque</span><i></i><b>R$ 399/mês</b></div><p>Comparação com o bairro e posição marcada como “Patrocinado”, no máximo duas por busca.</p></div></div>
+ <div class="nun"><strong>Pagar nunca muda nota, selo nem a ordem comum dos resultados.</strong><div style="display:grid;gap:12px"><p>Os preços são hipótese. O teste: 20 donos usam 30 dias grátis. Se menos de 4 aceitarem R$ 149, muda o preço ou o pacote.</p><p>Dez casas a R$ 149 dão R$ 1.490 por mês. Falta calcular quantas casas pagam a operação.</p><p>Dois avisos: o app <a href="https://www.brborala.com/">Bora La</a> cobra de R$ 12,80 a R$ 79,99, bem menos que nós. E só <a href="https://eshoje.com.br/economia/2026/09/lucro-cresce-em-bares-e-restaurantes-mas-maioria-ainda-enfrenta-dificuldades/">42% dos bares e restaurantes do país</a> tiveram lucro em julho de 2026.</p></div></div>
+</section>
+<section><h2>Bairros e lugares</h2>
+ <div class="on"><div><h3>Pinheiros e Vila Madalena</h3><p style="margin-top:8px">Estreia. São <a href="https://gironews.com/food-service/polo-gastronomico-capital-paulista-reune-cerca-de-110-mil-bares-e-restaurantes/">2.394 bares e restaurantes</a>, com samba, café e feira a pé.</p></div><div><h3>Barra Funda e Santa Cecília</h3><p style="margin-top:8px">Depois. Barra Funda foi o <a href="https://www.timeout.com/news/the-south-american-neighbourhood-ranked-third-coolest-in-the-world-092925">3º bairro mais cool do mundo</a> na Time Out 2025.</p></div><div><h3>Tatuapé e Mooca</h3><p style="margin-top:8px">Em seguida. São <a href="https://gironews.com/food-service/polo-gastronomico-capital-paulista-reune-cerca-de-110-mil-bares-e-restaurantes/">1.641 e 1.052 bares e restaurantes</a> no mesmo levantamento.</p></div></div>
+ <p style="margin-top:44px">Já mapeamos 40 lugares reais pela cidade inteira. Estes oito ficam na área de estreia:</p>
+ <ul class="lug" style="margin-top:16px!important">
+ <li><b>Tan Tan</b><br><a href="https://www.seudinheiro.com/2026/lifestyle/50-best-bars-2026-sao-paulo-emplaca-dois-bares-entre-os-melhores-do-mundo-mas-brasil-ainda-tem-presenca-timida-no-ranking/">35º no World’s 50 Best Bars 2026</a></li>
+ <li><b>Cupping Café</b><br><a href="https://www.riotimesonline.com/brazil-cafes-worlds-100-best-coffee-shops-rio-sao-paulo-2026/">81º no World’s 100 Best Coffee Shops 2026</a></li>
+ <li><b>Ó do Borogodó</b><br>Samba e choro ao vivo. Endereço a confirmar</li><li><b>O Pasquim Bar e Prosa</b><br>Feijoada e roda de samba</li>
+ <li><b>Clementina</b><br>Vinhos naturais</li><li><b>Casa Natura Musical</b><br>Shows de música brasileira</li><li><b>Feira da Praça Benedito Calixto</b><br>Aos sábados, de graça</li><li><b>Beco do Batman</b><br>Grafite a céu aberto. Obra iniciada em maio de 2026; confirmar se terminou</li></ul>
+ <p class="p" style="margin-top:18px">Nenhum foi contatado ainda. Falta confirmar endereço, horário e funcionamento, um por um.</p>
+</section>
+<section><h2>Segurança e lei</h2>
+ <div class="lei"><div><h3>O chat tem trava</h3><p>De fora aparece só a faixa, como “10+ pessoas”. Dentro, apelido, com conta única e idade checada. Bloquear, denunciar e pedir ajuda ficam sempre à vista. O dono não lê. Sem gente de plantão, chat e grupos não abrem.</p></div>
+ <div><h3>O filtro fala da casa, não da pessoa</h3><p>Ir sempre a um rolê LGBTQIA+ pode revelar algo íntimo. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm">LGPD</a> trata isso como dado sensível. Não marcamos pessoas nem vendemos dados delas.</p></div>
+ <div><h3>Menor de idade fica fora da parte social</h3><p>Um botão “tenho 18” não basta para acesso ao que é proibido a menores. O <a href="https://www12.senado.leg.br/noticias/materias/2026/03/17/eca-digital-para-protecao-on-line-de-criancas-e-adolescentes-entra-em-vigor">ECA Digital</a> já vale desde 17/03/2026. A fiscalização da checagem de idade começa em <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes">18/03/2027</a>.</p></div>
+ <div><h3>Anúncio tem cara de anúncio</h3><p>O <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm">Código do Consumidor</a> exige que se perceba na hora. E a plataforma pode <a href="https://noticias.stf.jus.br/postsnoticias/stf-define-parametros-para-responsabilizacao-de-plataformas-por-conteudos-de-terceiros/">responder por anúncio ilegal</a>. Revisamos todos antes.</p></div>
+ <div><h3>Quem vende plano não decide selo</h3><p>Com dois sócios, isso precisa de divisão clara ou de alguém de fora. Embaixadores que avaliam aparecem identificados.</p></div>
+ <div><h3>Relato de assédio é sigiloso</h3><p>Vai para um canal próprio, com atendimento nosso. Não vira só média e nunca chega aberto ao dono.</p></div></div>
+ <p><b>Um advogado precisa validar tudo isto</b> antes de lançar, junto com os termos de uso e o contrato com as casas.</p>
+</section>
+<section><h2>Fases e custos</h2>
+ <p>Estimativa para uma pessoa programando em tempo integral e um sócio na rua. As barras usam o prazo mais longo.</p>
+ <div class="fs" id="fs" style="margin-top:30px"></div>
+ <div class="cu"><div><h3 style="margin-bottom:16px">Servidores por mês, em estimativa</h3><div id="cs"></div><p class="p">Preços de <a href="https://vercel.com/pricing">Vercel</a>, <a href="https://supabase.com/pricing">Supabase</a>, <a href="https://www.maptiler.com/cloud/pricing/">MapTiler</a>, <a href="https://resend.com/pricing">Resend</a> e <a href="https://developers.cloudflare.com/r2/pricing/">Cloudflare</a>, com dólar a <a href="https://boca.com.br/economia/dolar/cotacao-dolar-hoje-ptax-dezembro-2026">R$ 5,75</a>. Some 20% de folga.</p></div>
+ <div style="display:grid;gap:12px;align-content:start"><h3>O servidor não é o custo que pesa</h3><p>Ficam fora dessa conta: salários, moderação, advogado, impostos, SMS, visitas anônimas do selo e verificação de idade. A verificação pode custar mais que os servidores, e ainda não temos cotação.</p><p>Começamos com um site que se instala no celular. App nas lojas só depois de provar que as pessoas voltam.</p></div></div>
+</section>
+<section><h2>O que falta em cada decisão</h2><ol class="dc"><li><h3>O nome</h3><p><b>Sugestão:</b> Vingou. “Esse rolê vingou” já explica o serviço.</p><p><b>Falta:</b> buscar no INPI, no registro de domínio e nas redes. Só olhamos buscador e lojas de app.</p></li>
+ <li><h3>O bairro de estreia</h3><p><b>Sugestão:</b> Pinheiros e Vila Madalena, e nada além até encher.</p><p><b>Falta:</b> combinar quem faz as cerca de 10 visitas por semana a donos.</p></li>
+ <li><h3>Quem faz o plantão</h3><p><b>Sugestão:</b> um sócio, sexta e sábado até 1h, com resposta a caso grave em até 1 hora.</p><p><b>Falta:</b> um nome. Sem ele, chat e grupos não entram.</p></li>
+ <li><h3>A verba de advogado e idade</h3><p><b>Sugestão:</b> pedir as duas cotações antes de programar.</p><p><b>Falta:</b> saber se um guia que não vende bebida precisa verificar a idade de todos.</p></li>
+ <li><h3>O preço do teste</h3><p><b>Sugestão:</b> R$ 149 com 20 donos, depois de 30 dias grátis.</p><p><b>Falta:</b> escolher as 20 casas e quem conversa com cada uma.</p></li></ol>
+</section>
+<section><h2>O que ainda não está confirmado</h2>
+ <div class="ft"><div><ul><li>Todos os números de mercado: lemos resumos de busca, não as páginas inteiras.</li><li>Quantos bares e casas noturnas a capital tem. O “<a href="https://gironews.com/food-service/polo-gastronomico-capital-paulista-reune-cerca-de-110-mil-bares-e-restaurantes/">110 mil</a>” inclui todo tipo de restaurante. Não use como mercado.</li><li>Downloads de Hei App, Boraê, Role360 e Rolê App.</li><li>Como o jovem paulistano escolhe bar ou balada.</li></ul></div><div><ul><li>Se o Pedida de Hoje acabou. Há <a href="https://apps.apple.com/br/app/pedida-de-hoje-guia-de-bares/id708597028">relato de usuário</a>, sem anúncio oficial.</li><li>O resultado do julgamento do STF sobre plataformas <a href="https://telesintese.com.br/stf-marca-para-16-de-dezembro-julgamento-sobre-responsabilidade-das-big-techs/">marcado para 16/12/2026</a>.</li><li>Preço da verificação de idade.</li><li>Horário, preço e situação atual dos 40 lugares. Os endereços do Ó do Borogodó e do D-Edge divergem entre as fontes.</li></ul></div></div>
+ <h3 style="margin-top:44px">Fontes usadas</h3><p style="margin-top:10px" id="fl"></p>
+</section>
+</details></section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+// fases: semana inicial e duração no prazo mais longo; total de 45 semanas
+$('#fs').innerHTML=[
+ ['Validar','2 a 3 semanas',0,3,'20 conversas com quem sai, 15 com donos, consulta jurídica e teste do Cumpriu? em 5 casas. Passa com 5 donos aceitando o piloto por escrito.'],
+ ['Primeira versão','6 a 10 semanas',3,10,'Guia da área de estreia, com avaliação por QR e cobrança do Na Boa. Passa com 600 avaliações confirmadas, 30 casas com nota e 4 de 20 donos pagando.'],
+ ['Chat e grupos','8 a 12 semanas',13,12,'Esquenta, turmas e Plano B, com idade verificada e plantão. Passa com 50 rolês realizados, toda denúncia grave no prazo e 10 casas pagando.'],
+ ['Cidade','6 a 8 semanas',25,8,'Mais bairros e cobrança automática. Passa com 10 mil usuários por mês e 30% voltando.'],
+ ['App nas lojas','8 a 12 semanas',33,12,'Só começa se a fase anterior bater as metas.']
+].map(([n,t,a,w,d])=>`<div><div><h3>${n}</h3><span class="p">${t}</span></div><div class="tk"><i style="--a:${a/45*100}%;--w:${w/45*100}%"></i></div><p>${d}</p></div>`).join('');
+$('#cs').innerHTML=[[431,'com 1 mil usuários'],[693,'com 10 mil'],[6454,'com 100 mil']].map(([v,t])=>`<div class="r"><b>R$ ${v.toLocaleString('pt-BR')}</b><span>${t}</span><i style="--w:${v/64.54}%"></i></div>`).join('');
+// gráfico da nota (valores do relatório de engenharia)
+const svg=$('#graf'),MC=[9.0,8.2,8.7],NN=[8.6,6.8,7.0];
+const desenha=()=>{if(!svg.clientWidth)return;const W=svg.clientWidth,H=svg.clientHeight,l=30,r=W<520?34:60,X=i=>l+26+i*(W-l-r-26)/2,Y=v=>24+(9.4-v)/(9.4-6)*(H-90),f=v=>v.toFixed(1).replace('.',',');
+ const rot=[['Época boa',''],['Hoje',''],['Hoje, com','20 suspeitas']];
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const serie=(d,c,up)=>`<polyline points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`+d.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="6.500" fill="${c}"/><text x="${X(i)}" y="${Y(v)+(up?-14:30)}" text-anchor="middle" font-size="${W<520?21:27}" font-weight="700" fill="${c}">${f(v)}</text>`).join('');
+ svg.innerHTML=[6,7,8,9].map(v=>`<path d="M${l} ${Y(v)}H${W}" stroke="var(--line)"/><text x="0" y="${Y(v)+5}" font-size="14" fill="var(--soft)">${v}</text>`).join('')
+ +serie(MC,'currentColor',1)+serie(NN,'var(--hot)',0)
+ +`<text x="${(X(0)+X(1))/2+10}" y="${Y(8.6)-12}" font-size="16" font-weight="600" fill="currentColor">Média comum</text><text x="${(X(1)+X(2))/2}" y="${Y(6.9)+30}" text-anchor="middle" font-size="16" font-weight="600" fill="var(--hot)">Nossa nota</text>`
+ +rot.map((t,i)=>`<text y="${H-26}" font-size="14.500" fill="currentColor" text-anchor="${i==2?'end':'middle'}"><tspan x="${i==2?W:X(i)}">${t[0]}</tspan><tspan x="${i==2?W:X(i)}" dy="18">${t[1]}</tspan></text>`).join('')};
+const roG=new ResizeObserver(desenha);roG.observe(svg);desenha();
+// lista de fontes, tirada dos próprios links da página
+const nomes={'b9.com.br':'B9','meioemensagem.com.br':'Meio & Mensagem','kantar.com':'Kantar','exame.com':'Exame','play.google.com':'Google Play','mobiletime.com.br':'Mobile Time','centraldovarejo.com.br':'Central do Varejo','borae.app':'Boraê','apps.apple.com':'App Store','scc10.com.br':'SCC10','support.google.com':'Google','tudocelular.com':'TudoCelular','phys.org':'Phys.org','em360tech.com':'EM360Tech','app.dealroom.co':'Dealroom','www12.senado.leg.br':'Senado','crunchbase.com':'Crunchbase','baguete.com.br':'Baguete','open.spotify.com':'Spotify','brborala.com':'Bora La','eshoje.com.br':'ES Hoje','gironews.com':'Giro News','timeout.com':'Time Out','seudinheiro.com':'Seu Dinheiro','riotimesonline.com':'Rio Times','planalto.gov.br':'Planalto','gov.br':'ANPD','noticias.stf.jus.br':'STF','vercel.com':'Vercel','supabase.com':'Supabase','maptiler.com':'MapTiler','resend.com':'Resend','developers.cloudflare.com':'Cloudflare','boca.com.br':'BoCA (dólar PTAX)','telesintese.com.br':'TeleSíntese'};
+const vistos=new Map();document.querySelectorAll('main a[href^="http"]:not(figcaption a)').forEach(a=>{const h=new URL(a.href).hostname.replace(/^www\./,'');if(!vistos.has(a.href))vistos.set(a.href,nomes[h]||h)});
+const tot={};for(const n of vistos.values())tot[n]=(tot[n]||0)+1;const k={};
+$('#fl').innerHTML=[...vistos].map(([u,n])=>{k[n]=(k[n]||0)+1;return `<a href="${u.replace(/"/g,'&quot;')}">${n.replace('&','&amp;')}${tot[n]>1?' '+k[n]:''}</a>`}).join(', ')+'.';
+document.querySelectorAll('main a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+}
+</script>
+</body>
+</html>

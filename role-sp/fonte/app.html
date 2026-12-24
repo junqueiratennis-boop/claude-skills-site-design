@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protótipo do Vingou</title>
+<meta name="claude:search" content="Protótipo clicável do Vingou, um guia de rolês em São Paulo. A pessoa escolhe quando e em que região quer sair, vê 40 lugares reais ainda sem nota, abre a ficha, avalia uma pergunta por vez e entra no Esquenta, um chat de exemplo de quem vai na mesma noite. Também tem o painel do dono. Tela de celular limpa, com vermelho e amarelo.">
+<style>
+{{BASE}}
+{{CSS}}</style>
+<style>/* fontes embutidas: Sansita e Asap (Omnibus-Type, licença OFL) */
+{{FONTS}}</style>
+</head>
+<body>
+<div id="sala" data-h="noite">
+ <aside id="lado" aria-label="Sobre esta tela"><span class="logo">{{V}}ingou</span><h2 id="ltit"></h2><p id="ltxt"></p></aside>
+ <div id="app">
+  <main id="tela" tabindex="-1"></main>
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <nav class="baixo" aria-label="Principal"></nav>
+ </div>
+</div>
+<script>
+{
+{{JS}}
+}
+</script>
+</body>
+</html>
