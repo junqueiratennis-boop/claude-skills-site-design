@@ -3,6 +3,7 @@
 - `proposta/index.html`: apresentação para conversar com o sócio
 - `prototipo/index.html`: protótipo clicável do app
 - `donos/`: página para donos de lugares, com o vídeo de apresentação
+- `videos/`: filme para donos de bar e animação do grupo de amigos (geradores em `fonte/animacao/`)
 - `fonte/`: arquivos que geram as páginas (`python3 fonte/build.py`)
 - `DECISOES.md`: decisões em vigor; valem sobre os relatórios
 - `pesquisa/`: mercado, engenharia e segurança, locais e operação, fiscalização

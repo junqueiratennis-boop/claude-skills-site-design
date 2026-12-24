@@ -1,0 +1,10 @@
+// node render.js A|B folha t1 t2 ... | node render.js A|B video parte partes
+const fs=require('fs'),{spawn}=require('child_process'),{chromium}=require('playwright');const [fl,modo,...r]=process.argv.slice(2);const TL=JSON.parse(fs.readFileSync('tl.json'))[fl];
+(async()=>{const h=`pg${process.pid}.html`;fs.writeFileSync(h,require('./teste.js').html());const br=await chromium.launch({args:['--allow-file-access-from-files']}),p=await br.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('file://'+__dirname+'/'+h);await p.addScriptTag({path:'motor.js'});await p.addScriptTag({path:'filmes.js'});
+const Q={q3:3,q4:4,q9:9,q12:12,q13:13},im={};for(const k in Q)im[k]=JSON.parse(fs.readFileSync(`../demo/q${Q[k]}.json`));
+await p.evaluate(async([tl,im])=>{await document.fonts.ready;TL=tl;const C2={};for(const k in im)IM[k]=await Promise.all(im[k].map(u=>C2[u]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error(u));i.src='../demo/'+u})))},[TL,im]);
+const q=(t)=>p.evaluate(([f,t])=>{const c=document.getElementById('c');g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);(f=='A'?A:B)(t);return c.toDataURL('image/jpeg',.93).slice(23)},[fl,t]);
+if(modo=='folha'){let i=0;for(const t of r)fs.writeFileSync(`f${fl}${String(i++).padStart(2,'0')}.jpg`,Buffer.from(await q(+t),'base64'))}
+else{const [a,n]=r.map(Number),N=Math.round(TL.total*25),i0=Math.floor(N*a/n),i1=Math.floor(N*(a+1)/n);const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r','25','-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-threads','1','-pix_fmt','yuv420p','-color_range','tv',`v${fl}${a}.mp4`]);ff.stderr.pipe(process.stderr);
+for(let i=i0;i<i1;i++){if(!ff.stdin.write(Buffer.from(await q(i/25),'base64')))await new Promise(o=>ff.stdin.once('drain',o))}ff.stdin.end();await new Promise(o=>ff.on('close',o));console.log(fl,a,i1-i0)}
+await br.close();fs.unlinkSync(h)})()
