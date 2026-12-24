@@ -5,6 +5,7 @@
 - `donos/`: página para donos de lugares, com o vídeo de apresentação
 - `videos/`: filme para donos de bar e animação do grupo de amigos (geradores em `fonte/animacao/`)
 - `marketing/`: plano de lançamento, agenda até 15/2 e peças prontas
+- `marketing/redes/`: identidade visual, artes, vídeos e calendário de Instagram e TikTok
 - `piloto/`: primeira versão que funciona de verdade (votação, código da casa e "Cumpriu?")
 - `pesquisa/concorrencia.md`: o que funciona na concorrência
 - `fonte/`: arquivos que geram as páginas (`python3 fonte/build.py`)

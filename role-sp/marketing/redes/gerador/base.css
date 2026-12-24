@@ -1,0 +1,10 @@
+@font-face{font-family:S;src:url(../../../fonte/fontes/sansita-latin-800-normal.woff2)}
+@font-face{font-family:A;src:url(../../../fonte/fontes/asap-latin-wght-normal.woff2);font-weight:100 900}
+:root{--red:#d32a18;--sun:#ffc935;--ink:#1d1213;--sky:#a9d9ef;--green:#2f7d5b;--rose:#efa79c}
+*{box-sizing:border-box;margin:0}body{font:500 13pt/1.4 A;color:var(--ink);-webkit-print-color-adjust:exact}
+h1,h2,h3,.s{font-family:S;font-weight:400;line-height:1.05}img{display:block}
+.perfil{background:#fff;border-radius:6mm;overflow:hidden;padding:5mm 0 0}
+.perfil .topo{display:flex;gap:4mm;align-items:center;padding:0 5mm}.perfil .av{width:19mm;border-radius:50%;flex:none}
+.perfil .bio{font-size:8pt;line-height:1.35}.perfil .bio b{font-size:9.5pt}
+.dest{display:flex;justify-content:space-between;padding:4mm 5mm;font-size:6pt;text-align:center}.dest i{display:block;width:11.5mm;height:11.5mm;border-radius:50%;margin:0 auto 1mm;background-size:100% auto;background-position:center 50%}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:.5mm}.gr img{width:100%;aspect-ratio:3/4;object-fit:cover}

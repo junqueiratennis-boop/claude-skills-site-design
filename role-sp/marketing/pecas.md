@@ -64,6 +64,8 @@ Só use com a votação no ar. Quem organiza manda no grupo da própria turma.
 
 ## 4. Seis posts para Instagram e TikTok
 
+**A versão que vale agora está em `redes/calendario.md`**, com artes, vídeos prontos e datas. O texto abaixo fica como referência.
+
 **Antes de cortar:**
 
 - Os vídeos são deitados. Coloque em tela 9:16, com o vídeo inteiro no meio e o gancho em cima. Cortar as laterais esconde personagem e celular.
