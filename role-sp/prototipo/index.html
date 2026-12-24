@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Protótipo do Vingou</title>
-<meta name="claude:search" content="Protótipo clicável do Vingou, um guia de rolês em São Paulo. A pessoa escolhe quando e em que região quer sair, vê 40 lugares reais ainda sem nota, abre a ficha, avalia uma pergunta por vez e entra no Esquenta, um chat de exemplo de quem vai na mesma noite. Também tem o painel do dono. Tela de celular limpa, com vermelho e amarelo.">
+<meta name="claude:search" content="Protótipo clicável do Vingou, um guia de rolês em São Paulo. A pessoa escolhe quando e em que região quer sair, vê 40 lugares reais ainda sem nota, abre a ficha, monta uma votação com os amigos, avalia uma pergunta por vez e entra no Esquenta, um chat de exemplo de quem vai na mesma noite. Também tem o painel do dono. Tela de celular limpa, com vermelho e amarelo.">
 <style>
 :root{color-scheme:light dark;
  --red:#d32a17;--reddeep:#a51d10;--sun:#ffc935;
@@ -50,10 +50,26 @@ nav.baixo a[aria-current]{color:var(--hot)}
 nav.baixo a:focus-visible{outline-offset:-5px;box-shadow:none}
 /* início */
 .topo{background:var(--ceu);color:var(--tceu);transition:background .5s}
-.topo>div{max-width:600px;margin:auto;padding:18px 20px 20px}
+.topo>.esco{max-width:600px;margin:auto;padding:16px 20px;display:grid;gap:10px}
+.esco .seg,.esco .bt,.esco select{background-color:var(--bg);color:var(--ink);border-color:transparent}
+.esco :focus-visible{outline-color:var(--tceu)}.esco .seg button:focus-visible{outline-color:var(--ink);outline-offset:-4px}
+.cena{position:relative;height:200px;overflow:hidden;background:#2a1019;color:#fff}
+.cena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena>div{position:relative;max-width:600px;margin:auto;padding:18px 20px}
+.cena .ic{position:absolute;top:8px;right:12px}
 .topo h1{font-size:33px;margin-top:10px}
 .topo .logo{font-size:25px}.topo .logo svg,#lado .logo svg{stroke:currentColor}
-.ini{padding-top:16px;gap:12px}
+.cabec{display:flex;align-items:center}.cabec h2{font-size:21px;flex:1}
+.premio{margin:28px 0}
+.car{list-style:none;display:flex;gap:12px;margin:6px -20px 0;padding:4px 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scroll-behavior:smooth;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car li{flex:0 0 min(232px,72%);scroll-snap-align:start;display:flex}
+.car a{flex:1;border:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:10px;overflow:hidden;text-decoration:none}
+.car .ico{border-radius:0;flex:none;height:100px}.car .ico svg{width:62px;height:62px}
+.car a>div{padding:11px 14px 13px}.car h3{font-size:19px}.car a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.car p{font-size:14px;line-height:1.35;margin-top:3px}
+.topo :focus-visible{outline-color:currentColor;box-shadow:none}.car a:focus-visible{outline-offset:-4px}
+.ini{padding-top:18px;gap:12px}
 .seg{display:flex;background:var(--fill);border-radius:8px;padding:3px}
 .seg button{flex:1 1 auto;min-height:44px;border:0;border-radius:6px;background:none;padding:0 6px;font-size:15px;font-weight:600}
 .seg [aria-pressed=true],.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -75,7 +91,7 @@ ul.l a{display:grid;grid-template-columns:92px 1fr;gap:0 16px;align-items:center
 ul.l h3{font-size:21px}ul.l a:hover h3{text-decoration:underline;text-underline-offset:4px}
 ul.l .meta{font-size:15px;margin:2px 0}ul.l .st{font-size:15px;font-weight:600}
 ul.l a.f{grid-template-columns:1fr;gap:12px;margin-bottom:12px}ul.l .f h3{font-size:25px}
-ul.l img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--fill)}
+ul.l img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--fill)}ul.l .f img{aspect-ratio:16/9}
 .ico{height:92px;border-radius:10px;display:grid;place-items:center}.ico svg{width:50px;height:50px}
 .ex{border-top:1px solid var(--line);padding-top:26px;margin-top:28px}.ex h2{margin-bottom:4px}
 .pe{border-top:1px solid var(--line);margin-top:28px;padding-top:10px;display:grid}
@@ -114,7 +130,18 @@ ul.l img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radiu
 .op5{display:grid;gap:10px}.op5 .bt{min-height:58px;font-size:18px}.op5 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .qr svg{width:150px;height:150px;background:#fff;padding:10px;border-radius:8px;display:block}
 .erro{color:var(--hot);font-weight:600;font-size:16px}.erro:empty{display:none}
-.cont{display:flex;align-items:center;gap:16px}.cont output{font:800 30px/1 "Sansita",sans-serif;min-width:44px;text-align:center}.cont .bt{width:52px;padding:0;font-size:24px}
+/* votação da turma */
+.vts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vts>*{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px;background:none;min-height:82px}
+.vts img,.vts .ico{width:64px;height:64px;border-radius:7px;object-fit:cover;display:grid}.vts .ico svg{width:38px;height:38px}
+.vts b{font:800 19px/1.15 "Sansita",sans-serif;display:block}.vts button>span:not(.ico),.vts button .peq{display:block}
+.vts button:hover{border-color:var(--ink)}.vts [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink)}
+.vts button>svg{width:26px;height:26px;margin-right:6px}
+.vts i{display:block;height:8px;border-radius:4px;background:var(--red);width:var(--w);margin-top:6px}
+.cvt{display:grid;gap:10px}#convite{white-space:pre-wrap;background:var(--fill);border-radius:4px 14px 14px;padding:14px 16px}
+/* ficha: quando, quanto, onde */
+.fatos{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}.fatos dt{color:var(--soft)}.fatos dd{margin:0;font-weight:600}
+.fmais{border-top:1px solid var(--line)}
 .reg{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .reg li{display:grid;grid-template-columns:24px 1fr;gap:10px}.reg svg{width:22px;height:22px;color:var(--hot);margin-top:1px}
 /* esquenta */
@@ -252,7 +279,6 @@ const PER=[['manhã','manha','Manhã'],['tarde','tarde','Tarde'],['noite','noite
 const ONDE=[['','Toda a cidade'],['estreia','Pinheiros e Vila Madalena'],['Centro','Centro'],['Oeste','Zona oeste'],['Leste','Zona leste'],['Norte','Zona norte'],['Sul','Zona sul']];
 const QUEM=[['','Tanto faz'],['date','A dois'],['grupo grande','Com a turma'],['sozinho','Só eu'],['dançar','Para dançar'],['conversar','Para conversar']];
 const NIVEL=[['Ruim',0],['Fraco',2.5],['Ok',5],['Bom',7.5],['Ótimo',10]];
-const TOM=['conversar','dançar','conhecer gente'];
 
 // ---------- desenhos ----------
 const D=(p,x='')=>`<svg viewBox="0 0 48 48" fill="#fff" stroke="#1d1213" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ${x}>${p}</svg>`;
@@ -267,7 +293,7 @@ const DES={
  cafe:D('<path d="M9 18h25v12c0 8-5 12-12.500 12S9 38 9 30z"/><path d="M34 21c9-1 9 12-1 12" fill="none"/><path fill="#7c3410" d="M9 18h25v5H9z"/><path d="M17 12c-3-4 3-4 0-8M26 12c-3-4 3-4 0-8" fill="none"/>'),
  dia:D('<circle cx="35" cy="12" r="7" fill="#ffc935"/><path fill="#7c3410" d="M17 28h6v15h-6z"/><path fill="#3f8f4e" d="M20 7c8 0 10 6 9 9 6 3 5 14-5 14h-9C5 30 4 19 11 16c-1-4 3-9 9-9z"/><path d="M4 43h40" fill="none"/>')};
 const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC={volta:I('<path d="M15 5l-7 7 7 7"/>'),salvar:I('<path d="M6 3h12v18l-6-5-6 5z"/>'),ok:I('<path d="M4 13l5 6L20 5"/>'),rua:I('<path d="M4 20V9l8-6 8 6v11z"/><path d="M9 20v-7h6v7"/>'),mais:I('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.6"/>'),papo:I('<path d="M3 4h13v9H9l-4 3.500V13H3z"/><path d="M19 8h2v9h-2v3.500L15 17h-4"/>')};
+const IC={volta:I('<path d="M15 5l-7 7 7 7"/>'),salvar:I('<path d="M6 3h12v18l-6-5-6 5z"/>'),ok:I('<path d="M4 13l5 6L20 5"/>'),rua:I('<path d="M4 20V9l8-6 8 6v11z"/><path d="M9 20v-7h6v7"/>'),fecha:I('<path d="M6 6l12 12M18 6L6 18"/>'),mais:I('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.6"/>'),papo:I('<path d="M3 4h13v9H9l-4 3.500V13H3z"/><path d="M19 8h2v9h-2v3.500L15 17h-4"/>')};
 const V=`<svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg>`;
 const PONTAS=Array.from({length:42},(_,i)=>{const r=i%2?47:52,a=i*Math.PI/21;return (60+r*Math.sin(a)).toFixed(1)+','+(60-r*Math.cos(a)).toFixed(1)}).join(' ');
 const TAMPA=`<svg class="tampa" viewBox="0 0 120 120" role="img" aria-label="Selo Vale o Rolê"><polygon points="${PONTAS}" fill="#d32a17" stroke="#1d1213" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="60" r="39" fill="#ffc935" stroke="#1d1213" stroke-width="2.500"/><path d="M44 44l13 17 22-33" fill="none" stroke="#1d1213" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="78" text-anchor="middle" style="font:800 14px Sansita,sans-serif" fill="#1d1213">Vale o</text><text x="60" y="92" text-anchor="middle" style="font:800 14px Sansita,sans-serif" fill="#1d1213">Rolê</text></svg>`;
@@ -318,14 +344,13 @@ const limpaCump=o=>ehObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=
 // ---------- estado ----------
 const novoVoto=()=>({lugar:'bar-exemplo',n:[null,null,null,null,null],volta:null,qr:false});
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const SAB=(()=>{const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return iso(d)})(); // próximo sábado
-let S={f:{onde:'',quando:'',quem:'',tipos:[],vibes:[],gratis:false,lgbt:false,q:''},salvos:[],votos:{},voto:novoVoto(),gr:{lugar:'bar-exemplo',dia:SAB,hora:'20:00',lim:8,tom:'conversar'},resposta:'',esq:novoEsq(),prom:null,cump:{},passo:0,tudo:false};
-const guarda=()=>{try{localStorage.setItem('vingou-proto',JSON.stringify({salvos:S.salvos,votos:S.votos,ultimo:S.ultimo,esq:S.esq.ok||S.esq.acabou?S.esq:null,prom:S.prom,cump:S.cump}))}catch(e){}};
+let S={f:{onde:'',quando:'',quem:'',tipos:[],vibes:[],gratis:false,lgbt:false,q:''},salvos:[],votos:{},voto:novoVoto(),vt:[],am:{demo:false,v:''},resposta:'',esq:novoEsq(),prom:null,cump:{},passo:0,tudo:false};
+const guarda=()=>{try{localStorage.setItem('vingou-proto',JSON.stringify({salvos:S.salvos,votos:S.votos,ultimo:S.ultimo,esq:S.esq.ok||S.esq.acabou?S.esq:null,prom:S.prom,cump:S.cump,vt:S.vt}))}catch(e){}};
 // o que vem do navegador pode estar velho ou quebrado: só passa o que tem o formato certo
 const votoOk=v=>!!v&&typeof v==='object'&&Array.isArray(v.n)&&v.n.length===5&&v.n.every(x=>NIVEL.some(n=>n[1]===x))&&typeof v.volta==='boolean'&&typeof v.qr==='boolean';
 const limpaSalvos=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&acha(x)))]:[];
 const limpaVotos=o=>o&&typeof o==='object'?Object.fromEntries(Object.entries(o).filter(([k,v])=>acha(k)&&votoOk(v)).map(([k,v])=>[k,{lugar:k,n:v.n,volta:v.volta,qr:v.qr}])):{};
-try{const g=JSON.parse(localStorage.getItem('vingou-proto')||'{}')||{};S.salvos=limpaSalvos(g.salvos);S.votos=limpaVotos(g.votos);S.esq=limpaEsq(g.esq);S.prom=limpaProm(g.prom);S.cump=limpaCump(g.cump);S.ultimo=S.votos[g.ultimo]?g.ultimo:null}catch(e){}
+try{const g=JSON.parse(localStorage.getItem('vingou-proto')||'{}')||{};S.salvos=limpaSalvos(g.salvos);S.votos=limpaVotos(g.votos);S.esq=limpaEsq(g.esq);S.prom=limpaProm(g.prom);S.cump=limpaCump(g.cump);S.vt=limpaSalvos(g.vt).slice(0,3);S.ultimo=S.votos[g.ultimo]?g.ultimo:null}catch(e){}
 
 const $=s=>document.querySelector(s), tela=$('#tela');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -355,8 +380,9 @@ const temFoto=l=>!!(l.foto&&l.foto.src&&l.foto.autor&&l.foto.licenca&&!l.fotoFal
 const elo=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
 const dFoto=d=>{const m=/^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(d||'');return m?new Date(+m[1],m[2]-1,+(m[3]||1)):null};
 const credito=l=>{const f=l.foto,d=dFoto(f.data),velha=d&&Date.now()-d>3*365*864e5;return `<p class="cred">Foto: ${elo(f.origem_url,f.autor)}, ${elo(f.licenca_url,f.licenca)}, reduzida. ${d?cap(d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))+'.':'Sem data.'}${velha?' Foto antiga: o lugar pode ter mudado.':''}</p>`};
-const estado=l=>l.nota?`<span class="${l.nota<l.antes?'ruim':''}">${n1(l.nota)}, ${l.nota>l.antes?'subindo':'caindo'}</span>`:l.patro?'<span class="tag p">Patrocinado</span> Ainda sem nota':'Ainda sem nota';
-const item=l=>{const f=temFoto(l);return `<li><a href="#lugar-${l.id}" class="${f?'f':''}">${f?`<img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" loading="lazy" data-foto="${l.id}">`:`<span class="ico" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span>`}<div><h3>${esc(l.nome)}</h3><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p><p class="st">${estado(l)}</p></div></a></li>`};
+const premiado=l=>l.rec?.some(x=>!/^Citado/.test(x[0]));
+const estado=l=>l.nota?`<span class="${l.nota<l.antes?'ruim':''}">${n1(l.nota)}, ${l.nota>l.antes?'subindo':'caindo'}</span>`:l.patro?'<span class="tag p">Patrocinado</span> Ainda sem nota':l.patro===undefined&&!l.demo?[l.preco===0&&!/gratuito/.test(l.tipo)&&'Grátis',premiado(l)&&'Premiado'].filter(Boolean).join(' · '):'Ainda sem nota';
+const item=l=>{const f=temFoto(l);return `<li><a href="#lugar-${l.id}" class="${f?'f':''}">${f?`<img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" loading="lazy" data-foto="${l.id}">`:`<span class="ico" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span>`}<div><h3>${esc(l.nome)}</h3><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p>${estado(l)?`<p class="st">${estado(l)}</p>`:''}</div></a></li>`};
 const barra=(d='')=>`<div class="barra"><button class="ic" id="voltar" aria-label="Voltar">${IC.volta}</button>${d}</div>`;
 const bloco=(t,s,h)=>`<details class="bl"><summary><b class="t">${t}</b><small>${s}</small></summary><div>${h}</div></details>`;
 const criterio=(l,i,comp)=>`<div class="cr"><span>${CRIT[i]}</span><b>${comp?n1(l.critAntes[i])+' → ':''}${n1(l.crit[i])}</b><i style="--w:${l.crit[i]*10}%;${comp&&l.critAntes[i]-l.crit[i]>1?'--c:var(--hot)':''}"></i></div>`;
@@ -364,7 +390,6 @@ const barras=(l,comp)=>CRIT.map((c,i)=>criterio(l,i,comp)).join('');
 const linha=l=>{const X=i=>34+i*45,Y=v=>112-(v-6)*24,p=l.serie.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
  return `<svg class="gr" viewBox="0 0 340 140" role="img" aria-label="Nota em 90 dias: de ${n1(l.antes)} para ${n1(l.nota)}"><g stroke="var(--line)">${[6,8,10].map(v=>`<path d="M26 ${Y(v)}H318"/>`).join('')}</g><g fill="var(--soft)" font-size="13">${[6,8,10].map(v=>`<text x="0" y="${Y(v)+4}">${v}</text>`).join('')}<text x="34" y="136">Há 90 dias</text><text x="318" y="136" text-anchor="end">Hoje</text></g><polyline points="${p}" fill="none" stroke="${l.nota>l.antes?'var(--ink)':'var(--hot)'}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(6)}" cy="${Y(l.nota)}" r="6" fill="${l.nota>l.antes?'var(--ink)':'var(--hot)'}"/><g font-size="18" font-weight="700" fill="var(--ink)"><text x="34" y="${Y(l.antes)-11}">${n1(l.antes)}</text><text x="${X(6)}" y="${Y(l.nota)-13}" text-anchor="middle">${n1(l.nota)}</text></g></svg>`};
 const opt=(o,v)=>o.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('');
-const optLug=v=>`<optgroup label="Fictícios (demonstração)">${opt(DEMO.map(l=>[l.id,l.nome]),v)}</optgroup><optgroup label="Lugares reais">${opt(LUGARES.map(l=>[l.id,l.nome]),v)}</optgroup>`;
 
 // ---------- telas ----------
 const POUCOS=8, qtd=n=>n===1?'1 lugar':n+' lugares';
@@ -373,36 +398,72 @@ const resultados=()=>{const f=S.f,a=ativos(f),r=LUGARES.filter(l=>passa(l,f)).so
  if(!r.length){
   const s=a.map(([n,m])=>[n,m,conta({...f,...m})]).filter(x=>x[2]).sort((x,y)=>y[2]-x[2]);
   return h+`<div class="vazio"><h2>Nada com essa combinação</h2><div class="chips">${s.map(([n,m,c])=>`<button data-tira='${esc(JSON.stringify(m))}'>Tirar ${esc(n)} (${c})</button>`).join('')||`<button data-tira='${JSON.stringify(LIMPO)}'>Ver os ${LUGARES.length} lugares</button>`}</div></div>`}
- h+=`<ul class="l">${v.map(item).join('')}</ul>${r.length>v.length?`<button class="bt" id="tudo" style="width:100%;margin-top:22px">Ver os ${r.length} lugares</button>`:''}`;
+ const ul=x=>`<ul class="l">${x.map(item).join('')}</ul>`;
+ h+=`<p class="peq">Lugares reais, ainda sem nota.</p>${a.length?ul(v):ul(v.slice(0,2))+carrossel()+ul(v.slice(2))}${r.length>v.length?`<button class="bt" id="tudo" style="width:100%;margin-top:22px">Ver os ${r.length} lugares</button>`:''}`;
  return a.length?h:h+`<section class="ex"><h2>Como a nota vai aparecer</h2><p class="peq">Três lugares fictícios, só de exemplo.</p><ul class="l" style="margin-top:18px">${DEMO.map(item).join('')}</ul></section>`};
 const nFiltros=()=>{const f=S.f;return !!f.q.trim()+!!f.quem+f.tipos.length+f.vibes.length+f.gratis+f.lgbt};
 const tFiltros=()=>nFiltros()?`Filtros (${nFiltros()})`:'Filtros';
+// cidade fictícia do topo: animação em laço, desenhada aqui mesmo, com botão de pausa
+const cidade=(()=>{
+ const L=1400,H=200,CHAO=180;let s=4242,t=0,ult=0,raf=0,pausa=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const a=()=>(s=s*16807%2147483647)/2147483647, LUZ=['#ffc935','#ffc935','#ffc935','#f0a9a0','#a9d9ef'];
+ const camadas=[[4,'#5b2433',44,80,.3,.55],[10,'#411a27',30,66,.45,.8],[20,'#1d1213',16,48,.55,1]].map(([v,cor,min,max,acesa,alfa])=>{
+  const pr=[],jan=[];let x=0;
+  while(x<L){let w=Math.round(30+a()*38);if(L-x-w<30)w=L-x;const h=Math.round(min+a()*(max-min));pr.push({x,w,h,topo:a()});
+   for(let jy=CHAO-h+7;jy<CHAO-6;jy+=9)for(let jx=x+6;jx<x+w-7;jx+=8)if(a()<acesa)jan.push({x:jx,y:jy,c:LUZ[a()*5|0],p:a()<.14?a()*6.28:null,r:.4+a()});
+   x+=w}
+  return{v,cor,alfa,pr,jan}});
+ const estrelas=Array.from({length:26},()=>[a(),6+a()*80,a()*6.28]);
+ const pinta=cv=>{const W=cv.clientWidth;if(!W)return;const k=Math.min(devicePixelRatio||1,2),lw=Math.round(W*k),lh=Math.round(H*k);
+  if(cv.width!==lw||cv.height!==lh){cv.width=lw;cv.height=lh}
+  const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);g.fillStyle='#2a1019';g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';for(const[x,y,p]of estrelas){g.globalAlpha=.25+.25*Math.sin(t*1.3+p);g.fillRect(x*W,y,2,2)}
+  g.globalAlpha=1;g.fillStyle='#ffc935';g.beginPath();g.arc(W*.62,34,13,0,7);g.fill();g.fillStyle='#2a1019';g.beginPath();g.arc(W*.62+7,30,11,0,7);g.fill();
+  for(const c of camadas)for(let o=-(t*c.v%L);o<W;o+=L){
+   g.globalAlpha=1;g.fillStyle=c.cor;
+   for(const b of c.pr){const x=o+b.x,y=CHAO-b.h;if(x>W||x+b.w<0)continue;g.fillRect(x,y,b.w+.6,b.h);
+    if(b.topo<.25){g.fillRect(x+b.w/2-1,y-12,2,12)}else if(b.topo<.5)g.fillRect(x+b.w/4,y-5,b.w/2,5.5)}
+   for(const j of c.jan){const x=o+j.x;if(x>W||x<-4||(j.p!==null&&Math.sin(t*j.r+j.p)<0))continue;g.globalAlpha=c.alfa;g.fillStyle=j.c;g.fillRect(x,j.y,3.5,4.5)}
+   g.globalAlpha=1;g.fillStyle='#ff5a45';for(const b of c.pr)if(b.topo<.25&&Math.sin(t*2.4+b.x)>0)g.fillRect(o+b.x+b.w/2-1.5,CHAO-b.h-14,3,3)}
+  g.globalAlpha=1;g.fillStyle='#120a0b';g.fillRect(0,CHAO,W,H-CHAO);
+  const V2=W+120,n=Math.ceil(W/75);
+  for(let i=0;i<n*2;i++){const ida=i%2,p=((i*97.3+t*(ida?62:48)*(1+i%3*.18))%V2+V2)%V2-60,x=ida?p:W-p,y=ida?192:185;
+   g.fillStyle=ida?'#ffc935':'#ff5a45';g.globalAlpha=.35;g.fillRect(ida?x-26:x,y+.5,26,2);g.globalAlpha=1;g.fillRect(x-2,y,5,3)}
+  g.globalAlpha=1};
+ const passo=agora=>{const cv=$('#cidade');if(!cv||pausa){raf=0;return}t+=Math.min((agora-ult)/1000,.1);ult=agora;pinta(cv);raf=requestAnimationFrame(passo)};
+ const liga=()=>{cancelAnimationFrame(raf);raf=0;const cv=$('#cidade');if(!cv)return;pinta(cv);if(!pausa){ult=performance.now();raf=requestAnimationFrame(passo)}};
+ const botao=()=>`<button class="ic" data-cena aria-label="${pausa?'Animar':'Pausar'} a cidade">${I(pausa?'<path d="M8 5l11 7-11 7z"/>':'<path d="M8 5v14M16 5v14"/>')}</button>`;
+ addEventListener('resize',()=>{const cv=$('#cidade');if(cv)pinta(cv)});
+ return{liga,html:c=>`<section class="cena"><canvas id="cidade" role="img" aria-label="Cidade fictícia iluminada à noite"></canvas><div>${c}${botao()}</div></section>`,
+  alterna:b=>{pausa=!pausa;b.outerHTML=botao();$('[data-cena]').focus();liga()}}})();
+// carrossel (só sem filtro, depois das duas primeiras fotos): bares reais com prêmio, em ordem alfabética
+const PREMIADOS=LUGARES.filter(l=>l.rec.length&&['boteco','coquetel','vinho','vinil'].includes(l.g));
+const carrossel=()=>`<section class="premio"><div class="cabec"><h2 id="tcar">Bares premiados</h2><button class="ic" data-car="-1" aria-label="Bares anteriores">${IC.volta}</button><button class="ic" data-car="1" aria-label="Próximos bares" style="transform:rotate(180deg)">${IC.volta}</button></div><ul class="car" id="car" aria-labelledby="tcar">${PREMIADOS.map(l=>`<li><a href="#lugar-${l.id}"><span class="ico" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span><div><h3>${esc(l.nome)}</h3><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p></div></a></li>`).join('')}</ul></section>`;
 const T={};
 T.inicio=()=>{const f=S.f,c=`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">ingou</span></span><h1 tabindex="-1">Qual vai ser o rolê?</h1>`;
- return `<header class="topo cheio"><div>${c}</div></header><div class="pad ini">
+ return `<header class="topo cheio">${cidade.html(c)}<div class="esco">
  <div class="seg" role="group" aria-label="Quando">${PER.map(p=>`<button data-quando="${p[0]}" id="q-${p[1]}" aria-pressed="${f.quando===p[0]}">${p[2]}</button>`).join('')}</div>
  <div class="duo"><select id="onde" data-f="onde" aria-label="Região">${opt(ONDE,f.onde)}</select><button class="bt" id="bfil" data-folha="filtros">${tFiltros()}</button></div>
- <div id="res">${resultados()}</div>
+ </div></header><div class="pad ini"><div id="res">${resultados()}</div>
  <footer class="pe"><a class="lk" href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf" target="_blank" rel="noopener">Sou dono de um lugar</a><a class="lk" href="#dono">Ver o painel do dono</a></footer></div>`};
 const mapa=l=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.nome+(l.endConf===false?'':', '+l.endereco)+', São Paulo')}`;
 T.lugar=id=>{const l=acha(id),v=S.votos[id],f=temFoto(l),real=!l.demo;
  const topo=`<div class="capa ${f?'foto':'cheio'}" ${f?'':`style="background:${GRUPOS[l.g][1]}"`}>${barra(bSalvar(l))}${f?`<img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" data-foto="${id}">`:`<div class="fig">${DES[l.g]}</div>`}</div>${f?credito(l):''}`;
- const nota=l.nota?`<div class="big"><span class="n ${l.nota<l.antes?'ruim':''}">${n1(l.nota)}</span><p><b>de 10</b><br>${l.nota>l.antes?'Subindo':'Caindo'} em 90 dias</p></div>`:`<p class="sem">Ainda sem nota</p>`;
+ const nota=l.nota?`<div class="big"><span class="n ${l.nota<l.antes?'ruim':''}">${n1(l.nota)}</span><p><b>de 10</b><br>${l.nota>l.antes?'Subindo':'Caindo'} em 90 dias</p></div>`:real?'':`<p class="sem">Ainda sem nota</p>`;
  const eu=id===CASA?`<a class="bt v" href="#${S.esq.ok?'papo':'entrar'}" data-dest="papo">${S.esq.ok?'Abrir o papo':'Eu vou hoje'}</a>`:`<a class="bt v" href="#vou-${id}">Eu vou</a>`;
- const quando=`<p>Combina com: <b>${l.periodos.join(', ')}</b>.</p>`;
+ const fatos=`<dl class="fatos"><dt>Quando</dt><dd>${cap(l.periodos.join(', '))}</dd><dt>Quanto</dt><dd>${preco(l)}</dd><dt>Onde</dt><dd>${l.endConf===false?`<b>Endereço a confirmar.</b> As fontes divergem. Um dos achados: ${esc(l.endereco)}`:esc(l.endereco)}</dd></dl>`;
  const b=real?[
-  bloco('Endereço e horário',l.endConf===false?'Endereço a confirmar':'Confirme antes de ir',`<p>${l.endConf===false?`<b>As fontes divergem.</b> Um dos endereços achados: ${esc(l.endereco)}`:esc(l.endereco)}</p>${quando}<p>${preco(l)}. Ligue para confirmar horário e endereço.</p><a class="bt" href="${mapa(l)}" target="_blank" rel="noopener">Abrir no mapa</a>`),
   l.rec.length?bloco('Prêmios',l.rec.length===1?'1':l.rec.length,l.rec.map(r=>`<p>${esc(r[0])}. <a href="${esc(r[1])}" target="_blank" rel="noopener">Ver a fonte</a></p>`).join('')):'',
-  bloco('Por que não tem nota?','0 de 10 pessoas','<p>A nota só aparece com 10 pessoas que provaram ter ido, 5 delas nos últimos 180 dias.</p>'),
+  bloco('Ainda sem nota','0 de 10 pessoas','<p>A nota só aparece com 10 pessoas que provaram ter ido, 5 delas nos últimos 180 dias.</p>'),
   bloco('De onde veio','Pesquisa',`<p>Achado em 23/12/2026: ${esc(l.evid)}.</p><a class="lk" href="${esc(l.fonte)}" target="_blank" rel="noopener">Ver a fonte</a>`)]
  :l.nota===null?[bloco('Por que não tem nota?',`${l.conf} de 10 pessoas`,'<p>A casa paga pelo destaque, mas a nota só aparece com 10 pessoas que provaram ter ido.</p>')]
  :[bloco('Cumpriu?',`${taxa(l)[2]}% das vezes`,cumpriu(l)),
   l.virou?bloco('Virou outro lugar','Trocou de dono',virou(l)):'',
   bloco('Continua bom?',`Visita ${l.visita===1?'ontem':`há ${l.visita} dias`}`,`<p>Última visita comprovada: <b>${dBr(dataEm(-l.visita))}</b>.</p>${linha(l)}${l.selo?`<div class="big">${TAMPA}<p>O selo vence em <b>${dBr(dataEm(l.selo))}</b>. Sem visita recente e nota alta, a casa perde.</p></div>`:`<p>Sem selo. Ele pede que 80% voltariam; hoje são ${l.volta}%.</p>`}`),
   bloco('De onde vem a nota',`${l.conf} avaliações`,`<p>${l.conf} avaliações confirmadas em 90 dias. ${l.volta}% voltariam.</p>${barras(l)}`)];
- return topo+`<div class="pad f">${l.demo?`<div style="display:flex;gap:8px">${l.patro?'<span class="tag p">Patrocinado</span>':''}<span class="tag">Lugar fictício</span></div>`:''}<div><h1 tabindex="-1">${esc(l.nome)}</h1><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p></div>${nota}<p>${esc(l.descricao)}</p>
- <div class="bts">${eu}<a class="bt" href="#avaliar" data-avaliar="${id}">Avaliar</a>${v?`<p class="peq">Seu rascunho: ${n1(notaDe(v))}. Só você vê.</p>`:''}</div><div class="bls">${b.join('')}</div></div>`};
-T.salvos=()=>{const s=TODOS.filter(l=>S.salvos.includes(l.id));return `<div class="pad"><h1 tabindex="-1">Seus salvos</h1>${s.length?`${s.some(l=>l.virou)?`<p>A Adega Modelo trocou de dono. A nota foi de ${n1(acha('adega-modelo').antes)} para ${n1(acha('adega-modelo').nota)}. <span class="tag">Exemplo</span></p>`:''}<ul class="l">${s.map(item).join('')}</ul>`:`<p>Nada por aqui ainda. Abra um lugar e toque na fitinha.</p><a class="bt v" href="#inicio">Achar um rolê</a>`}</div>`};
+ return topo+`<div class="pad f">${l.demo?`<div style="display:flex;gap:8px">${l.patro?'<span class="tag p">Patrocinado</span>':''}<span class="tag">Lugar fictício</span></div>`:''}<div><h1 tabindex="-1">${esc(l.nome)}</h1><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p></div>${nota}<p>${esc(l.descricao)}</p>${real?fatos:''}
+ <div class="bts">${eu}${real?`<a class="bt" href="${mapa(l)}" target="_blank" rel="noopener">Abrir no mapa</a><p class="peq">Confirme com a casa antes de sair.</p>`:''}<a class="${real?'lk':'bt'}" href="#avaliar" data-avaliar="${id}">Avaliar</a>${v?`<p class="peq">Seu rascunho: ${n1(notaDe(v))}. Só você vê.</p>`:''}</div><div class="bls">${b.join('')}</div></div>`};
+T.salvos=()=>{const s=TODOS.filter(l=>S.salvos.includes(l.id));return `<div class="pad"><h1 tabindex="-1">Seus salvos</h1>${s.length?`${s.some(l=>l.virou)?`<p>A Adega Modelo trocou de dono. A nota foi de ${n1(acha('adega-modelo').antes)} para ${n1(acha('adega-modelo').nota)}. <span class="tag">Exemplo</span></p>`:''}<a class="bt" href="#votacao" data-vsalvos>Votar com a turma</a><ul class="l">${s.map(item).join('')}</ul>`:`<p>Nada por aqui ainda. Abra um lugar e toque na fitinha.</p><a class="bt v" href="#inicio">Achar um rolê</a>`}</div>`};
 // avaliar: uma pergunta por vez; tocar na resposta já avança
 const PERG=['Como estava a vibe?','E o atendimento?','E o preço?','E o som e o espaço?','E a segurança e o respeito?','Você voltaria?','Você foi mesmo?'];
 T.avaliar=()=>{const v=S.voto,l=acha(v.lugar),p=S.passo,b=(x,t,on)=>`<button class="bt" data-resp="${x}" aria-pressed="${on}">${t}</button>`;
@@ -414,15 +475,20 @@ T.resultado=()=>{const id=S.ultimo,v=S.votos[id],l=acha(id);
  return barra()+`<div class="pad" style="padding-top:4px"><span class="tag">Nada foi publicado</span><h1 tabindex="-1">Sua nota para ${esc(l.nome)}</h1><div class="big"><span class="n">${n1(notaDe(v))}</span><p><b>de 10</b><br>${v.volta?'Você voltaria':'Você não voltaria'}</p></div>
  <p>${l.nota?(v.qr?`No app, ela entraria com peso cheio na nota ${n1(l.nota)}.`:'Sem o código, ela pesaria um quarto.'):`O lugar segue <b>sem nota</b> até 10 pessoas provarem que foram.`}</p><a class="bt v" href="#lugar-${id}">Ver a ficha</a>
  <div class="bls">${bloco('Suas respostas','',CRIT.map((c,i)=>`<div class="cr"><span>${c}</span><b>${NIVEL.find(n=>n[1]===v.n[i])[0]}</b></div>`).join(''))}</div></div>`};
-const ERRO_DIA='Esse dia ou horário já passou. Escolha outro.';
-const passou=()=>{const g=S.gr;return !!g.dia&&(g.dia<iso(new Date())||(g.dia===iso(new Date())&&!!g.hora&&g.hora<new Date().toTimeString().slice(0,5)))};
-const msg=()=>{const g=S.gr,l=acha(g.lugar);if(!l)return 'Escolha um lugar para montar o convite.';if(passou())return 'Escolha um dia e uma hora que ainda não passaram.';let q='';if(g.dia){const[y,m,d]=g.dia.split('-').map(Number);q=new Date(y,m-1,d).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})}
- return `Oi! Bora no ${l.nome}${l.demo?' (lugar fictício)':', em '+l.bairro}?\n${q?cap(q):'Dia a combinar'}${g.hora?', às '+g.hora:''}.\nSomos até ${g.lim} pessoas e a ideia é ${g.tom}.\nPonto de encontro: dentro do lugar.${l.endConf===false?' Endereço a confirmar.':''} Cada um paga a sua parte e volta por conta própria.\nVou confirmar com a casa se abre nesse dia. Topa?`};
-T.grupo=()=>{const g=S.gr;return barra()+`<div class="pad" style="padding-top:4px"><h1 tabindex="-1">Montar convite</h1>
- <div><label class="c" for="glugar">Lugar</label><select id="glugar"><option value="">Escolha um lugar</option>${optLug(g.lugar)}</select></div>
- <div class="duo i"><div><label class="c" for="gdia">Dia</label><input type="date" id="gdia" min="${iso(new Date())}" value="${esc(g.dia)}"></div><div><label class="c" for="ghora">Hora</label><input type="time" id="ghora" value="${esc(g.hora)}"></div><p class="erro" id="gerro" role="alert" style="grid-column:1/-1">${passou()?ERRO_DIA:''}</p></div>
- <button class="bt v" id="copiar">Copiar convite</button>
- <div class="bls">${bloco('Ver o texto','',`<textarea id="convite" rows="9" readonly aria-label="Texto do convite">${esc(msg())}</textarea>`)}${bloco('Pessoas e clima','',`<div class="cont" role="group" aria-label="Limite de pessoas, de 4 a 12"><button class="bt" id="menos" aria-label="Menos uma pessoa" ${g.lim<=4?'disabled':''}>−</button><output id="lim" aria-live="polite">${g.lim}</output><button class="bt" id="mais1" aria-label="Mais uma pessoa" ${g.lim>=12?'disabled':''}>+</button><span>pessoas</span></div><div class="chips" role="group" aria-label="Clima">${TOM.map(t=>`<button data-tom="${t}" aria-pressed="${g.tom===t}">${cap(t)}</button>`).join('')}</div>`)}${bloco('Cuidados','',lista(['Só para maiores de 18, com idade verificada.','O encontro é sempre dentro do lugar.','Não é não. Insistir tira a pessoa do app.','Conte para alguém de confiança onde você vai estar.','Bebeu, não dirija.'])+'<p>Emergência: <b>190</b>. Violência contra a mulher: <b>180</b>.</p>')}</div></div>`};
+// ---------- votação da turma: até 3 lugares, um convite pronto ----------
+const VT_DEMO=DEMO.map(l=>l.id), VT_VOTOS=[2,1,0];
+const convite=()=>['Bora sair? Vote em um lugar:',...S.vt.map((id,i)=>{const l=acha(id);return `${i+1}. ${l.nome}${l.demo?' (fictício)':''}, ${l.bairro}`}),'Responda com o número.'].join('\n');
+const mini=l=>temFoto(l)?`<img src="${esc(l.foto.src)}" alt="" data-foto="${l.id}">`:`<span class="ico" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span>`;
+T.votacao=()=>{const v=S.vt,n=v.length,og=(t,a)=>{const x=a.filter(l=>!v.includes(l.id));return x.length?`<optgroup label="${t}">${opt(x.map(l=>[l.id,l.nome]),'')}</optgroup>`:''},sal=l=>S.salvos.includes(l.id);
+ return barra()+`<div class="pad" style="padding-top:4px"><div><h1 tabindex="-1">Votação da turma</h1><p style="margin-top:8px">Escolha até 3 lugares. A turma vota.</p></div>
+ ${n?`<ul class="vts">${v.map(id=>{const l=acha(id);return `<li>${mini(l)}<div><b>${esc(l.nome)}</b><p class="peq">${l.demo?'Fictício':esc(l.bairro)}</p></div><button class="ic" data-vtira="${id}" aria-label="Tirar ${esc(l.nome)}">${IC.fecha}</button></li>`}).join('')}</ul>`:''}
+ ${n<3?`<select id="vadd" aria-label="Adicionar lugar"><option value="">${n?'Adicionar outro lugar':'Escolher um lugar'}</option>${og('Seus salvos',TODOS.filter(sal))}${og('Lugares reais',LUGARES.filter(l=>!sal(l)))}${og('Fictícios',DEMO.filter(l=>!sal(l)))}</select>`:''}
+ ${n>1?`<section class="cvt"><h2>O convite</h2><p id="convite" tabindex="-1">${esc(convite())}</p><p class="peq">Por enquanto, a turma responde pelo WhatsApp. O link de votação abre no lançamento.</p></section><div class="bts"><button class="bt v" id="copiar">Copiar convite</button><a class="bt" href="#amigo">Ver como o amigo vota</a></div>`:n?'<p class="peq">Falta mais um para ter votação.</p>':''}</div>`};
+// o que o amigo veria ao abrir o link. Votos dos outros: só com lugares fictícios
+T.amigo=()=>{const a=S.am,ids=a.demo?VT_DEMO:S.vt,fic=ids.every(id=>acha(id).demo),tot=VT_VOTOS.slice(0,ids.length).reduce((x,y)=>x+y,0)+1;
+ return barra()+`<div class="pad" style="padding-top:4px"><div><span class="tag">Simulação</span><h1 tabindex="-1" style="margin-top:12px">Onde a turma vai?</h1><p style="margin-top:8px">${a.v?'Pronto, seu voto entrou.':'Toque em um. Sem conta e sem instalar.'}</p></div>
+ <div class="vts" role="group" aria-label="Seu voto">${ids.map((id,i)=>{const l=acha(id),q=VT_VOTOS[i]+(a.v===id?1:0);return `<button data-voto="${id}" aria-pressed="${a.v===id}">${mini(l)}<span><b>${esc(l.nome)}</b><span class="peq">${l.demo?'Fictício':esc(l.bairro)}${a.v&&fic?`, ${q} ${q===1?'voto':'votos'}`:''}</span>${a.v&&fic?`<i style="--w:${q/tot*100}%"></i>`:''}</span>${a.v===id?IC.ok:''}</button>`}).join('')}</div>
+ ${a.v?fic?'<p class="peq">Votos inventados para mostrar a tela.</p>':'<p>Os votos da turma apareceriam aqui.</p><button class="bt" id="vdemo">Ver com votos de exemplo</button>':''}</div>`};
 const lista=a=>`<ul class="reg">${a.map(t=>`<li>${IC.ok}<span>${t}</span></li>`).join('')}</ul>`;
 T.dono=()=>{const l=acha('adega-modelo');return barra()+`<div class="pad" style="padding-top:4px"><div><span class="tag">Adega e números fictícios</span><h1 tabindex="-1" style="margin-top:12px">Adega Modelo</h1></div>
  <div class="big"><span class="n ruim">${n1(l.nota)}</span><p>Era ${n1(l.antes)} há 90 dias.<br><b>O atendimento puxou para baixo.</b></p></div>${criterio(l,1,true)}
@@ -487,7 +553,7 @@ T.esquenta=()=>{const E=S.esq;return `<div class="pad"><div><span class="tag">De
  ${E.acabou?`<div class="hoje"><div><h2>O Esquenta acabou</h2><p>As mensagens sumiram ao meio-dia.</p></div><a class="bt" href="#avaliar" data-avaliar="${CASA}">Contar como foi</a><button class="lk" id="denovo">Abrir uma nova noite</button></div>`
  :`<div class="hoje"><div><h2>Bar Exemplo</h2><p>${FAIXA} vão hoje</p></div>${E.ok?'<a class="bt" href="#papo">Abrir o papo</a>':'<a class="bt" href="#entrar" data-dest="papo">Eu vou hoje</a>'}</div>`}
  <a class="bt" href="#sair-em-turma">Sair em turma</a></div>`};
-T['sair-em-turma']=()=>{const E=S.esq,li=(h,t,p)=>`<a href="#${h}"><h2>${t}</h2><span class="meta">${p}</span>${IC.volta}</a>`;return barra()+`<div class="pad" style="padding-top:4px"><h1 tabindex="-1">Sair em turma</h1><div class="lst">${li('sua-turma','Papo da turma',E.pb.e==='mudou'?`Agora é no ${esc(lugarTurma().nome)}`:'Lotou? Votem no Plano B')}${li('turmas','Encontrar outra turma',{nada:'As duas precisam aceitar',enviada:'Esperando as duas',aceita:'As duas aceitaram'}[E.tt.e])}${li('grupo','Montar convite','Pronto para o WhatsApp')}</div></div>`};
+T['sair-em-turma']=()=>{const E=S.esq,li=(h,t,p)=>`<a href="#${h}"><h2>${t}</h2><span class="meta">${p}</span>${IC.volta}</a>`;return barra()+`<div class="pad" style="padding-top:4px"><h1 tabindex="-1">Sair em turma</h1><div class="lst">${li('sua-turma','Papo da turma',E.pb.e==='mudou'?`Agora é no ${esc(lugarTurma().nome)}`:'Lotou? Votem no Plano B')}${li('turmas','Encontrar outra turma',{nada:'As duas precisam aceitar',enviada:'Esperando as duas',aceita:'As duas aceitaram'}[E.tt.e])}${li('votacao','Votação da turma','Três lugares, cada amigo vota em um')}</div></div>`};
 // entrar em dois passos: idade, depois apelido
 T.entrar=()=>{const E=S.esq;return barra()+(E.idade?`<form class="pad" id="fent" novalidate style="padding-top:4px"><div><p class="meta">Passo 2 de 2</p><h1 tabindex="-1" style="margin-top:8px">Como te chamam?</h1></div>
  <div><label class="c" for="apelido">Apelido</label><input type="text" id="apelido" maxlength="16" autocomplete="off" value="${esc(E.apelido)}"></div>
@@ -498,7 +564,7 @@ T.papo=()=>papo('noite');T['sua-turma']=()=>papo('turma');T['duas-turmas']=()=>p
 T.turmas=()=>{const t=S.esq.tt,o=TURMAS[t.q],ac=t.e==='aceita',c=h=>barra()+`<div class="pad" style="padding-top:4px"><div><span class="tag">Turmas fictícias</span><h1 tabindex="-1" style="margin-top:12px">${h}</h1></div>`;
  if(t.e==='nada')return c('Quem mais vai hoje?')+Object.entries(TURMAS).map(([k,x],i)=>`<section class="op">${PES(x.n,i*2+1)}<h2>${x.n} pessoas</h2><p>${x.clima}, às ${x.h}</p><button class="bt" data-propor="${k}">Propor juntar</button></section>`).join('')+'</div>';
  return c(ac?'As duas toparam':'Esperando as duas')+`<div class="duas"><div>${PES(4,0)}<h2>Sua turma</h2><p id="st1">${ac?'Aceitou':'Votando…'}</p></div><div>${PES(o.n,t.q==='a'?1:3)}<h2>A outra</h2><p>${ac?'Aceitou':'Ainda não respondeu'}</p></div></div><div class="bts">${ac?'<a class="bt v" href="#duas-turmas">Abrir o papo das turmas</a><button class="bt" id="ttsair">Separar as turmas</button>':'<button class="bt" id="ttsair">Cancelar proposta</button>'}</div></div>`};
-T.vou=id=>{const l=acha(id);return barra()+`<div class="pad" style="padding-top:4px"><h1 tabindex="-1">O papo daqui abre no lançamento</h1><p>${l.demo?'A demonstração roda só no Bar Exemplo.':`${esc(l.nome)} é um lugar real. Não inventamos gente nem mensagem.`}</p><div class="bts"><a class="bt v" href="#${S.esq.ok?'papo':'entrar'}" data-dest="papo">Ver a demonstração</a><a class="bt" href="#grupo" data-grupo="${id}">Chamar a turma</a></div></div>`};
+T.vou=id=>{const l=acha(id);return barra()+`<div class="pad" style="padding-top:4px"><h1 tabindex="-1">O papo daqui abre no lançamento</h1><p>${l.demo?'A demonstração roda só no Bar Exemplo.':`${esc(l.nome)} é um lugar real. Não inventamos gente nem mensagem.`}</p><div class="bts"><a class="bt v" href="#${S.esq.ok?'papo':'entrar'}" data-dest="papo">Ver a demonstração</a><a class="bt" href="#votacao" data-vpoe="${id}">Votar com a turma</a></div></div>`};
 const aceita=()=>{if(S.esq.tt.e!=='enviada'||esperandoTurma)return;esperandoTurma=true;
  depois(1100,()=>{const s=$('#st1');if(s)s.textContent='Aceitou'});
  depois(2800,()=>{esperandoTurma=false;S.esq.tt={e:'aceita',q:S.esq.tt.q};guarda();if($('#st1')){if(location.hash==='#turmas')mostra();else{passos--;location.replace('#turmas')}}avisa('A outra turma aceitou (simulado)')})};
@@ -508,7 +574,7 @@ const refazSala=()=>{const k=salaAtual();if(!k)return;const u=tela.querySelector
 let antes=null;
 const FOLHA={
  filtros:()=>{const f=S.f,g=(t,h)=>`<div class="gp" role="group" aria-label="${t}"><p>${t}</p><div class="chips">${h}</div></div>`;return `<h2 tabindex="-1">Filtros</h2><input type="search" id="busca" aria-label="Buscar por nome, tipo ou bairro" placeholder="Nome, tipo ou bairro" autocomplete="off" value="${esc(f.q)}"><div><label class="c" for="quem">Com quem, para quê</label><select id="quem" data-f="quem">${opt(QUEM,f.quem)}</select></div>
- ${g('Tipo',Object.entries(GRUPOS).map(([k,v])=>`<button data-lista="tipos" data-v="${k}" aria-pressed="${f.tipos.includes(k)}">${v[0]}</button>`).join(''))}${g('Vibe',VIBES.map(v=>`<button data-lista="vibes" data-v="${v}" aria-pressed="${f.vibes.includes(v)}">${cap(v)}</button>`).join(''))}${g('A casa é',`<button data-liga="gratis" aria-pressed="${f.gratis}">Grátis</button><button data-liga="lgbt" aria-pressed="${f.lgbt}">Espaço LGBTQIA+</button>`)}`},
+ ${g('Tipo',Object.entries(GRUPOS).map(([k,v])=>`<button data-lista="tipos" data-v="${k}" aria-pressed="${f.tipos.includes(k)}">${v[0]}</button>`).join(''))}<details class="bl fmais" ${f.vibes.length||f.gratis||f.lgbt?'open':''}><summary><b class="t">Mais filtros</b></summary><div>${g('Vibe',VIBES.map(v=>`<button data-lista="vibes" data-v="${v}" aria-pressed="${f.vibes.includes(v)}">${cap(v)}</button>`).join(''))}${g('A casa é',`<button data-liga="gratis" aria-pressed="${f.gratis}">Grátis</button><button data-liga="lgbt" aria-pressed="${f.lgbt}">Espaço LGBTQIA+</button>`)}</div></details>`},
  ajuda:()=>`<h2 tabindex="-1">Precisa de ajuda?</h2><div class="tel"><b>190</b><span>Emergência</span><b>180</b><span>Violência contra a mulher</span></div><button class="bt v" id="equipe">Avisar a equipe da casa</button><p class="peq" id="eqr" role="status">Demonstração: nada é ligado nem avisado de verdade.</p>
  <div class="bls"><details class="bl" id="mais"><summary><b class="t">Bloqueados e sair do papo</b></summary><div>${S.esq.bloq.map(n=>`<p style="display:flex;justify-content:space-between;align-items:center">${esc(n)} <button class="lk" data-desbloq="${esc(n)}">Desbloquear</button></p>`).join('')||'<p>Você não bloqueou ninguém.</p>'}<button class="bt" id="sairesq">Sair e apagar minhas mensagens</button><button class="bt" id="simfim">Simular o meio-dia seguinte</button></div></details></div>`,
  msg:id=>{const m=listaDe(salaAtual()).find(x=>x.id===id),n=esc(m.de);return `<h2 tabindex="-1">${n}</h2><p style="overflow-wrap:anywhere">“${esc(m.t)}”</p><button class="bt v" data-denabre="${esc(id)}">Denunciar mensagem</button><button class="bt" data-bloq="${n}">Bloquear ${n}</button>${S.esq.part.includes(m.de)?`<p class="peq">Pedido de conversa enviado (simulado). Só abre se ${n} aceitar.</p>`:`<button class="bt" data-part="${n}">Pedir conversa particular</button>`}`},
@@ -573,13 +639,15 @@ const LADO={
  salvos:['O que você guardou','Se um lugar salvo mudar, você fica sabendo.'],
  avaliar:['Uma pergunta por vez','Sete toques e acabou. Nada é publicado aqui.'],
  resultado:['Quem prova que foi pesa mais','Sem o código do lugar, a avaliação vale um quarto.'],
- grupo:['O convite sai pronto','É só colar no WhatsApp.'],
+ votacao:['Chega de “vocês que sabem”','Três lugares, um convite e cada amigo escolhe um.'],
+ amigo:['O amigo só toca','Sem conta e sem instalar. Os votos aqui são simulados.'],
  dono:['O dono vê o que consertar','E promete a noite. Quem foi diz se ele cumpriu.']};
 const NAV=[['inicio','Rolês','rua'],['esquenta','Esquenta','papo'],['salvos','Salvos','salvar']];
 
 // ---------- rotas ----------
 const hora=()=>$('#sala').dataset.h=(PER.find(p=>p[0]===S.f.quando)||PER[2])[1];
 const rota=()=>{const h=location.hash.slice(1);
+ if(h==='grupo'||(h==='amigo'&&S.vt.length<2))return['votacao']; // #grupo: endereço antigo
  if(h.startsWith('vou-')&&acha(h.slice(4)))return h.slice(4)===CASA?[S.esq.ok?'papo':'entrar']:['vou',h.slice(4)];
  if(S.esq.ok&&S.esq.fim<Date.now())zera({acabou:true});
  if(FECHADAS.includes(h)&&!S.esq.ok){if(S.esq.acabou)return['esquenta'];S.esq.destino=h;return['entrar']}
@@ -587,10 +655,10 @@ const rota=()=>{const h=location.hash.slice(1);
  if(h==='duas-turmas'&&S.esq.tt.e!=='aceita')return['turmas'];if(h.startsWith('lugar-')&&acha(h.slice(6)))return['lugar',h.slice(6)];if(h==='resultado'&&!S.votos[S.ultimo])return['avaliar'];return[Object.hasOwn(T,h)&&h!=='lugar'&&h!=='vou'?h:'inicio']};
 const rol={};let atual='',passos=0;
 const mostra=(foco=true)=>{const[r,id]=rota(),chave=r+(id||'');if(atual)rol[atual]=tela.scrollTop;
- fecha(false);tela.innerHTML=T[r](id);hora();$('nav.baixo').hidden=!!salaAtual();if(salaAtual()){cresce();fim()}if(r==='turmas')aceita();
+ fecha(false);tela.innerHTML=T[r](id);hora();cidade.liga();$('nav.baixo').hidden=!!salaAtual();if(salaAtual()){cresce();fim()}if(r==='turmas')aceita();
  const lk=r==='lugar'?(acha(id).patro?'patro':acha(id).virou?'virou':acha(id).demo?'demo':'real'):r;
  [$('#ltit').textContent,$('#ltxt').textContent]=LADO[lk];
- const nv=['lugar','avaliar','resultado','dono'].includes(r)?'inicio':[...FECHADAS,'entrar','vou','grupo','sair-em-turma'].includes(r)?'esquenta':r;
+ const nv=['lugar','avaliar','resultado','dono'].includes(r)?'inicio':[...FECHADAS,'entrar','vou','votacao','amigo','sair-em-turma'].includes(r)?'esquenta':r;
  $('nav.baixo').innerHTML=NAV.map(([k,t,i])=>`<a href="#${k}" ${k===nv?'aria-current="page"':''}>${IC[i]}<span>${t}</span></a>`).join('');
  tela.scrollTop=['inicio','salvos'].includes(r)?rol[chave]||0:0;atual=chave;
  if(foco)$('#aviso').classList.remove('on');
@@ -603,12 +671,13 @@ const sinc=()=>{const y=tela.scrollTop;mostra(false);tela.scrollTop=y};
 addEventListener('hashchange',()=>{passos++;S.passo=0;mostra()});
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(toqueEsq(b,d))return;
+ if('cena' in d){cidade.alterna(b);return}
+ if(d.car){const u=$('#car'),max=u.scrollWidth-u.clientWidth,v=+d.car;if(v>0&&u.scrollLeft>=max-4)u.scrollLeft=0;else if(v<0&&u.scrollLeft<=4)u.scrollLeft=max;else u.scrollBy({left:v*(u.firstElementChild.offsetWidth+12)});return}
  if(b.id==='voltar'&&rota()[0]==='avaliar'&&S.passo){S.passo--;mostra();return}
  if(b.id==='voltar'&&rota()[0]==='entrar'&&S.esq.idade){S.esq.idade=false;mostra();return}
  if(d.resp){const v=S.voto,x=+d.resp;S.passo<5?v.n[S.passo]=x:v.volta=x===1;S.passo++;mostra();return}
  if(d.fim){const v=S.voto,i=v.n.findIndex(x=>x===null);if(i>=0||v.volta===null){S.passo=i<0?5:i;mostra();avisa('Falta responder esta');return}v.qr=d.fim==='1';S.votos[v.lugar]=structuredClone(v);S.ultimo=v.lugar;S.voto=novoVoto();guarda();passos--;location.replace('#resultado');return}
- if(b.id==='tudo'){const y=tela.scrollTop;S.tudo=true;refaz();tela.scrollTop=y;$('#res').querySelectorAll('li a')[POUCOS].focus({preventScroll:true});return}
- if(d.tom){S.gr.tom=d.tom;document.querySelectorAll('[data-tom]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#convite').value=msg();return}
+ if(b.id==='tudo'){const y=tela.scrollTop;S.tudo=true;refaz();tela.scrollTop=y;$('#res').querySelectorAll('ul.l a')[POUCOS].focus({preventScroll:true});return}
  if(b.id==='voltar'){if(passos>0){passos-=2;history.back()}else location.hash='inicio';return}
  if(d.salvar){const on=!S.salvos.includes(d.salvar);S.salvos=on?[...S.salvos,d.salvar]:S.salvos.filter(x=>x!==d.salvar);b.setAttribute('aria-pressed',on);guarda();avisa(on?'Salvo':'Tirado dos salvos');if(rota()[0]==='salvos'){sinc();tela.querySelector('h1').focus({preventScroll:true})}return}
  if(d.quando){S.f.quando=S.f.quando===d.quando?'':d.quando;document.querySelectorAll('[data-quando]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.quando===S.f.quando));hora();refaz();return}
@@ -616,9 +685,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(d.liga){S.f[d.liga]=!S.f[d.liga];b.setAttribute('aria-pressed',S.f[d.liga]);refaz();return}
  if(d.tira||b.id==='limpar'){Object.assign(S.f,d.tira?JSON.parse(d.tira):structuredClone(LIMPO));sinc();$('#onde').focus({preventScroll:true});return}
  if(d.avaliar){S.passo=0;S.voto=novoVoto();S.voto.lugar=d.avaliar}
- if(d.grupo)S.gr.lugar=d.grupo;
- if(b.id==='menos'||b.id==='mais1'){S.gr.lim=Math.min(12,Math.max(4,S.gr.lim+(b.id==='menos'?-1:1)));$('#lim').textContent=S.gr.lim;$('#menos').disabled=S.gr.lim<=4;$('#mais1').disabled=S.gr.lim>=12;$('#convite').value=msg()}
- if(b.id==='copiar'){if(!S.gr.lugar){avisa('Escolha um lugar primeiro');$('#glugar').focus();return}if(passou()){avisa(ERRO_DIA);$('#gdia').focus();return}const t=$('#convite');const falha=()=>{t.closest('details').open=true;t.focus();t.select();avisa('Texto selecionado. Copie por aqui.')};try{navigator.clipboard.writeText(t.value).then(()=>avisa('Convite copiado'),falha)}catch(x){falha()}}
+ const poeVt=a=>{S.vt=a;S.am={demo:false,v:''};guarda()};
+ if('vsalvos' in d)poeVt(TODOS.filter(l=>S.salvos.includes(l.id)).slice(0,3).map(l=>l.id));
+ if(d.vpoe&&!S.vt.includes(d.vpoe))poeVt([...S.vt.slice(0,2),d.vpoe]);
+ if(d.vtira){poeVt(S.vt.filter(x=>x!==d.vtira));sinc();$('#vadd').focus({preventScroll:true});return}
+ if(d.voto){S.am.v=S.am.v===d.voto?'':d.voto;sinc();tela.querySelector(`[data-voto="${d.voto}"]`).focus({preventScroll:true});return}
+ if(b.id==='vdemo'){S.am={demo:true,v:VT_DEMO[0]};sinc();tela.querySelector('h1').focus({preventScroll:true});return}
+ if(b.id==='copiar'){copia(convite(),()=>{const t=$('#convite');getSelection().selectAllChildren(t);t.focus();avisa('Texto selecionado. Copie por aqui.')});return}
  if(b.id==='responder'){const t=$('#rtxt').value.trim();if(!t){avisa('Escreva a resposta antes');$('#rtxt').focus();return}S.resposta=t;$('#rbox').innerHTML=resp();$('#editar').focus();avisa('Resposta simulada, nada foi publicado')}
  if(b.id==='editar'){S.rasc=S.resposta;S.resposta='';$('#rbox').innerHTML=resp();$('#rtxt').focus()}
 });
@@ -631,7 +704,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='busca'){S.f.q=t.value;refaz()}
  else if(t.dataset.f){S.f[t.dataset.f]=t.value;refaz()}
  else if(t.id==='rtxt')S.rasc=t.value;
- else if(t.id==='glugar'||t.id==='gdia'||t.id==='ghora'){S.gr[{glugar:'lugar',gdia:'dia',ghora:'hora'}[t.id]]=t.value;const x=passou();$('#gerro').textContent=x?ERRO_DIA:'';$('#gdia').setAttribute('aria-invalid',x);$('#convite').value=msg()}
+ else if(t.id==='vadd'&&acha(t.value)&&S.vt.length<3){S.vt.push(t.value);S.am={demo:false,v:''};guarda();sinc();($('#vadd')||$('#copiar')).focus({preventScroll:true})}
 });
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='fmsg'){const k=salaAtual(),t=$('#txt');if(envia(k,t.value)){t.value='';rasc[k]='';cresce();t.focus()}return}
@@ -644,7 +717,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
 document.addEventListener('error',e=>{const id=e.target.dataset?.foto;if(id){acha(id).fotoFalhou=true;sinc()}},true);
 
 // ---------- começa ----------
-const comeca=d=>{if(d&&d.f)S={...S,...d,passo:0,salvos:limpaSalvos(d.salvos),votos:limpaVotos(d.votos),esq:limpaEsq(d.esq),prom:limpaProm(d.prom),promr:limpaProm(d.promr),cump:limpaCump(d.cump)};mostra(false)};
+const comeca=d=>{if(d&&d.f)S={...S,...d,passo:0,salvos:limpaSalvos(d.salvos),votos:limpaVotos(d.votos),esq:limpaEsq(d.esq),prom:limpaProm(d.prom),promr:limpaProm(d.promr),cump:limpaCump(d.cump),vt:limpaSalvos(d.vt).slice(0,3),am:{demo:d.am?.demo===true,v:acha(d.am?.v)?d.am.v:''}};mostra(false)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(comeca):comeca(hot?.data);
 

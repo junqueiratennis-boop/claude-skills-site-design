@@ -31,3 +31,10 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 21. Itens 17 a 19 seguem na segunda fase e dependem de moderação de plantão. Chat, turma e presença de demonstração só em lugar fictício (vale o item 10).
 22. **O diferencial que contamos primeiro:** "Cumpriu?" (a casa promete a noite, quem foi confirma) e "Virou outro lugar" (mudou dono, chef ou preço, a nota se divide em antes e depois). Depois, Plano B e Foto com validade. Os quatro servem para mostrar se o lugar continua bom.
 23. **Esquenta e Turma encontra turma são função social, não diferencial:** já há parecidos (Beetchat, FESTAS, Tinder). Conta única por trás do apelido e mínimo de pessoas para o chat abrir (H: 10).
+
+## Terceira rodada (espião da concorrência)
+
+24. **Entra no protótipo: votação da turma por link.** Três lugares, um link no WhatsApp, voto sem instalar nem criar conta. É exceção ao item 8: só voto entre amigos, sem chat e sem mostrar quem vai. No protótipo é simulação rotulada. Fica no lugar de algo que já existe, sem somar item ao menu.
+25. **Entra na página do dono: "Publique a noite uma vez".** O dono preenche atração, hora e entrada e recebe a imagem para o story. Primeiro teste é feito à mão, com 5 casas.
+26. **Lançamento: Circuito Vingou (H).** 10 casas em Pinheiros e Vila Madalena, 3 fins de semana, uma promessa por noite, resposta só de quem provou que foi. Entrada grátis para a casa. Um anfitrião do bairro, não vários influenciadores.
+27. **Fica para depois:** "Melhor que o último?" (Top 10 pessoal). Não prometer aumento de receita ou movimento a donos.
