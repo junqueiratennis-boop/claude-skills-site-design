@@ -6,7 +6,7 @@ const { mkdirSync } = require('node:fs');
 const { execSync } = require('node:child_process');
 const { join } = require('node:path');
 const jsQR = require('jsqr');
-const { subir } = require('./apoio');
+const { subir, casaPronta } = require('./apoio');
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(join(execSync('npm root -g').toString().trim(), 'playwright'))); }
 
@@ -118,7 +118,7 @@ test('do painel ao QR lido na tela, resposta e relato', async (t) => {
   await bar.goto(link);
   assert.equal(new URL(bar.url()).pathname, '/tela', 'segredo some do endereço');
   await bar.getByText('Falta a promessa de hoje').waitFor(); await conferir(bar, '14-tela-sem-promessa');
-  await p.getByLabel('Noite', { exact: true }).fill('2027-02-26'); await p.getByLabel('O que a casa promete').fill('roda de samba às 20h');
+  await p.getByLabel('Noite', { exact: true }).fill('2027-02-26'); await p.getByLabel('O que a casa promete').fill('roda de samba'); await p.getByLabel('A partir de que horas').fill('20:00');
   await p.getByRole('button', { name: 'Salvar promessa' }).click(); await p.getByText('Promessa salva').waitFor();
   await bar.reload(); await conferir(bar, '15-tela-tablet');
   const barCel = await celular(s); await barCel.goto(link); await conferir(barCel, '16-tela-celular');
@@ -142,7 +142,9 @@ test('do painel ao QR lido na tela, resposta e relato', async (t) => {
   await p.goto('/painel'); await conferir(p, '24-painel');
   await p.getByRole('link', { name: /Bar Exemplo/ }).click();
   await p.getByText('<b>Som</b>').waitFor(); await conferir(p, '25-painel-respostas');
-  await p.goto('/painel/relatos'); await conferir(p, '26-painel-relatos');
+  await p.goto('/relatos'); await conferir(p, '26-relatos-entrar');
+  await p.getByLabel('Senha').fill('relatos-de-teste'); await p.getByRole('button', { name: 'Entrar' }).click();
+  await p.getByText('Texto de teste do relato.').waitFor(); await conferir(p, '26b-relatos');
   const [arq] = await Promise.all([p.waitForEvent('download'), p.goto('/painel/respostas.csv').catch(() => {})]);
   assert.equal(arq.suggestedFilename(), 'respostas.csv');
 
@@ -151,11 +153,32 @@ test('do painel ao QR lido na tela, resposta e relato', async (t) => {
   await tarde.goto('/privacidade'); await conferir(tarde, '28-privacidade');
 });
 
+test('antes da hora, teto do código e noite a conferir', async (t) => {
+  const s = await subir({ env: { TETO_CODIGO: '1' } }); t.after(s.fechar);
+  const casa = await casaPronta(s, { hora: '23:00' });
+  const bar = await celular(s, { viewport: { width: 1024, height: 768 } }); await bar.goto(casa.link);
+  await bar.getByText('Responda a partir das 23h').waitFor(); await conferir(bar, '40-tela-antes-da-hora');
+  const a = await celular(s), b = await celular(s, { colorScheme: 'dark' });
+  await a.goto(await lerQR(bar)); await conferir(a, '41-ainda-e-cedo');
+  s.relogio.t += 3600000;
+  for (const x of [a, b]) { await x.goto(casa.codigo()); await x.getByRole('button', { name: 'Tenho 18 ou mais' }).click(); await x.getByRole('radio', { name: 'Não cumpriu' }).check(); await x.getByLabel(/Comentário/).fill('Ainda montando o som.'); }
+  await a.getByRole('button', { name: 'Enviar resposta' }).click(); await a.getByText('Resposta enviada').waitFor();
+  await b.getByRole('button', { name: 'Enviar resposta' }).click();
+  await b.getByText('Muita gente respondendo').waitFor(); await conferir(b, '42-teto-do-codigo');
+  s.relogio.t += 30000; await b.goto(casa.codigo()); // outro código, texto intacto
+  assert.equal(await b.getByLabel(/Comentário/).inputValue(), 'Ainda montando o som.');
+  assert.equal(await b.getByRole('radio', { name: 'Não cumpriu' }).isChecked(), true);
+  await b.getByRole('button', { name: 'Enviar resposta' }).click(); await b.getByText('Resposta enviada').waitFor();
+  const p = await celular(s); await entrar(p); await p.getByRole('link', { name: /Bar Exemplo.*Conferir/s }).waitFor(); await conferir(p, '43-painel-conferir');
+  await p.getByRole('link', { name: /Bar Exemplo/ }).click(); await p.getByText('Não divulgue').waitFor(); await conferir(p, '44-noite-a-conferir');
+  await p.getByRole('button', { name: /Descartar/ }).click(); await p.getByText('Descartada', { exact: true }).waitFor(); await conferir(p, '45-noite-descartada');
+});
+
 test('o QR muda sozinho e some sem conexão', async (t) => {
   const s = await subir({ env: { QR_JANELA_S: '10' } }); t.after(s.fechar);
   const p = await celular(s); await entrar(p);
   await p.getByLabel('Nome').fill('Adega Modelo'); await p.getByRole('button', { name: 'Cadastrar', exact: true }).click();
-  await p.getByLabel('Noite', { exact: true }).fill('2027-02-26'); await p.getByLabel('O que a casa promete').fill('chope em dobro até 21h'); await p.getByRole('button', { name: 'Salvar promessa' }).click();
+  await p.getByLabel('Noite', { exact: true }).fill('2027-02-26'); await p.getByLabel('O que a casa promete').fill('chope em dobro'); await p.getByLabel('A partir de que horas').fill('21:00'); await p.getByRole('button', { name: 'Salvar promessa' }).click();
   await p.getByRole('button', { name: 'Gerar link' }).click();
   await p.goto(await p.getByLabel('Abra no aparelho da casa').inputValue());
   const inicio = Date.now(), base = s.relogio.t; // relógio anda de verdade neste teste

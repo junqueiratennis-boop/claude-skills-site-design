@@ -28,6 +28,20 @@ CREATE TABLE votos(
   opcao INTEGER NOT NULL, PRIMARY KEY(votacao, navegador)) STRICT, WITHOUT ROWID;
 CREATE TABLE totais(nome TEXT PRIMARY KEY, n INTEGER NOT NULL) STRICT;
 PRAGMA user_version = 1;`;
+// Versão 2: hora da promessa, código de origem, noite a conferir e relato que sobrevive à casa.
+const PARA_2 = `
+ALTER TABLE promessas ADD COLUMN hora TEXT NOT NULL DEFAULT '12:00';
+ALTER TABLE promessas ADD COLUMN conferir INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE promessas ADD COLUMN conferida_em INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE respostas ADD COLUMN codigo INTEGER;
+CREATE TABLE relatos2(
+  id INTEGER PRIMARY KEY, casa TEXT REFERENCES casas(id) ON DELETE SET NULL, casa_nome TEXT NOT NULL,
+  noite TEXT NOT NULL, texto TEXT NOT NULL, contato TEXT, com_codigo INTEGER NOT NULL,
+  visto INTEGER NOT NULL DEFAULT 0, criado_em INTEGER NOT NULL) STRICT;
+INSERT INTO relatos2 SELECT r.id, r.casa, c.nome, r.noite, r.texto, r.contato, r.com_codigo, 0, r.criado_em FROM relatos r JOIN casas c ON c.id = r.casa;
+DROP TABLE relatos;
+ALTER TABLE relatos2 RENAME TO relatos;
+PRAGMA user_version = 2;`;
 
 function abrirBanco(caminho) {
   if (caminho !== ':memory:') mkdirSync(dirname(caminho), { recursive: true, mode: 0o700 });
@@ -36,8 +50,8 @@ function abrirBanco(caminho) {
   if (caminho !== ':memory:') chmodSync(caminho, 0o600);
   db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA busy_timeout=3000;');
   const { user_version: versao } = db.prepare('PRAGMA user_version').get();
-  if (versao === 0) db.exec('BEGIN;' + ESQUEMA + 'COMMIT;');
-  else if (versao !== 1) throw new Error(`Banco na versão ${versao}; este programa conhece a 1.`);
+  if (versao > 2) { db.close(); throw new Error(`Banco na versão ${versao}; este programa conhece até a 2.`); }
+  if (versao < 2) db.exec('BEGIN;' + (versao < 1 ? ESQUEMA : '') + PARA_2 + 'COMMIT;');
 
   const feitos = new Map();
   const q = (sql) => {

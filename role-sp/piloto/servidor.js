@@ -9,7 +9,7 @@ const banco = abrirBanco(cfg.banco);
 const app = criarApp({ cfg, banco });
 app.listen(cfg.porta, () => {
   console.log(`Vingou no ar: ${cfg.url}`);
-  if (!cfg.producao) console.log('Modo de teste. Senha padrão do painel: senha-de-teste');
+  if (!cfg.producao) console.log('Modo de teste. Senhas padrão: senha-de-teste (painel) e relatos-de-teste (relatos)');
 });
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => {
   app.close(() => { banco.fechar(); process.exit(0); });

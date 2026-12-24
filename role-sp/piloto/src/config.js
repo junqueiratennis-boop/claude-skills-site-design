@@ -9,7 +9,7 @@ function inteiro(env, nome, padrao, min, max) {
   return n;
 }
 
-const SEGREDO_TESTE = 'so-para-desenvolvimento-nao-usar-em-producao', SENHA_TESTE = 'senha-de-teste';
+const SEGREDO_TESTE = 'so-para-desenvolvimento-nao-usar-em-producao', SENHA_TESTE = 'senha-de-teste', RELATOS_TESTE = 'relatos-de-teste';
 
 function lerConfig(env = process.env) {
   // Endereço https é público: exige os segredos mesmo se alguém esquecer NODE_ENV.
@@ -19,6 +19,7 @@ function lerConfig(env = process.env) {
   const url = (env.URL_PUBLICA || (producao ? '' : `http://localhost:${porta}`)).replace(/\/+$/, '');
   const segredo = env.SEGREDO || (producao ? '' : SEGREDO_TESTE);
   const senha = env.SENHA_PAINEL || (producao ? '' : SENHA_TESTE);
+  const senhaRelatos = env.SENHA_RELATOS || (producao ? '' : RELATOS_TESTE);
   const contato = env.CONTATO || (producao ? '' : 'contato@exemplo.invalid');
 
   if (producao) {
@@ -27,6 +28,8 @@ function lerConfig(env = process.env) {
     if (segredo === SEGREDO_TESTE) erros.push('SEGREDO: o de teste é público. Sorteie outro.');
     if (senha === SENHA_TESTE) erros.push('SENHA_PAINEL: a de teste é pública. Escolha outra.');
     if (segredo && segredo === senha) erros.push('SEGREDO e SENHA_PAINEL precisam ser diferentes.');
+    if (senhaRelatos.length < 14 || new Set(senhaRelatos).size < 6 || senhaRelatos === RELATOS_TESTE) erros.push('SENHA_RELATOS: use 14 caracteres ou mais.');
+    if (senhaRelatos && [senha, segredo].includes(senhaRelatos)) erros.push('SENHA_RELATOS: precisa ser diferente das outras.');
     if (!url.startsWith('https://')) erros.push('URL_PUBLICA: informe o endereço com https://.');
     if (!contato) erros.push('CONTATO: informe um e-mail para pedidos de privacidade.');
     if (!env.BANCO) erros.push('BANCO: informe o caminho do arquivo, dentro do volume.');
@@ -38,11 +41,13 @@ function lerConfig(env = process.env) {
   if (erros.length) throw new Error('Configuração incompleta:\n- ' + erros.join('\n- '));
 
   return {
-    producao, porta, url, segredo, senha, contato,
+    producao, porta, url, segredo, senha, senhaRelatos, contato,
     banco: env.BANCO || 'dados/piloto.db',
     proxies: inteiro(env, 'PROXIES', 0, 0, 5),
     janelaS: inteiro(env, 'QR_JANELA_S', 30, 10, 120),
-    limiteNoite: inteiro(env, 'LIMITE_NOITE', 200, 1, 5000),
+    limiteNoite: inteiro(env, 'LIMITE_NOITE', 400, 1, 5000),
+    tetoCodigo: inteiro(env, 'TETO_CODIGO', 10, 1, 1000),
+    pico10min: inteiro(env, 'PICO_10MIN', 60, 1, 5000),
     reterRespostasDias: inteiro(env, 'RETER_RESPOSTAS_DIAS', 90, 1, 365),
     reterRelatosDias: inteiro(env, 'RETER_RELATOS_DIAS', 180, 1, 730),
     // [máximo, segundos] por rede. Um bar inteiro, ou um bairro na operadora, sai pelo mesmo IP.

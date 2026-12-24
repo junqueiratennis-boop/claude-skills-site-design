@@ -30,6 +30,7 @@ textarea{resize:vertical;display:block}::placeholder{color:var(--soft);opacity:1
 .erro{border:2px solid var(--hot);color:var(--hot);border-radius:8px;padding:10px 14px;font-weight:600}
 .ok{background:var(--sun);color:#1d1213;border-radius:8px;padding:10px 14px;font-weight:600}
 .tag{display:inline-block;background:var(--fill);color:var(--ink);font:600 14px/1.3 Asap,sans-serif;padding:4px 10px;border-radius:4px}
+.tag{font-style:normal}.tag.at{background:var(--sun);color:#1d1213}.lista .dupla{margin-top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .opcoes{list-style:none;display:grid;gap:12px}
 .opcoes>button,.opcoes>li{width:100%;min-height:78px;padding:14px 16px;border:2px solid var(--line);border-radius:10px;background:none;display:grid;grid-template-columns:1fr auto;gap:8px 14px;text-align:left;align-items:center}
@@ -52,5 +53,5 @@ details>*:not(summary){margin-bottom:20px}
 .tablet main{max-width:1100px;padding:24px;gap:24px;align-content:center;justify-items:center;text-align:center}
 .tablet .topo>div{max-width:none}.casa{font-weight:600;text-align:right}
 .qr{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);width:min(86vw,56dvh)}.qr svg{display:block;width:100%;height:auto;aspect-ratio:1}.qr path{fill:#000}
-#codigo:not([data-estado=ok]){display:none}.lado{display:grid;gap:10px}.tablet h1{font-size:clamp(38px,6vw,72px)}.tablet #texto{font-size:clamp(19px,2.4vw,28px)}.tablet .prom:empty{display:none}
-@media(orientation:landscape) and (min-width:700px){.tablet main{grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left;gap:5vw}.qr{width:min(48vw,calc(100dvh - 130px))}#codigo:not([data-estado=ok])+.lado{grid-column:1/-1}}
+#codigo[data-estado=erro]{display:none}.lado{display:grid;gap:10px}.tablet h1{font-size:clamp(38px,6vw,72px)}.tablet #texto{font-size:clamp(19px,2.4vw,28px)}.tablet .prom:empty{display:none}
+@media(orientation:landscape) and (min-width:700px){.tablet main{grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left;gap:5vw}.qr{width:min(48vw,calc(100dvh - 130px))}#codigo[data-estado=erro]+.lado{grid-column:1/-1}}

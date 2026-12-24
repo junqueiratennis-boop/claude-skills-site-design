@@ -8,7 +8,8 @@ const { subir, navegador, casaPronta, chegar, socio } = require('./apoio');
 test('bar cheio no mesmo Wi-Fi: 300 pessoas respondem e a tela continua', async (t) => {
   const s = await subir(); t.after(s.fechar);
   const casa = await casaPronta(s, { limite: 1000 });
-  for (let i = 0; i < 300; i += 25) await Promise.all(Array.from({ length: 25 }, async () => {
+  // de 10 em 10 por código: o teto por código veio depois (DECISOES, item 31)
+  for (let i = 0; i < 300; i += 10, s.relogio.t += 30000) await Promise.all(Array.from({ length: 10 }, async () => {
     const n = await chegar(s, casa);
     assert.equal((await n.mandar(`/casa/${casa.id}/resposta`, { cumpriu: 'sim' })).status, 303);
   }));
@@ -51,7 +52,7 @@ test('resposta não cai numa promessa que a pessoa não leu', async (t) => {
   const s = await subir(); t.after(s.fechar);
   const casa = await casaPronta(s), n = await chegar(s, casa);
   const lida = /name="promessa" value="([^"]+)"/.exec(n.tela.texto)?.[1] || '';
-  await casa.p.mandar(`/painel/casa/${casa.id}/promessa`, { noite: '2027-02-26', texto: 'chope em dobro' });
+  await casa.p.mandar(`/painel/casa/${casa.id}/promessa`, { noite: '2027-02-26', hora: '20:00', texto: 'chope em dobro' });
   const r = await n.mandar(`/casa/${casa.id}/resposta`, { cumpriu: 'nao', promessa: lida });
   assert.equal(r.status, 422); assert.match(r.texto, /foi corrigida/); assert.match(r.texto, /chope em dobro/); assert.doesNotMatch(r.texto, /checked/);
   const nova = /name="promessa" value="([^"]+)"/.exec(r.texto)[1];
@@ -59,7 +60,7 @@ test('resposta não cai numa promessa que a pessoa não leu', async (t) => {
 });
 
 test('senha e segredo de teste não servem em endereço público', () => {
-  const P = { NODE_ENV: 'production', URL_PUBLICA: 'https://x.invalid', SEGREDO: 'k7Qz1xWv9Lm3Tn5Rb8Yc2Hd4Jf6Gs0PaEuIoKq', SENHA_PAINEL: 'cavalo-pilha-grampo-7', CONTATO: 'a@x.invalid', BANCO: '/x/y.db', PROXIES: '1' };
+  const P = { NODE_ENV: 'production', URL_PUBLICA: 'https://x.invalid', SEGREDO: 'k7Qz1xWv9Lm3Tn5Rb8Yc2Hd4Jf6Gs0PaEuIoKq', SENHA_PAINEL: 'cavalo-pilha-grampo-7', SENHA_RELATOS: 'outra-frase-comprida-3', CONTATO: 'a@x.invalid', BANCO: '/x/y.db', PROXIES: '1' };
   assert.throws(() => lerConfig({ ...P, SENHA_PAINEL: 'senha-de-teste' }), /SENHA_PAINEL/);
   assert.throws(() => lerConfig({ ...P, SEGREDO: 'so-para-desenvolvimento-nao-usar-em-producao' }), /SEGREDO/);
   assert.throws(() => lerConfig({ URL_PUBLICA: 'https://x.invalid' }), /SEGREDO/, 'esqueceu NODE_ENV');

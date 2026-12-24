@@ -41,6 +41,17 @@ function horaSP(ms) {
   return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;
 }
 
+const horaValida = (s) => /^([01]\d|2[0-3]):[0-5]\d$/.test(s || '');
+// Instante da promessa. Hora antes do meio-dia é a madrugada: já é o dia seguinte no calendário.
+function inicioPromessa(noite, hora) {
+  const dia = hora < '12:00' ? somaDias(noite, 1) : noite;
+  const alvo = Date.parse(`${dia}T${hora}:00Z`);
+  const p = partesSP(alvo + 3 * 3600000);
+  return alvo + 3 * 3600000 + (alvo - Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`));
+}
+const horaCurta = (s) => { const [h, m] = s.split(':'); return `${Number(h)}h${m === '00' ? '' : m}`; };
+const aPartirDe = (s) => `a partir ${Number(s.slice(0, 2)) < 2 ? 'da' : 'das'} ${horaCurta(s)}`;
+
 const ALFABETO = '23456789abcdefghjkmnpqrstuvwxyz'; // 31 letras, sem as que se confundem
 function idCurto(n) {
   let s = '';
@@ -111,6 +122,6 @@ function celula(v) {
 const csv = (linhas) => '\ufeff' + linhas.map((l) => l.map(celula).join(';')).join('\r\n') + '\r\n';
 
 module.exports = {
-  DIA_MS, VISITA_MS, noiteDe, hojeSP, somaDias, diaValido, diaPorExtenso, horaSP, idCurto, aleatorio, igual,
+  DIA_MS, VISITA_MS, noiteDe, hojeSP, somaDias, diaValido, diaPorExtenso, horaSP, horaValida, inicioPromessa, horaCurta, aPartirDe, idCurto, aleatorio, igual,
   criarCofre, janelaDe, criarCodigo, conferirCodigo, limpar, tamanho, csv,
 };

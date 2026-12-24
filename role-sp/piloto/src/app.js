@@ -28,7 +28,7 @@ const VERSAO = createHash('sha256').update(ESTATICOS['estilo.css'].dados).update
 const MSG = {
   votou: 'Voto contado.', criada: 'Votação criada. Mande o link para a turma.',
   casa: 'Casa cadastrada.', promessa: 'Promessa salva.', gerado: 'Link novo no ar.', revogado: 'Link revogado.',
-  limite: 'Limite salvo.', apagado: 'Apagado.',
+  limite: 'Limite salvo.', apagado: 'Apagado.', decidida: 'Decisão salva.',
 };
 
 function criarLimitador(agora) {
@@ -246,9 +246,14 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
   function estadoTela(casa) {
     const t = agora(), noite = R.noiteDe(t), p = promessaDe(casa.id, noite);
     const troca = cfg.janelaS * 1000 - (t % (cfg.janelaS * 1000));
-    if (!p) return { estado: 'vazio', titulo: 'Falta a promessa de hoje', texto: 'Avise os sócios da Vingou. O código aparece aqui sozinho.', promessa: '', troca: 15000 };
-    if (cheia(casa, noite)) return { estado: 'cheio', titulo: 'Respostas de hoje completas', texto: 'Volta ao meio-dia.', promessa: '', troca: 60000 };
-    return { estado: 'ok', titulo: 'Cumpriu?', texto: 'Aponte a câmera e responda.', promessa: `Hoje: ${p.texto}`, troca, ...desenharQR(`${cfg.url}/c/${casa.id}/${R.criarCodigo(cofre, casa, t, cfg.janelaS)}`) };
+    // O código aparece em todo estado: mesmo sem resposta aberta, ele leva ao relato de segurança.
+    const qr = { troca, ...desenharQR(`${cfg.url}/c/${casa.id}/${R.criarCodigo(cofre, casa, t, cfg.janelaS)}`) };
+    const soRelato = 'O código agora só abre o relato de segurança.';
+    if (!p) return { estado: 'vazio', titulo: 'Falta a promessa de hoje', texto: `Avise os sócios da Vingou. ${soRelato}`, promessa: '', ...qr };
+    if (cheia(casa, noite)) return { estado: 'cheio', titulo: 'Respostas de hoje completas', texto: soRelato, promessa: '', ...qr };
+    const promessa = `Hoje: ${p.texto}, ${R.horaCurta(p.hora)}`;
+    if (t < R.inicioPromessa(noite, p.hora)) return { estado: 'cedo', titulo: `Responda ${R.aPartirDe(p.hora)}`, texto: soRelato, promessa, ...qr };
+    return { estado: 'ok', titulo: 'Cumpriu?', texto: 'Aponte a câmera e responda.', promessa, ...qr };
   }
   const casaDoCookie = (c) => casaDoLink(...String(cookie(c, 'casa') || '.').split('.', 2));
   // Renova a cada uso: o aparelho do balcão não pode cair no meio da noite porque o cookie fez 60 dias.
@@ -265,13 +270,16 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     if (r !== 'ok') limite(c, 'codigo');
     if (r !== 'ok') throw new Erro(403, 'Código inválido', 'Leia o código direto na tela da casa.');
     const anterior = visita(c, casa);
-    const t = agora();
-    porCookie(c, 'visita', cofre.selar('visita', { casa: id, v: casa.link_versao, noite: R.noiteDe(t), ate: t + R.VISITA_MS, nav: marca(c, 'visita'), maior: !!anterior?.maior }), { segundos: R.VISITA_MS / 1000 });
+    const t = agora(), noite = R.noiteDe(t), cod = parseInt(codigo, 36); // número da janela que assinou o código
+    porCookie(c, 'visita', cofre.selar('visita', { casa: id, v: casa.link_versao, noite, cod, ate: t + R.VISITA_MS, nav: marca(c, 'visita'), maior: !!anterior?.maior }), { segundos: R.VISITA_MS / 1000 });
+    // Avisa antes de a pessoa escrever à toa.
+    if (usos(id, noite, cod) >= cfg.tetoCodigo) throw new Erro(429, 'Muita gente respondendo', 'Leia o código de novo em instantes.', null, T.ajuda(casa));
     ir(c, `/casa/${id}`);
   }
+  const usos = (casa, noite, cod) => b.um('SELECT count(*) n FROM respostas WHERE casa = ? AND noite = ? AND codigo = ?', casa, noite, cod).n;
   function visita(c, casa) {
     const v = cofre.abrir('visita', cookie(c, 'visita'));
-    return v && casa && v.casa === casa.id && v.v === casa.link_versao && casa.link_ativo && v.ate > agora() && R.igual(v.nav, marca(c, 'visita')) ? v : null;
+    return v && Number.isInteger(v.cod) && casa && v.casa === casa.id && v.v === casa.link_versao && casa.link_ativo && v.ate > agora() && R.igual(v.nav, marca(c, 'visita')) ? v : null;
   }
   // Tudo que precisa valer antes de ver a promessa e antes de gravar.
   function exigirVisita(c, id) {
@@ -280,6 +288,7 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     if (!v) throw new Erro(403, 'Leia o código da casa', 'A resposta só abre pelo código na tela da casa. Se você já leu, o prazo de 20 minutos acabou ou os cookies estão bloqueados.', null, casa && T.ajuda(casa));
     const promessa = promessaDe(casa.id, v.noite);
     if (!promessa) throw new Erro(404, 'Sem promessa hoje', 'A casa ainda não publicou a noite. Tente mais tarde.', null, T.ajuda(casa));
+    if (agora() < R.inicioPromessa(v.noite, promessa.hora)) throw new Erro(403, 'Ainda é cedo', `Responda ${R.aPartirDe(promessa.hora)}. Leia o código de novo nessa hora.`, null, T.ajuda(casa));
     const quem = marca(c, 'resposta', casa.id, v.noite);
     if (b.um('SELECT 1 x FROM respostas WHERE casa = ? AND noite = ? AND navegador = ?', casa.id, v.noite, quem)) {
       throw new Erro(409, 'Você já respondeu hoje', 'Vale uma resposta por noite em cada casa.', null, T.ajuda(casa));
@@ -288,7 +297,12 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     return { casa, v, promessa, quem };
   }
   // Marca do texto que a pessoa leu, para a resposta não cair em outra promessa.
-  const lida = (p) => cofre.assinar('promessa', p.casa, p.noite, p.texto);
+  const lida = (p) => cofre.assinar('promessa', p.casa, p.noite, p.texto, p.hora);
+  // Quem esbarra no teto lê outro código e encontra o texto como deixou. Fica só no aparelho da pessoa.
+  function rascunho(c, { casa, v }) {
+    const r = cofre.abrir('rascunho', cookie(c, 'rascunho'));
+    return r && r.casa === casa.id && r.noite === v.noite ? { comentario: r.comentario, escolha: r.escolha } : {};
+  }
   function verCasa(c, id) {
     if (c.busca.has('feito')) {
       const casa = acharCasa(id);
@@ -296,13 +310,28 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
       return mostrar(c, T.recado({ titulo: 'Resposta enviada', texto: 'Obrigado. Vale uma por noite em cada casa.', extra: T.ajuda(casa) }));
     }
     const x = exigirVisita(c, id);
-    mostrar(c, x.v.maior ? T.cumpriu({ casa: x.casa, promessa: x.promessa, lida: lida(x.promessa), csrf: csrf(c) }) : T.idade({ casa: x.casa, csrf: csrf(c) }));
+    mostrar(c, x.v.maior ? T.cumpriu({ casa: x.casa, promessa: x.promessa, lida: lida(x.promessa), csrf: csrf(c), ...rascunho(c, x) }) : T.idade({ casa: x.casa, csrf: csrf(c) }));
   }
   function confirmarIdade(c, id) {
     const { casa, v } = exigirVisita(c, id);
     if (c.form.get('maior') !== 'sim') throw new Erro(403, 'Só para maiores de 18', 'Nada foi guardado.', null, T.ajuda(casa));
     porCookie(c, 'visita', cofre.selar('visita', { ...v, maior: true }), { segundos: Math.ceil((v.ate - agora()) / 1000) });
     ir(c, `/casa/${id}`);
+  }
+  // O teto é conferido dentro do próprio INSERT, pelo código de origem da visita. O UNIQUE barra o repetido.
+  function gravar(casa, v, quem, cumpriu, comentario) {
+    const t = agora();
+    b.exec('BEGIN IMMEDIATE');
+    try {
+      const n = b.fazer(`INSERT INTO respostas(casa, noite, navegador, cumpriu, comentario, criada_em, codigo) SELECT ?,?,?,?,?,?,?
+        WHERE (SELECT count(*) FROM respostas WHERE casa = ? AND noite = ? AND codigo = ?) < ?`, casa.id, v.noite, quem, cumpriu, comentario, t, v.cod, casa.id, v.noite, v.cod, cfg.tetoCodigo).changes;
+      // Pico: um código chegou ao teto, ou 10 minutos passaram do normal. Descartada não volta.
+      if (n) b.fazer(`UPDATE promessas SET conferir = 1 WHERE casa = ? AND noite = ? AND conferir IN (0, 2) AND (? >= ?
+        OR (SELECT count(*) FROM respostas r WHERE r.casa = promessas.casa AND r.noite = promessas.noite AND r.criada_em > max(? - 600000, promessas.conferida_em)) > ?)`,
+      casa.id, v.noite, usos(casa.id, v.noite, v.cod), cfg.tetoCodigo, t, cfg.pico10min);
+      b.exec('COMMIT');
+      return n > 0;
+    } catch (e) { b.exec('ROLLBACK'); throw e; }
   }
   function responder(c, id) {
     const { casa, v, promessa, quem } = exigirVisita(c, id);
@@ -313,8 +342,11 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     const mudou = c.form.has('promessa') && c.form.get('promessa') !== lida(promessa);
     const erro = mudou ? 'A promessa foi corrigida. Leia e responda de novo.' : !['sim', 'nao'].includes(escolha) ? 'Escolha cumpriu ou não cumpriu.' : R.tamanho(comentario) > 280 ? 'O comentário pode ter até 280 letras.' : '';
     if (erro) return mostrar(c, T.cumpriu({ casa, promessa, lida: lida(promessa), csrf: csrf(c), erro, comentario, escolha: mudou ? '' : escolha }), 422);
-    // Sem await entre conferir e gravar: num processo só, ninguém passa no meio. O UNIQUE é a segunda trava.
-    b.fazer('INSERT INTO respostas(casa, noite, navegador, cumpriu, comentario, criada_em) VALUES(?,?,?,?,?,?)', id, v.noite, quem, escolha === 'sim' ? 1 : 0, comentario || null, agora());
+    if (!gravar(casa, v, quem, escolha === 'sim' ? 1 : 0, comentario || null)) {
+      porCookie(c, 'rascunho', cofre.selar('rascunho', { casa: id, noite: v.noite, comentario, escolha }), { segundos: R.VISITA_MS / 1000 });
+      return mostrar(c, T.cumpriu({ casa, promessa, lida: lida(promessa), csrf: csrf(c), erro: 'Muita gente respondendo. Leia o código de novo em instantes.', comentario, escolha }), 429);
+    }
+    if (cookie(c, 'rascunho')) porCookie(c, 'rascunho', '', { segundos: 0 });
     ir(c, `/casa/${id}?feito`);
   }
   function verRelato(c, id) {
@@ -332,36 +364,41 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
       return mostrar(c, T.relato({ casa, csrf: csrf(c), erro: `O relato ainda não foi enviado. ${e.texto}`, texto, contato }), 429);
     }
     const v = visita(c, casa);
-    b.fazer('INSERT INTO relatos(casa, noite, texto, contato, com_codigo, criado_em) VALUES(?,?,?,?,?,?)', id, v ? v.noite : R.noiteDe(agora()), texto, contato || null, v ? 1 : 0, agora());
-    mostrar(c, T.recado({ titulo: 'Relato recebido', texto: 'Só os sócios da Vingou leem. Em perigo, ligue 190.' }));
+    b.fazer('INSERT INTO relatos(casa, casa_nome, noite, texto, contato, com_codigo, criado_em) VALUES(?,?,?,?,?,?,?)', id, casa.nome, v ? v.noite : R.noiteDe(agora()), texto, contato || null, v ? 1 : 0, agora());
+    mostrar(c, T.recado({ titulo: 'Relato recebido', texto: 'Só quem cuida dos relatos na Vingou lê. Em perigo, ligue 190.' }));
   }
 
   // ---------- painel ----------
+  // Duas áreas, duas senhas, dois cookies. Quem abre uma não abre a outra.
+  const AREAS = { painel: { senha: cfg.senha, titulo: 'Painel dos sócios' }, relatos: { senha: cfg.senhaRelatos, titulo: 'Relatos de segurança' } };
+  const areaDe = (caminho) => /^\/(painel|relatos)(\/|$)/.exec(caminho)?.[1];
   function sessaoDe(c) {
-    const s = cookie(c, 'painel');
-    const k = s && createHash('sha256').update(s).digest('hex');
+    if (!c.area) return null;
+    const s = cookie(c, c.area);
+    const k = s && createHash('sha256').update(`${c.area}:${s}`).digest('hex');
     const ate = k && sessoes.get(k);
     if (!ate) return null;
     if (ate <= agora()) { sessoes.delete(k); return null; }
     return k;
   }
+  const verEntrar = (c, erro) => mostrar(c, T.entrar({ area: c.area, titulo: AREAS[c.area].titulo, csrf: csrf(c), erro }), erro ? 401 : 200);
   function entrar(c) {
-    limite(c, 'entrar'); limite(c, 'entrarTodos', 'todos');
-    if (!R.igual(c.form.get('senha') || '', cfg.senha)) return mostrar(c, T.entrar({ csrf: csrf(c), erro: 'Senha errada.' }), 401);
+    limite(c, 'entrar', `${c.area}:${c.rede}`); limite(c, 'entrarTodos', c.area);
+    if (!R.igual(c.form.get('senha') || '', AREAS[c.area].senha)) return verEntrar(c, 'Senha errada.');
     const s = randomBytes(32).toString('base64url');
     for (const [k, ate] of sessoes) if (ate <= agora()) sessoes.delete(k);
-    sessoes.set(createHash('sha256').update(s).digest('hex'), agora() + SESSAO_MS);
-    porCookie(c, 'painel', s, { segundos: SESSAO_MS / 1000, estrito: true });
-    ir(c, '/painel');
+    sessoes.set(createHash('sha256').update(`${c.area}:${s}`).digest('hex'), agora() + SESSAO_MS);
+    porCookie(c, c.area, s, { segundos: SESSAO_MS / 1000, estrito: true });
+    ir(c, `/${c.area}`);
   }
-  function sair(c) { sessoes.delete(c.sessao); porCookie(c, 'painel', '', { segundos: 0, estrito: true }); ir(c, '/painel/entrar'); }
+  function sair(c) { sessoes.delete(c.sessao); porCookie(c, c.area, '', { segundos: 0, estrito: true }); ir(c, `/${c.area}/entrar`); }
 
   const SOMAS = "coalesce(sum(r.cumpriu = 1), 0) sim, coalesce(sum(r.cumpriu = 0), 0) nao";
   function verPainel(c, erro, form) {
     const noite = R.noiteDe(agora());
-    const casas = b.todos(`SELECT c.*, p.texto promessa, ${SOMAS} FROM casas c LEFT JOIN promessas p ON p.casa = c.id AND p.noite = ? LEFT JOIN respostas r ON r.casa = c.id AND r.noite = p.noite GROUP BY c.id ORDER BY c.nome`, noite);
+    const casas = b.todos(`SELECT c.*, p.texto promessa, (SELECT count(*) FROM promessas x WHERE x.casa = c.id AND x.conferir = 1) conferir, ${SOMAS} FROM casas c LEFT JOIN promessas p ON p.casa = c.id AND p.noite = ? LEFT JOIN respostas r ON r.casa = c.id AND r.noite = p.noite GROUP BY c.id ORDER BY c.nome`, noite);
     const totais = Object.fromEntries(b.todos('SELECT nome, n FROM totais').map((t) => [t.nome, t.n]));
-    mostrar(c, T.painel({ casas, totais, relatos: b.um('SELECT count(*) n FROM relatos').n, csrf: csrf(c), erro, form, msg: msgDe(c), limitePadrao: cfg.limiteNoite, noite }), erro ? 422 : 200);
+    mostrar(c, T.painel({ casas, totais, relatoNovo: !!b.um('SELECT 1 x FROM relatos WHERE visto = 0'), csrf: csrf(c), erro, form, msg: msgDe(c), limitePadrao: cfg.limiteNoite, noite }), erro ? 422 : 200);
   }
   const lerLimite = (c) => { const n = Number(c.form.get('limite')); return Number.isInteger(n) && n >= 1 && n <= 5000 ? n : 0; };
   function criarCasa(c) {
@@ -374,19 +411,26 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
   const exigirCasa = (id) => { const x = acharCasa(id); if (!x) throw new Erro(404, 'Casa não encontrada', 'Ela pode ter sido apagada.', ['/painel', 'Ver as casas']); return x; };
   function verCasaPainel(c, id, erro, form) {
     const casa = exigirCasa(id);
-    mostrar(c, T.painelCasa({ casa, link: linkCasa(casa), csrf: csrf(c), erro, form, msg: msgDe(c), noite: R.noiteDe(agora()), hoje: R.hojeSP(agora() - 6 * 3600000), // até as 6h, "hoje" ainda é a noite que está rolando
-      promessas: b.todos(`SELECT p.noite, p.texto, ${SOMAS} FROM promessas p LEFT JOIN respostas r ON r.casa = p.casa AND r.noite = p.noite WHERE p.casa = ? GROUP BY p.id ORDER BY p.noite DESC`, id),
+    mostrar(c, T.painelCasa({ casa, cfg, link: linkCasa(casa), csrf: csrf(c), erro, form, msg: msgDe(c), noite: R.noiteDe(agora()), hoje: R.hojeSP(agora() - 6 * 3600000), // até as 6h, "hoje" ainda é a noite que está rolando
+      promessas: b.todos(`SELECT p.noite, p.texto, p.hora, p.conferir, ${SOMAS} FROM promessas p LEFT JOIN respostas r ON r.casa = p.casa AND r.noite = p.noite WHERE p.casa = ? GROUP BY p.id ORDER BY p.noite DESC`, id),
       respostas: b.todos('SELECT * FROM respostas WHERE casa = ? ORDER BY criada_em DESC LIMIT 2000', id) }), erro ? 422 : 200);
   }
   function salvarPromessa(c, id) {
     exigirCasa(id);
-    const noite = c.form.get('noite'), texto = R.limpar(c.form.get('texto')), hoje = R.noiteDe(agora());
+    const noite = c.form.get('noite'), texto = R.limpar(c.form.get('texto')), hora = c.form.get('hora'), hoje = R.noiteDe(agora());
     const erro = !R.diaValido(noite) || noite < hoje || noite > R.somaDias(hoje, 120) ? 'Escolha uma noite de hoje em diante.'
       : !texto || R.tamanho(texto) > 120 ? 'Escreva a promessa em até 120 letras.'
+      : !R.horaValida(hora) ? 'Diga a hora da promessa.'
       : b.um('SELECT 1 x FROM respostas WHERE casa = ? AND noite = ?', id, noite) ? 'Esta noite já tem resposta. A promessa não muda mais.' : '';
-    if (erro) return verCasaPainel(c, id, erro, { noite, texto });
-    b.fazer('INSERT INTO promessas(casa, noite, texto) VALUES(?,?,?) ON CONFLICT(casa, noite) DO UPDATE SET texto = excluded.texto', id, noite, texto);
+    if (erro) return verCasaPainel(c, id, erro, { noite, texto, hora });
+    b.fazer('INSERT INTO promessas(casa, noite, texto, hora) VALUES(?,?,?,?) ON CONFLICT(casa, noite) DO UPDATE SET texto = excluded.texto, hora = excluded.hora', id, noite, texto, hora);
     ir(c, `/painel/casa/${id}?ok=promessa`);
+  }
+  function decidirNoite(c, id, noite, acao) {
+    exigirCasa(id);
+    const n = b.fazer('UPDATE promessas SET conferir = ?, conferida_em = ? WHERE casa = ? AND noite = ? AND conferir > 0', acao === 'liberar' ? 2 : 3, agora(), id, noite).changes;
+    if (!n) throw naoAchei();
+    ir(c, `/painel/casa/${id}?ok=decidida`);
   }
   function mudarLink(c, id) {
     exigirCasa(id);
@@ -414,8 +458,12 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     b.fazer('DELETE FROM respostas WHERE id = ?', Number(id)); b.esvaziarDiario();
     ir(c, `/painel/casa/${r.casa}?ok=apagado`);
   }
-  const verRelatos = (c) => mostrar(c, T.relatos({ csrf: csrf(c), msg: msgDe(c), lista: b.todos('SELECT r.*, c.nome FROM relatos r JOIN casas c ON c.id = r.casa ORDER BY r.criado_em DESC') }));
-  function apagarRelato(c, id) { b.fazer('DELETE FROM relatos WHERE id = ?', Number(id)); b.esvaziarDiario(); ir(c, '/painel/relatos?ok=apagado'); }
+  function verRelatos(c) {
+    const lista = b.todos('SELECT * FROM relatos ORDER BY criado_em DESC');
+    b.fazer('UPDATE relatos SET visto = 1 WHERE visto = 0');
+    mostrar(c, T.relatos({ csrf: csrf(c), msg: msgDe(c), lista }));
+  }
+  function apagarRelato(c, id) { b.fazer('DELETE FROM relatos WHERE id = ?', Number(id)); b.esvaziarDiario(); ir(c, '/relatos?ok=apagado'); }
   function apagarVotacaoPainel(c) {
     const m = /([a-z0-9]{10})\/?$/.exec(R.limpar(c.form.get('votacao')).split('?')[0]);
     const n = m ? b.fazer('DELETE FROM votacoes WHERE id = ?', m[1]).changes : 0;
@@ -429,10 +477,10 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     ir(c, '/painel?ok=apagado');
   }
   function baixar(c) {
-    const l = b.todos('SELECT c.nome, r.noite, p.texto, r.cumpriu, r.comentario, r.criada_em FROM respostas r JOIN casas c ON c.id = r.casa JOIN promessas p ON p.casa = r.casa AND p.noite = r.noite ORDER BY r.criada_em');
+    const l = b.todos('SELECT c.nome, r.noite, p.texto, p.hora, p.conferir, r.cumpriu, r.comentario, r.criada_em FROM respostas r JOIN casas c ON c.id = r.casa JOIN promessas p ON p.casa = r.casa AND p.noite = r.noite ORDER BY r.criada_em');
     c.res.setHeader('Content-Disposition', 'attachment; filename="respostas.csv"');
-    enviar(c, 200, 'text/csv; charset=utf-8', R.csv([['casa', 'noite', 'promessa', 'resposta', 'comentario', 'hora'],
-      ...l.map((r) => [r.nome, r.noite, r.texto, r.cumpriu ? 'cumpriu' : 'não cumpriu', r.comentario, R.horaSP(r.criada_em)])]));
+    enviar(c, 200, 'text/csv; charset=utf-8', R.csv([['casa', 'noite', 'promessa', 'hora prometida', 'resposta', 'comentario', 'respondida em', 'situacao da noite'],
+      ...l.map((r) => [r.nome, r.noite, r.texto, r.hora, r.cumpriu ? 'cumpriu' : 'não cumpriu', r.comentario, R.horaSP(r.criada_em), T.SITUACAO[r.conferir].toLowerCase()])]));
   }
 
   // ---------- caminhos ----------
@@ -446,11 +494,12 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
     ['POST', `/casa/${C}/idade`, confirmarIdade], ['POST', `/casa/${C}/resposta`, responder],
     ['GET', `/relato/${C}`, verRelato], ['POST', `/relato/${C}`, relatar],
     ['GET', '/privacidade', (c) => mostrar(c, T.privacidade({ cfg }))],
-    ['GET', '/painel/entrar', (c) => mostrar(c, T.entrar({ csrf: csrf(c) }))], ['POST', '/painel/entrar', entrar],
-    ['POST', '/painel/sair', sair], ['GET', '/painel', (c) => verPainel(c)], ['GET', '/painel/respostas.csv', baixar], ['GET', '/painel/relatos', verRelatos],
+    ['GET', '/(?:painel|relatos)/entrar', (c) => verEntrar(c)], ['POST', '/(?:painel|relatos)/entrar', entrar], ['POST', '/(?:painel|relatos)/sair', sair],
+    ['GET', '/relatos', verRelatos], ['POST', `/relatos/${N}/apagar`, apagarRelato],
+    ['GET', '/painel', (c) => verPainel(c)], ['GET', '/painel/respostas.csv', baixar],
     ['POST', '/painel/casas', criarCasa], ['GET', `/painel/casa/${C}`, (c, id) => verCasaPainel(c, id)],
-    ['POST', `/painel/casa/${C}/promessa`, salvarPromessa], ['POST', `/painel/casa/${C}/link`, mudarLink], ['POST', `/painel/casa/${C}/limite`, mudarLimite], ['POST', `/painel/casa/${C}/apagar`, apagarCasa],
-    ['POST', `/painel/resposta/${N}/apagar`, apagarResposta], ['POST', `/painel/relato/${N}/apagar`, apagarRelato],
+    ['POST', `/painel/casa/${C}/promessa`, salvarPromessa], ['POST', `/painel/casa/${C}/noite/(\\d{4}-\\d\\d-\\d\\d)/(liberar|descartar)`, decidirNoite], ['POST', `/painel/casa/${C}/link`, mudarLink], ['POST', `/painel/casa/${C}/limite`, mudarLimite], ['POST', `/painel/casa/${C}/apagar`, apagarCasa],
+    ['POST', `/painel/resposta/${N}/apagar`, apagarResposta],
     ['POST', '/painel/votacao/apagar', apagarVotacaoPainel], ['POST', '/painel/apagar-tudo', apagarTudo],
   ].map(([m, p, f]) => [m, new RegExp(`^${p}$`), f]);
 
@@ -477,6 +526,7 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
         res.setHeader('Allow', candidatas.map((r) => r.m).join(', '));
         throw new Erro(405, 'Ação não aceita', 'Volte e tente de novo.');
       }
+      c.area = areaDe(caminho);
       c.sessao = sessaoDe(c);
       if (metodo === 'POST') {
         const origem = req.headers.origin, site = req.headers['sec-fetch-site'];
@@ -485,9 +535,9 @@ function criarApp({ cfg, banco: b, agora = Date.now }) {
         const enviado = c.form.get('csrf');
         if (!cookie(c, 'nav') || !R.igual(enviado || '', csrf(c))) throw new Erro(403, 'A página venceu', 'Volte, recarregue e envie de novo. Se repetir, libere os cookies deste site.');
       }
-      if (caminho.startsWith('/painel') && caminho !== '/painel/entrar' && !c.sessao) {
-        if (metodo === 'GET') return ir(c, '/painel/entrar');
-        throw new Erro(403, 'Entre de novo', 'A sessão acabou.', ['/painel/entrar', 'Entrar']);
+      if (c.area && caminho !== `/${c.area}/entrar` && !c.sessao) {
+        if (metodo === 'GET') return ir(c, `/${c.area}/entrar`);
+        throw new Erro(403, 'Entre de novo', 'A sessão acabou.', [`/${c.area}/entrar`, 'Entrar']);
       }
       await rota.f(c, ...rota.x.slice(1));
     } catch (e) {

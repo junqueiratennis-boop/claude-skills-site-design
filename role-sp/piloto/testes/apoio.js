@@ -44,19 +44,19 @@ function navegador(s, cabecalhos = {}) {
   return eu;
 }
 
-async function socio(s) {
+async function socio(s, area = '/painel') {
   const n = navegador(s);
-  await n.ver('/painel/entrar');
-  const r = await n.mandar('/painel/entrar', { senha: s.cfg.senha });
+  await n.ver(area + '/entrar');
+  const r = await n.mandar(area + '/entrar', { senha: area === '/relatos' ? s.cfg.senhaRelatos : s.cfg.senha });
   if (r.status !== 303) throw new Error('não entrou: ' + r.status);
-  await n.ver('/painel');
+  n.pagina = await n.ver(area);
   return n;
 }
 // Cadastra pelo painel, abre a tela do bar e devolve como ler o código.
-async function casaPronta(s, { nome = 'Bar Exemplo', promessa = 'roda de samba às 20h', limite = 50, p } = {}) {
+async function casaPronta(s, { nome = 'Bar Exemplo', promessa = 'roda de samba', hora = '20:00', limite = 50, p } = {}) {
   p ||= await socio(s);
   const id = (await p.mandar('/painel/casas', { nome, limite })).para.match(/casa\/(\w+)/)[1];
-  if (promessa) await p.mandar(`/painel/casa/${id}/promessa`, { noite: '2027-02-26', texto: promessa });
+  if (promessa) await p.mandar(`/painel/casa/${id}/promessa`, { noite: '2027-02-26', hora, texto: promessa });
   await p.mandar(`/painel/casa/${id}/link`, { acao: 'gerar' });
   const link = /value="([^"]+\/tela\/[^"]+)"/.exec((await p.ver(`/painel/casa/${id}`)).texto)[1];
   const bar = navegador(s);

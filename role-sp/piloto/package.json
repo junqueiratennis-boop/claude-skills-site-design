@@ -9,7 +9,8 @@
     "start": "node --disable-warning=ExperimentalWarning servidor.js",
     "exemplo": "node --disable-warning=ExperimentalWarning scripts/exemplo.js",
     "copia": "node --disable-warning=ExperimentalWarning scripts/copia.js",
-    "test": "node --disable-warning=ExperimentalWarning --test testes/regras.test.js testes/seguranca.test.js testes/painel.test.js testes/auditoria.test.js",
+    "restaurar": "node --disable-warning=ExperimentalWarning scripts/restaurar.js",
+    "test": "node --disable-warning=ExperimentalWarning --test testes/regras.test.js testes/seguranca.test.js testes/painel.test.js testes/auditoria.test.js testes/decisoes.test.js",
     "test:tela": "node --disable-warning=ExperimentalWarning --test testes/tela.test.js"
   },
   "dependencies": { "qrcode-generator": "2.0.4" },

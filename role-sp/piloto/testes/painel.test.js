@@ -12,14 +12,14 @@ const raiz = join(__dirname, '..');
 test('promessa trava depois da primeira resposta e não aceita noite passada', async (t) => {
   const s = await subir(); t.after(s.fechar);
   const casa = await casaPronta(s);
-  const salvar = (noite, texto) => casa.p.mandar(`/painel/casa/${casa.id}/promessa`, { noite, texto });
-  assert.equal((await salvar('2027-02-26', 'pagode às 21h')).status, 303);
+  const salvar = (noite, texto) => casa.p.mandar(`/painel/casa/${casa.id}/promessa`, { noite, hora: '21:00', texto });
+  assert.equal((await salvar('2027-02-26', 'pagode')).status, 303);
   assert.equal((await salvar('2027-02-25', 'ontem')).status, 422);
   assert.equal((await salvar('2027-02-26', '')).status, 422);
   const n = await chegar(s, casa);
   await n.mandar(`/casa/${casa.id}/resposta`, { cumpriu: 'sim' });
   assert.match((await salvar('2027-02-26', 'mudou')).texto, /não muda mais/);
-  assert.equal(s.banco.um('SELECT texto FROM promessas').texto, 'pagode às 21h');
+  assert.equal(s.banco.um('SELECT texto FROM promessas').texto, 'pagode');
 });
 
 test('trocar o link derruba o antigo na hora', async (t) => {
@@ -41,7 +41,7 @@ test('CSV abre no Excel e não executa fórmula', async (t) => {
   assert.deepEqual([...bruto.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
   const linhas = bruto.toString().slice(1).trim().split('\r\n');
   assert.equal(linhas.length, 2);
-  assert.equal(linhas[1], `"'@SUM(1)";"2027-02-26";"roda de samba às 20h";"não cumpriu";"'=HYPERLINK(""http://x"";""é"")";"26/02/2027 22:00"`);
+  assert.equal(linhas[1], `"'@SUM(1)";"2027-02-26";"roda de samba";"20:00";"não cumpriu";"'=HYPERLINK(""http://x"";""é"")";"26/02/2027 22:00";"normal"`);
 });
 
 test('apagar funciona de verdade, inclusive nos arquivos', async (t) => {
@@ -65,7 +65,7 @@ test('apagar funciona de verdade, inclusive nos arquivos', async (t) => {
   assert.equal(rodar({ BANCO: caminho }, 'scripts/copia.js', copia).status, 1, 'não escreve por cima');
 
   await casa.p.mandar('/painel/resposta/1/apagar'); assert.ok(!noArquivo('MARCA-UM'));
-  await casa.p.mandar('/painel/relato/1/apagar'); assert.ok(!noArquivo('MARCA-DOIS'));
+  await (await socio(s, '/relatos')).mandar('/relatos/1/apagar'); assert.ok(!noArquivo('MARCA-DOIS'));
   await casa.p.mandar('/painel/votacao/apagar', { votacao: s.base + v }); assert.ok(!noArquivo('MARCA-TRES'));
   assert.equal((await casa.p.mandar(`/painel/casa/${casa.id}/apagar`, { confirma: 'sim' })).status, 422);
   assert.equal((await casa.p.mandar('/painel/apagar-tudo', { confirma: '' })).status, 422);

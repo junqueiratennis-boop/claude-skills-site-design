@@ -63,7 +63,7 @@ test('uma resposta por navegador, casa e noite, mesmo relendo o código', async 
   // outra noite, vale de novo
   s.relogio.t += R.DIA_MS;
   await casa.p.ver('/painel/entrar'); await casa.p.mandar('/painel/entrar', { senha: s.cfg.senha }); await casa.p.ver('/painel');
-  await casa.p.mandar(`/painel/casa/${casa.id}/promessa`, { noite: '2027-02-27', texto: 'outra' });
+  await casa.p.mandar(`/painel/casa/${casa.id}/promessa`, { noite: '2027-02-27', hora: '20:00', texto: 'outra' });
   await chegar(s, casa, n);
   assert.equal((await n.mandar(`/casa/${casa.id}/resposta`, { cumpriu: 'sim' })).status, 303);
 });

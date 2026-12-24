@@ -5,7 +5,7 @@ const net = require('node:net');
 const { lerConfig } = require('../src/config');
 const { subir, navegador, socio, casaPronta, chegar } = require('./apoio');
 
-const PROD = { NODE_ENV: 'production', URL_PUBLICA: 'https://piloto.exemplo.invalid', SEGREDO: 'k7Qz1xWv9Lm3Tn5Rb8Yc2Hd4Jf6Gs0PaEuIoKq', SENHA_PAINEL: 'cavalo-pilha-grampo-7', CONTATO: 'a@exemplo.invalid', BANCO: '/x/y.db', PROXIES: '1' };
+const PROD = { NODE_ENV: 'production', URL_PUBLICA: 'https://piloto.exemplo.invalid', SEGREDO: 'k7Qz1xWv9Lm3Tn5Rb8Yc2Hd4Jf6Gs0PaEuIoKq', SENHA_PAINEL: 'cavalo-pilha-grampo-7', SENHA_RELATOS: 'outra-frase-comprida-3', CONTATO: 'a@exemplo.invalid', BANCO: '/x/y.db', PROXIES: '1' };
 const XSS = '<script>alert(1)</script>"\'><img src=x onerror=alert(1)>';
 
 test('produção não inicia sem segredos', () => {
@@ -44,7 +44,7 @@ test('XSS: tudo que alguém digita sai escapado', async (t) => {
   const falhou = await n.mandar('/votacao', [['lugar', XSS], ['dia', XSS]]);
   const v = (await n.mandar('/votacao', [['lugar', XSS.slice(0, 50)], ['lugar', 'b'], ['dia', '2027-02-27']])).para;
   const paginas = [n.tela, falhou, await n.ver(v), await casa.bar.ver('/tela'), await n.ver(`/relato/${casa.id}`),
-    ...await Promise.all(['/painel', `/painel/casa/${casa.id}`, '/painel/relatos'].map((x) => casa.p.ver(x)))];
+    ...await Promise.all(['/painel', `/painel/casa/${casa.id}`].map((x) => casa.p.ver(x))), (await socio(s, '/relatos')).pagina];
   for (const x of paginas) {
     assert.doesNotMatch(x.texto, /<script>|<img|onerror=alert\(1\)>/);
     assert.match(x.texto, /&lt;script&gt;/);
@@ -64,14 +64,14 @@ test('comentário e relato não aparecem fora do painel', async (t) => {
   // o relato vive separado da resposta: nem no CSV, nem na página da casa
   assert.doesNotMatch((await casa.p.ver('/painel/respostas.csv')).texto, /SEGREDO[23]/);
   assert.doesNotMatch((await casa.p.ver(`/painel/casa/${casa.id}`)).texto, /SEGREDO[23]/);
-  assert.match((await casa.p.ver('/painel/relatos')).texto, /SEGREDO2/);
+  assert.match((await socio(s, '/relatos')).pagina.texto, /SEGREDO2/);
 });
 
 test('painel fechado sem senha; senha errada trava; sessão vence e sai', async (t) => {
   const s = await subir(); t.after(s.fechar);
   const n = navegador(s); await n.ver('/painel/entrar');
-  for (const x of ['/painel', '/painel/relatos', '/painel/respostas.csv', '/painel/casa/aaaaaaaa']) assert.equal((await n.ver(x)).para, '/painel/entrar');
-  for (const x of ['/painel/casas', '/painel/apagar-tudo', '/painel/relato/1/apagar', '/painel/sair']) assert.equal((await n.mandar(x, { confirma: 'APAGAR' })).status, 403);
+  for (const x of ['/painel', '/painel/respostas.csv', '/painel/casa/aaaaaaaa']) assert.equal((await n.ver(x)).para, '/painel/entrar');
+  for (const x of ['/painel/casas', '/painel/apagar-tudo', '/painel/sair']) assert.equal((await n.mandar(x, { confirma: 'APAGAR' })).status, 403);
   const p = await socio(s);
   const velho = p.jarro.get('painel/');
   assert.match(velho.cru, /HttpOnly; SameSite=Strict/);

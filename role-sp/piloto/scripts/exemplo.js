@@ -9,10 +9,10 @@ if (cfg.producao) { console.error('Exemplos não entram em produção.'); proces
 const b = abrirBanco(cfg.banco);
 if (b.um('SELECT 1 x FROM casas')) { console.error('O banco já tem casas. Use outro arquivo em BANCO.'); process.exit(1); }
 const noite = noiteDe(Date.now());
-for (const [nome, promessa] of [['Bar Exemplo', 'roda de samba às 20h'], ['Adega Modelo', 'chope em dobro até 21h'], ['Boteco Fictício', null]]) {
+for (const [nome, promessa, hora] of [['Bar Exemplo', 'roda de samba', '20:00'], ['Adega Modelo', 'chope em dobro', '18:00'], ['Boteco Fictício', null]]) {
   const id = idCurto(8);
   b.fazer('INSERT INTO casas(id, nome, ficticia, limite, link_versao, link_ativo, criada_em) VALUES(?,?,1,?,1,1,?)', id, nome, cfg.limiteNoite, Date.now());
-  if (promessa) b.fazer('INSERT INTO promessas(casa, noite, texto) VALUES(?,?,?)', id, noite, promessa);
+  if (promessa) b.fazer('INSERT INTO promessas(casa, noite, texto, hora) VALUES(?,?,?,?)', id, noite, promessa, hora);
 }
 b.fechar();
 console.log('Três casas fictícias criadas.');

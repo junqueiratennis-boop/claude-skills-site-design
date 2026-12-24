@@ -1,22 +1,20 @@
 # Vingou: piloto
 
-Três funções: votação da turma, código da casa e "Cumpriu?". Painel em `/painel`.
+Três funções: votação da turma, código da casa e "Cumpriu?". Painel em `/painel`; relatos em `/relatos`, com outra senha.
 
 ## Rodar (Node 22)
 
 ```
 npm ci
 npm run exemplo    # opcional: casas fictícias
-npm start          # http://localhost:3000, senha: senha-de-teste
+npm start          # http://localhost:3000, mostra as senhas de teste
 npm test
 npm run test:tela  # exige Playwright global
 ```
 
-Usa o SQLite do próprio Node: um arquivo, nada para compilar. Ele ainda é experimental; não troque a versão do Node sem rodar os testes. Única dependência: desenho do QR.
+Usa o SQLite do próprio Node, ainda experimental: não troque a versão sem rodar os testes. Única dependência: desenho do QR.
 
 ## Variáveis em produção
-
-Faltou uma, o servidor não inicia.
 
 | Nome | Valor |
 |---|---|
@@ -24,11 +22,12 @@ Faltou uma, o servidor não inicia.
 | `URL_PUBLICA` | `https://seu-dominio` |
 | `SEGREDO` | `openssl rand -base64 48`. Trocar derruba todos os links |
 | `SENHA_PAINEL` | 14 caracteres ou mais |
+| `SENHA_RELATOS` | igual, mas outra. Quem vende plano não recebe |
 | `CONTATO` | e-mail de privacidade |
 | `BANCO` | `/dados/piloto.db` (já no Dockerfile) |
 | `PROXIES` | proxies na frente, quase sempre `1` |
 
-Opcionais: `QR_JANELA_S` (30), `LIMITE_NOITE` (200, padrão de casa nova), `RETER_RESPOSTAS_DIAS` (90), `RETER_RELATOS_DIAS` (180).
+Opcionais: `QR_JANELA_S` (30), `TETO_CODIGO` (10 respostas por código), `PICO_10MIN` (60), `LIMITE_NOITE` (400, casa nova), `RETER_RESPOSTAS_DIAS` (90), `RETER_RELATOS_DIAS` (180).
 
 ## Publicar
 
@@ -40,23 +39,25 @@ Opcionais: `QR_JANELA_S` (30), `LIMITE_NOITE` (200, padrão de casa nova), `RETE
 
 ## Cópia de segurança
 
-Todo dia: `npm run copia -- /dados/copia-AAAA-MM-DD.db`. Leve para fora do servidor, criptografada. Apague em 30 dias: a cópia guarda o que já foi apagado.
+Todo dia: `npm run copia -- /dados/copia-AAAA-MM-DD.db`. Leve para fora, criptografada. Apague em 30 dias: guarda o que já foi apagado.
 
-Voltar: pare o servidor, apague `piloto.db-wal` e `piloto.db-shm`, troque `piloto.db` pela cópia e ligue. Depois, no painel, **troque ou revogue o link de cada casa** (link revogado após a cópia volta a valer) e apague de novo o que foi apagado desde então.
+Voltar: com o servidor parado, `npm run restaurar -- /caminho/copia.db`. Ele revoga todos os links de casa; gere novos no painel. **Apague de novo o que foi apagado depois da cópia.** Apague também o banco anterior, que fica ao lado como `.antes-DATA`.
 
 ## O que não garante
 
-- QR filmado e repassado vale de 30 a 60 segundos. Quem abrir nesse tempo responde de longe.
-- Outro navegador ou aba anônima vota e responde de novo. O limite por noite só reduz o estrago.
+- O QR prova que alguém esteve perto do código, não que são pessoas diferentes.
+- QR filmado e repassado vale de 30 a 60 segundos. Um script grava até 10 respostas por código; quem acompanha a tela, até 20 por minuto.
+- Noite "Conferir" teve um código no teto ou mais de 60 respostas em 10 minutos. Fraude lenta não dispara o alerta.
+- Outro navegador vota e responde de novo.
 - "Tenho 18" é declaração, não verificação.
-- Ninguém recebe aviso de relato: é preciso abrir o painel.
-- A senha é uma só. Não há registro de quem fez o quê.
+- Relato novo só aparece para quem abre o painel.
+- Não há registro de quem fez o quê.
 
 ## Sócios decidem
 
 1. Hospedagem, domínio e e-mail de contato.
-2. Quem lê relatos em cada noite, e em quanto tempo.
-3. Se quem vende plano terá a senha: ela mostra os relatos.
+2. Quem recebe `SENHA_RELATOS`, lê a cada noite e em quanto tempo.
+3. Quem confere as noites marcadas.
 4. Prazos de 90 e 180 dias e texto de privacidade, com advogado.
 5. Se a declaração de 18+ basta, com advogado.
 6. Limite de respostas de cada casa.
