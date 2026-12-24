@@ -54,4 +54,5 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 
 ## Identidade (pedido dos sócios: "menos IA")
 
-35. **Sem personagens desenhados.** Divulgação usa foto real e letra de cartaz de rua (League Gothic). O guia é `marketing/redes/identidade.pdf`. Os filmes com personagens em `videos/` não vão para as redes.
+35. **Post é cartaz, história é boneco** (pedido dos sócios, substitui "sem personagens"). Posts usam foto real e letra de cartaz de rua (League Gothic), sem desenho. Os personagens só aparecem em vídeo que conta história, sempre com a letra de cartaz por cima. Nas redes, o vídeo para donos usa cartaz e tela do app; o filme deitado `videos/para-donos.mp4`, com bonecos, fica para reunião.
+36. **Vozes novas, gratuitas:** VoxCPM2 (licença Apache 2.0). Narrador e Duda são as opções 1 e 4 do teste; as outras falas foram gravadas a partir delas. Vozes criadas por descrição, sem imitar ninguém. Continuar avisando "vozes sintéticas".

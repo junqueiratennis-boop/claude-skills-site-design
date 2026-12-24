@@ -27,7 +27,7 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > Sexta, sete da noite. 40 mensagens e nenhum lugar.
 > Marca quem sempre fala "tanto faz".
 >
-> Vozes sintéticas. Foto: Mark Hillary, CC BY 2.0.
+> Animação. Vozes sintéticas.
 
 **Texto alternativo:** Cartaz amarelo com "tanto faz" repetido três vezes, entre "vocês que sabem" e "por mim qualquer lugar".
 
@@ -55,7 +55,7 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > Estamos procurando 10 casas para o primeiro teste. Entrar é grátis.
 > Manda "minha casa" por mensagem.
 >
-> Bar e números de exemplo. Voz sintética. Foto da capa: Fabio Goveia, Vitória (ES), CC BY 2.0, modificada. flickr.com/photos/8893819@N04/3707154306
+> Bar e números de exemplo. Voz sintética. Foto da capa: Fabio Goveia, Vitória (ES), CC BY 2.0, modificada. flickr.com/photos/8893819@N04/3707154306. Foto no vídeo: Mark Hillary, CC BY 2.0.
 
 **Texto alternativo:** Mesas de bar numa calçada à noite, em pontos de impressão. Texto: "Tem bar em Pinheiros ou na Vila?".
 
@@ -64,7 +64,7 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 
 > Qual foi sua última furada? Conta sem dizer o nome do lugar.
 >
-> Bar e nota de exemplo. Vozes sintéticas. Foto: Fabio Goveia, CC BY 2.0, modificada. flickr.com/photos/8893819@N04/2379534113
+> Animação. Bar e nota de exemplo. Vozes sintéticas. Foto da capa: Fabio Goveia, CC BY 2.0, modificada. flickr.com/photos/8893819@N04/2379534113
 
 **Texto alternativo:** Foto escura de um bar fechando, em vermelho e preto. Texto: "Você escolheu e tava vazio".
 
