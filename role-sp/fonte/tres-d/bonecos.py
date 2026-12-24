@@ -89,9 +89,9 @@ def boneco(q,i):
     for s in(-1,1):
         bola((s*.52,.02,.6),(.09,.07,.13),pele,cab);bola((s*.19,-.375,.665),(.122,.118,.132),mat('#f3ece2','liso'),cab,40);X.setdefault('iris',[]).append(bola((s*.178,-.455,.665),(.084,.058,.092),mat(IRIS[q],'liso'),cab,32));X['iris'].append(bola((s*.176,-.484,.665),(.054,.036,.060),mat('#080506','liso'),cab,24))
         X['iris'].append(bola((s*.176+.022,-.512,.695),.015,luzmat('#ffffff',2.5),cab,12))
-        for n,(ze,zd) in dict(n=(.80,.835),t=(.76,.885)).items():X.setdefault('s'+n,[]).append(tubo([(s*.31,-.41,ze+.05),(s*.20,-.465,(ze+zd)/2+.10),(s*.09,-.485,zd+.05)],.024,mat(e['cab']),cab))
+        for n,(ze,zd) in dict(n=(.80,.835),t=(.76,.885)).items():(X.setdefault('s'+n,[]) if q!='teo' else []).append(tubo([(s*.31,-.41,ze+.05),(s*.20,-.465,(ze+zd)/2+.10),(s*.09,-.485,zd+.05)],.024,mat(e['cab']),cab))
         def meia(bm):bmesh.ops.create_uvsphere(bm,u_segments=32,v_segments=24,radius=1);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<.34],context='VERTS')
-        lp=poe(malha('lid',meia),(s*.19,-.378,.665),mat(e['pele']),cab);lp.scale=(.134,.132,.143);lp.rotation_euler=(.08,s*-.10,0)
+        lp=poe(malha('lid',meia),(s*.19,-.378,.665),mat(e['pele']),cab);lp.scale=(.134,.132,.143);lp.rotation_euler=(.02,s*.13,0)
         X.setdefault('palp',[]).append(bola((s*.19,-.38,.665),(.147,.137,.162),pele,cab))
         bola((s*.31,-.385,.49),(.085,.03,.06),mat({'duda':'#a8513a','caju':'#74382a'}.get(q,'#dd7a5c')),cab)
     bola((0,-.51,.585),(.065,.06,.055),pele,cab)
@@ -125,7 +125,7 @@ def boneco(q,i):
             rosca(p,.075+rd.random()*.02,.042,(rd.random()*6,rd.random()*6,rd.random()*6),cl,cab)
         bola((0,.08,.72),(.57,.53,.55),cl,cab)
     if q=='teo':
-        bola((0,.07,.63),(.545,.50,.50),cl,cab,48);tm=mat('#d32a18','pano');bola((0,.03,.80),(.565,.54,.46),tm,cab,48);v=bola((0,-.52,.90),(.36,.34,.035),mat('#a51d10','pano'),cab,48);v.rotation_euler=(.16,0,0);bola((0,.03,1.27),.05,tm,cab)
+        bola((0,.15,.66),(.545,.46,.48),cl,cab,48);tm=mat('#d32a18','pano');bola((0,.05,.95),(.555,.53,.36),tm,cab,48);v=bola((0,-.50,1.0),(.36,.36,.035),mat('#a51d10','pano'),cab,48);v.rotation_euler=(.16,0,0);bola((0,.05,1.31),.05,tm,cab)
     if q=='bia':
         bola((0,.10,.66),(.585,.52,.58),cl,cab,48);bola((0,.12,1.34),(.25,.24,.22),cl,cab);
         for s in(-1,1):bola((s*.24,-.27,1.02),(.36,.24,.16),cl,cab,48).rotation_euler=(.5,s*.55,0);bola((s*.50,.02,.44),(.13,.25,.36),cl,cab)
@@ -144,7 +144,7 @@ def rosto(b,boca='D',sob='n',pisca=False,ox=0,oz=0):
     for k in('D','d','o','q','f','t'):
         for o in X[k]:o.hide_render=k!=boca
     for k in 'nt':
-        for o in X['s'+k]:o.hide_render=k!=sob
+        for o in X.get('s'+k,[]):o.hide_render=k!=sob
     for o in X['palp']:o.hide_render=not pisca
     for o in X['iris']:
         if 'l0' not in o:o['l0']=list(o.location)
@@ -157,7 +157,7 @@ def camera(lens,f):
     c=bpy.data.cameras.new('c');o=bpy.data.objects.new('c',c);col.objects.link(o);S.camera=o;c.lens=lens;c.dof.use_dof=True;c.dof.aperture_fstop=f;return o
 def olhar(cam,p,alvo,foco=None):
     cam.location=p;cam.rotation_euler=(V(alvo)-V(p)).to_track_quat('-Z','Y').to_euler();cam.data.dof.focus_distance=(V(foco or alvo)-V(p)).length
-def ajusta(W,H,SP,exp=.6):
-    S.render.engine='CYCLES';S.cycles.samples=SP;S.cycles.use_denoising=True;S.cycles.denoiser='OPENIMAGEDENOISE';S.cycles.max_bounces=5;S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.04;S.cycles.sample_clamp_indirect=4;S.render.resolution_x=W;S.render.resolution_y=H;S.render.use_persistent_data=True;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.view_settings.exposure=exp
+def ajusta(W,H,SP,exp=.6,vista='AgX'):
+    S.render.engine='CYCLES';S.cycles.samples=SP;S.cycles.use_denoising=True;S.cycles.denoiser='OPENIMAGEDENOISE';S.cycles.max_bounces=5;S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.04;S.cycles.sample_clamp_indirect=4;S.render.resolution_x=W;S.render.resolution_y=H;S.render.use_persistent_data=True;S.view_settings.view_transform=vista;S.view_settings.look='AgX - Punchy' if vista=='AgX' else 'None';S.view_settings.exposure=exp
 def grava(n):
     t0=time.time();S.render.filepath=os.path.abspath(n);S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=96;bpy.ops.render.render(write_still=True);print('quadro',n,round(time.time()-t0,1),flush=True)
