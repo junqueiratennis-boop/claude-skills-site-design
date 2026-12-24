@@ -6,8 +6,8 @@ SEG=[(0,C[2]-.42)] if q=='p1' else [(C[2]+.45,C[6]-.4),(C[6]+.4,C[7]-.4)]
 CEN=[('sala',0,C[1]),('trio',C[1],C[2]),('vazio',C[2]+.45,C[3]),('app',C[3],C[4]),('fechou',C[4],C[5]),('rua',C[5],C[6]),('samba',C[6]+.4,C[7])]
 W,H=1080,900;falta=set()
 def tela(t):
-    a6,a7=F[6]['a'],F[7]['a']
-    L,i=(q3,int(max(0,t-a6)*30)) if t<a7-.1 else (q4,int((t-a7+.1)*30))
+    a6,a7=F['a6']['a'],F['a7']['a']
+    L,i=(q3,21+int(max(0,t-a6)*30)) if t<a7-.1 else (q4,int((t-a7+.1)*30))
     return Image.open('../demo/'+L[min(i,len(L)-1)]).convert('RGB')
 def quadro(t):
     for n,a,b in CEN:
