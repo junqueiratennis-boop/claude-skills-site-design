@@ -1,6 +1,6 @@
 import json,wave,numpy as np
-C=json.load(open('cenas.json'));sr=48000;T=sum(c['dur'] for c in C);N=int(T*sr);rng=np.random.default_rng(3)
-voz=np.zeros(N);t0=.5;leg=[]
+C=json.load(open('cenas.json'));_F=json.load(open('../tts/falas.json'));[c.update(leg=_F[i]) for i,c in enumerate(C)];sr=48000;T=sum(c['dur'] for c in C);N=int(T*sr);rng=np.random.default_rng(3)
+voz=np.zeros(N);t0=.35;leg=[]
 for i,c in enumerate(C):
     w=wave.open(f'n{i}.wav');a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768
     a=np.interp(np.arange(len(a)*2)/2,np.arange(len(a)),a);s=int(t0*sr);voz[s:s+len(a)]+=a[:max(0,N-s)];leg.append((t0,t0+len(a)/sr,c['leg']));t0+=c['dur']
