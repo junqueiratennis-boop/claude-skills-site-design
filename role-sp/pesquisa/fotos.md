@@ -12,6 +12,11 @@ Baixadas do Flickr em `fotos/`. Licença conferida em cada página. São livres 
 | Parque do Carmo | [Flor de cerejeira](https://www.flickr.com/photos/asreis/7722366432/) | Andréia Reis | CC BY 2.0 | 2012-08-05 |
 | Parque Ibirapuera | [Parque Ibirapuera](https://www.flickr.com/photos/soldon/3412524756/) | Rodrigo Soldon | CC BY 2.0 | 2009-03-26 |
 | Capa | [Rua Augusta à noite](https://www.flickr.com/photos/markhillary/13101056615/) | Mark Hillary | CC BY 2.0 | 2014-03-12 |
+| Redes: abertura | [Pôr do sol, Vila Madalena](https://www.flickr.com/photos/78112145@N00/387905232) | Rodrigo Paoletti | CC BY 2.0 | conferir na página |
+| Redes: croquetes, rua e bar fechando | [3707156502](https://www.flickr.com/photos/8893819@N04/3707156502), [3707154306](https://www.flickr.com/photos/8893819@N04/3707154306), [2379534113](https://www.flickr.com/photos/8893819@N04/2379534113) | Fabio Goveia | CC BY 2.0 | Vitória (ES), não é São Paulo |
+| Redes: antena | [5952210316](https://www.flickr.com/photos/38239469@N07/5952210316) | dccarbone | CC BY 2.0 | conferir na página |
+
+As fotos "Redes" tiveram a licença lida no Openverse, não na página do Flickr: confira antes de anunciar.
 
 Todas, menos a do Beco do Batman, têm mais de cinco anos: servem ao protótipo, não provam como o lugar está hoje. Artistas aparecem na foto da Casa Natura; antes de usar em anúncio, peça autorização de imagem.
 

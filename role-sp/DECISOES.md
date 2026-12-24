@@ -51,3 +51,7 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 32. **Só responde depois da hora prometida.**
 33. **Relatos de segurança têm senha própria**, separada do painel. Quem vende plano não recebe.
 34. **O QR prova que alguém esteve perto do código, não que são pessoas diferentes.** Dizer isso sempre que falarmos da resposta.
+
+## Identidade (pedido dos sócios: "menos IA")
+
+35. **Sem personagens desenhados.** Divulgação usa foto real e letra de cartaz de rua (League Gothic). O guia é `marketing/redes/identidade.pdf`. Os filmes com personagens em `videos/` não vão para as redes.

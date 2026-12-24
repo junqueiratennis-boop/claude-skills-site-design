@@ -17,9 +17,9 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > O Vingou é um guia de rolês de São Paulo. Ainda não lançou: o teste é em fevereiro.
 > Qual é o seu bairro?
 >
-> Foto: Parque Ibirapuera, de Rodrigo Soldon (2009), CC BY 2.0, com desenho por cima. flickr.com/photos/soldon/3412524756
+> Foto: Vila Madalena depois da chuva, de Rodrigo Paoletti, CC BY 2.0, com texto por cima. flickr.com/photos/78112145@N00/387905232
 
-**Texto alternativo:** Quatro amigos desenhados sobre uma foto do Parque Ibirapuera. Em cima, a frase "Qual vai ser o rolê?".
+**Texto alternativo:** Foto da Vila Madalena depois da chuva, com prédios sob um céu dourado. Texto: "Qual vai ser o rolê?".
 
 ### 2. Quarta, 20/1: vídeo "tanto faz"
 **Arquivo:** `videos/1-tanto-faz.mp4` + `capas-videos/capa-02-tantofaz.png`
@@ -27,9 +27,9 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > Sexta, sete da noite. 40 mensagens e nenhum lugar.
 > Marca quem sempre fala "tanto faz".
 >
-> Animação com personagens fictícios e vozes sintéticas.
+> Vozes sintéticas. Foto: Mark Hillary, CC BY 2.0.
 
-**Texto alternativo:** Três amigos com celular na mão e cara de dúvida. No balão, "Todo grupo tem um 'tanto faz'".
+**Texto alternativo:** Cartaz amarelo com "tanto faz" repetido três vezes, entre "vocês que sabem" e "por mim qualquer lugar".
 
 ### 3. Sexta, 22/1: carrossel
 **Arquivos:** `posts/post-03-comofunciona-1.png` até `-4.png`, nesta ordem
@@ -41,10 +41,10 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > Bar e código de exemplo.
 
 **Texto alternativo, por tela:**
-1. Duda acena com o celular na mão. Texto: "Como o Vingou funciona?".
-2. Dono de bar mostra um cartaz de exemplo: samba às 21h, entrada R$ 30. Texto: "A casa diz o que vai ter".
-3. Téo aponta o celular para um código de exemplo. Texto: "Você vai e lê o código lá na casa".
-4. Bia acena abaixo dos botões "Cumpriu" e "Não cumpriu". Um aviso explica que o código não prova que são pessoas diferentes.
+1. Cartaz vermelho. Texto: "Como o Vingou funciona".
+2. "A casa promete" e, num cartaz, "Samba, 21h, R$ 30". É um exemplo.
+3. "Você vai e lê o código", com um código de exemplo.
+4. "E responde: cumpriu, não cumpriu". Um aviso explica que o código não prova que são pessoas diferentes.
 
 ## Semana 2
 
@@ -55,18 +55,18 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > Estamos procurando 10 casas para o primeiro teste. Entrar é grátis.
 > Manda "minha casa" por mensagem.
 >
-> Animação com bar e números fictícios. Voz sintética.
+> Bar e números de exemplo. Voz sintética. Foto da capa: Fabio Goveia, Vitória (ES), CC BY 2.0, modificada. flickr.com/photos/8893819@N04/3707154306
 
-**Texto alternativo:** Dono de avental vermelho acena na porta de um bar desenhado. Texto: "Tem bar em Pinheiros ou na Vila Madalena?".
+**Texto alternativo:** Mesas de bar numa calçada à noite, em pontos de impressão. Texto: "Tem bar em Pinheiros ou na Vila?".
 
 ### 5. Quinta, 28/1: vídeo "tava vazio"
 **Arquivo:** `videos/2-tava-vazio.mp4` + `capas-videos/capa-05-vazio.png`
 
 > Qual foi sua última furada? Conta sem dizer o nome do lugar.
 >
-> Animação com personagens, bar e nota fictícios. Vozes sintéticas.
+> Bar e nota de exemplo. Vozes sintéticas. Foto: Fabio Goveia, CC BY 2.0, modificada. flickr.com/photos/8893819@N04/2379534113
 
-**Texto alternativo:** Quatro amigos tristes numa mesa de bar vazia e cinza. Texto: "Você escolheu. E o lugar tava vazio."
+**Texto alternativo:** Foto escura de um bar fechando, em vermelho e preto. Texto: "Você escolheu e tava vazio".
 
 ## Semana 3
 
@@ -76,9 +76,9 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 > É só isso que a gente quer saber: a casa cumpriu o que prometeu?
 > Já foi por um motivo e encontrou outra coisa? Conta, sem dizer o nome.
 >
-> Exemplo fictício.
+> Exemplo fictício. Foto: Teca Lamboglia, CC BY 2.0, cortada e modificada. flickr.com/photos/lambogliateca/45999103511
 
-**Texto alternativo:** Dois músicos desenhados tocam pandeiro e violão num palco. Texto: "Prometeu samba às nove. Teve?".
+**Texto alternativo:** Mãos levantadas num show, em vermelho e preto. Texto: "Prometeu samba às nove. Teve?".
 
 ### 7. Quinta, 4/2: por onde começa
 **Arquivo:** `posts/post-07-cidade.png`
@@ -89,7 +89,7 @@ Nove posts, de 18/1 a 12/2. Antes de 18/1, deixe só a foto e a bio.
 >
 > Foto: Rua Augusta à noite, de Mark Hillary (2014), CC BY 2.0, cortada. flickr.com/photos/markhillary/13101056615
 
-**Texto alternativo:** Foto da Rua Augusta à noite, vista do alto. Texto: "São Paulo é grande. A gente começa por um pedaço."
+**Texto alternativo:** Foto da Rua Augusta à noite, vista do alto. Texto: "São Paulo é grande. A gente começa por Pinheiros e Vila Madalena."
 
 ## Semana 4
 
@@ -101,9 +101,9 @@ Nada entre 6 e 9/2, no Carnaval.
 > Para de perguntar "e aí?". Manda três opções.
 > A turma vota pelo link, sem instalar nada. O teste começa em 15/2.
 >
-> Demonstração com lugares fictícios.
+> Imagens só de exemplo. Fotos: Fabio Goveia (flickr.com/photos/8893819@N04/3707156502), Teca Lamboglia e Mark Hillary, CC BY 2.0, cortadas.
 
-**Texto alternativo:** Lista com três lugares fictícios e um escolhido. Embaixo, quatro amigos. Texto: "Três lugares. Um link. A turma vota."
+**Texto alternativo:** Três fotos numeradas: croquetes, mãos num show e uma avenida à noite. Texto: "Três lugares, um link, a turma vota".
 
 ### 9. Sexta, 12/2: a data
 **Arquivo:** `posts/post-09-data.png`. **Só publique com a data mantida.**
@@ -112,7 +112,7 @@ Nada entre 6 e 9/2, no Carnaval.
 > É pequeno e vai ter erro. Se achar um, conta para a gente.
 > As primeiras noites nas casas são de 26 a 28/2.
 
-**Texto alternativo:** Quatro amigos desenhados caminhando. Em cima, "15/2. Começa o teste em Pinheiros e Vila Madalena".
+**Texto alternativo:** Cartaz vermelho. Texto: "15/2 começa o teste, Pinheiros e Vila Madalena".
 
 ## Segunda, 15/2
 
