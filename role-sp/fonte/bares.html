@@ -13,7 +13,7 @@
 :is(.topo,.cab) :focus-visible{outline-color:#fff;box-shadow:none}
 .topo[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213}.topo[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213}.topo[data-h=madrugada]{--ceu:#381722}
 .topo :focus-visible{outline-color:var(--tceu)}
-.seg{display:flex;background:var(--bg);color:var(--ink);border-radius:8px;padding:4px;margin-bottom:12px!important}.seg button{flex:1;min-height:46px;border:0;border-radius:6px;background:none;padding:0 4px;font-weight:600;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline-color:var(--ink);outline-offset:-4px}
+.seg{display:flex;background:var(--bg);color:var(--ink);border-radius:8px;padding:4px;margin-bottom:12px!important}.seg button{flex:1 1 auto;font-size:min(1em,4.1vw);min-height:46px;border:0;border-radius:6px;background:none;padding:0 4px;font-weight:600;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline-color:var(--ink);outline-offset:-4px}
 .bus{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
 input[type=search],select{width:100%;min-height:52px;border:0;border-radius:8px;background-color:var(--bg);color:var(--ink);padding:11px 14px;font-size:17px}
 select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:7px 7px;background-position:right 19px center,right 12px center;background-repeat:no-repeat}option{color:var(--ink);background:var(--bg)}
@@ -104,7 +104,7 @@ $('#reg').addEventListener('change',e=>{reg=e.target.value;lista()});$('#q').add
 $('#limpa').addEventListener('click',()=>{reg=hora=tipo=q=$('#q').value='';lista();$('#q').focus()});
 const hBr=h=>h?+h.slice(0,2)+'h'+(h.slice(3)==='00'?'':h.slice(3)):'';
 const ficha=()=>{const b=atual,d=S[b.id]||{},n=[d.atr,hBr(d.hora),d.ent&&'entrada '+d.ent.replace(/^R\$ /,'R$\u00a0')].filter(Boolean).join(', ');
- $('#ficha').innerHTML=`<div class="foto">${foto?`<img src="${foto}" alt="Sua foto">`:`<img src="fotos/${b.id}.jpg" alt=""><span>Foto ilustrativa</span>`}</div><div class="t"><span class="tag">Prévia, não publicada</span><div><h3>${esc(b.nome)}</h3><p class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))} · ${esc(b.bairro)}</p></div><p class="sem">Ainda sem nota</p><p>${esc(b.conhecido_por)}</p>${n?`<p>Hoje: <b>${esc(n)}</b></p>`:''}<p>${b.horario?'Abre: <b>'+esc(b.horario)+'</b>':'Horário a confirmar com a casa'}</p><p class="soft">${esc(b.endereco)}</p><div class="eu" aria-hidden="true">Eu vou</div></div>`};
+ $('#ficha').innerHTML=`<div class="foto">${foto?`<img src="${foto}" alt="Sua foto">`:`<img src="fotos/${b.id}.jpg" alt=""><span>Foto ilustrativa</span>`}</div><div class="t"><span class="tag">Prévia, não publicada</span><div><h3>${esc(b.nome)}</h3><p class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))} · ${esc(b.bairro)}</p></div><p class="sem">Ainda sem nota</p><p>${esc(b.conhecido_por)}</p>${n?`<p>Hoje: <b>${esc(n)}</b></p>`:''}<p>${b.horario?'Abre: <b>'+esc(b.horario)+'</b> <span class="soft">(a conferir com a casa)</span>':'Horário a confirmar com a casa'}</p><p class="soft">${esc(b.endereco)}</p><div class="eu" aria-hidden="true">Eu vou</div></div>`};
 const semFoto=()=>{vez++;if(foto)URL.revokeObjectURL(foto);foto='';$('#ft').textContent='Escolher foto';$('#ferro').textContent=''};
 const abre=foco=>{const b=BARES.find(x=>'#'+x.id===location.hash);
  if(b!==atual)semFoto();

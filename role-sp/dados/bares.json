@@ -27,7 +27,13 @@
   "foto": {
    "autor": "Michael Sheehan",
    "url": "https://www.flickr.com/photos/hightechdad/9088230185"
-  }
+  },
+  "horario": "ter a dom 19h-23h; sáb também 12h-16h",
+  "horario_fonte": "https://gula.menu/en/sao-paulo/tan-tan",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "boca-de-ouro",
@@ -54,7 +60,13 @@
   "foto": {
    "autor": "Jeff Wilcox",
    "url": "https://www.flickr.com/photos/jeffwilcox/11201231156"
-  }
+  },
+  "horario": "ter e qua 18h-0h; qui a sáb 18h-2h",
+  "horario_fonte": "http://bocadeouro.com.br/",
+  "per": [
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "santana-bar",
@@ -84,7 +96,13 @@
   "foto": {
    "autor": "Didriks",
    "url": "https://www.flickr.com/photos/dinnerseries/15175835669"
-  }
+  },
+  "horario": "seg e qua a sex 18h-23h; sáb 16h-0h; dom 15h-21h",
+  "horario_fonte": "https://www.tripadvisor.com/Restaurant_Review-g303631-d24126656-Reviews-Santana_Bar-Sao_Paulo_State_of_Sao_Paulo.html",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "caledonia-whisky-co",
@@ -117,7 +135,13 @@
   "foto": {
    "autor": "durdaneta",
    "url": "https://www.flickr.com/photos/diego440/17920936986"
-  }
+  },
+  "horario": "ter a qui 18h-0h; sex e sáb 18h-1h",
+  "horario_fonte": "https://caledoniawhiskyco.com.br/",
+  "per": [
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "ambar-cervejas-artesanais",
@@ -150,7 +174,13 @@
   "foto": {
    "autor": "Kai 'Oswald' Seidler",
    "url": "https://www.flickr.com/photos/kaiseidler/17143670128"
-  }
+  },
+  "horario": "seg 11h40-22h; ter e qua 11h40-23h45; qui e sex 11h40-0h45; sáb 12h-0h45",
+  "horario_fonte": "https://gastronominho.com.br/bebidas/2026/02/ambar-celebra-10-anos-com-a-cerveja-10-10-em-pinheiros/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "clementina-bar-de-vinhos",
@@ -180,7 +210,13 @@
   "foto": {
    "autor": "Chris Owen",
    "url": "https://www.flickr.com/photos/chriscruises/15554810938/"
-  }
+  },
+  "horario": "ter a sex 18h-0h; sáb 16h-0h; dom 14h-20h",
+  "horario_fonte": "https://www.instagram.com/clementina___sp/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "o-do-borogodo",
@@ -210,7 +246,14 @@
   "foto": {
    "autor": "Luis de Bethencourt",
    "url": "https://www.flickr.com/photos/luisbg/2083442797"
-  }
+  },
+  "horario": "qua 20h-2h; qui a sáb 22h-3h; dom 17h-22h",
+  "horario_fonte": "https://tocaonde.com.br/events/116704-anai-rosa-o-do-borogodo-sao-paulo",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "sede261",
@@ -240,7 +283,13 @@
   "foto": {
    "autor": "Øystein Vidnes",
    "url": "https://www.flickr.com/photos/oysteinv/8020509451"
-  }
+  },
+  "horario": "qua a sex 18h-23h; sáb 15h-23h; dom 15h-20h",
+  "horario_fonte": "https://vivaacidadenews.com.br/lifestyle/wine-bars-crescem-em-sao-paulo/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "fifty-fifty",
@@ -267,7 +316,14 @@
   "foto": {
    "autor": "Ralph Daily",
    "url": "https://www.flickr.com/photos/ralphandjenny/5434949056"
-  }
+  },
+  "horario": "qua e qui 19h-0h; sex e sáb 19h-1h; dom 16h-22h",
+  "horario_fonte": "https://www.tasteandfly.com.br/bartender-steph-marinkovic-inaugura-em-pinheiros-o-bar-de-coqueteis-fifty-fifty/",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "picles",
@@ -297,7 +353,13 @@
   "foto": {
    "autor": "hmomoy",
    "url": "https://www.flickr.com/photos/53807034@N05/4978577929"
-  }
+  },
+  "horario": "qui a sáb 20h-4h30",
+  "horario_fonte": "https://www.piclespicles.com/",
+  "per": [
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "o-pasquim-bar-e-prosa",
@@ -324,7 +386,14 @@
   "foto": {
    "autor": "Dennis Hill",
    "url": "https://www.flickr.com/photos/7888217@N04/3496234148"
-  }
+  },
+  "horario": "dom a ter 12h-1h; qua a sáb 12h-0h",
+  "horario_fonte": "https://www.opasquimbar.com.br/vilamadalena",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "barbarosa",
@@ -351,7 +420,14 @@
   "foto": {
    "autor": "erin leigh mcconnell",
    "url": "https://www.flickr.com/photos/balladist/2267663899"
-  }
+  },
+  "horario": "qua e qui 18h-23h; sex 18h-1h; sáb 12h30-1h; dom 12h30-18h",
+  "horario_fonte": "https://www.prazeresdamesa.com.br/barbarosa-boa-musica/",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "casa-marafo",
@@ -378,7 +454,14 @@
   "foto": {
    "autor": "guilherme jofili",
    "url": "https://www.flickr.com/photos/gjofili/6225973058"
-  }
+  },
+  "horario": "qua e qui 17h-0h; sex e sáb 17h-1h",
+  "horario_fonte": "https://vivaacidadenews.com.br/lazer/novos-bares-em-pinheiros-e-vila-madalena/",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "the-door",
@@ -405,7 +488,13 @@
   "foto": {
    "autor": "Andrew Crookston",
    "url": "https://www.flickr.com/photos/acrookston/7154944477/"
-  }
+  },
+  "horario": "qua e qui 19h-1h; sex e sáb 19h-3h",
+  "horario_fonte": "https://thedoor.com.br/en",
+  "per": [
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "bar-filial",
@@ -435,7 +524,14 @@
   "foto": {
    "autor": "Dario Alvarez",
    "url": "https://www.flickr.com/photos/darioalvarez/13331653244"
-  }
+  },
+  "horario": "todos os dias 12h-4h",
+  "horario_fonte": "https://vivaacidadenews.com.br/lazer/novos-bares-em-pinheiros-e-vila-madalena/",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "banqueta-bar",
@@ -462,7 +558,13 @@
   "foto": {
    "autor": "Shreveport-Bossier Convention and Tourist Bureau",
    "url": "https://www.flickr.com/photos/shreveportbossier/7109628547"
-  }
+  },
+  "horario": "ter e qua 18h-23h30; qui 18h-0h30; sex e sáb 18h-1h30",
+  "horario_fonte": "https://www.pilarhomes.com.br/panorama/melhores-bares-vila-madalena-noite/",
+  "per": [
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "gnomo-vinhos",
@@ -492,7 +594,14 @@
   "foto": {
    "autor": "Paul IJsendoorn",
    "url": "https://www.flickr.com/photos/ijsendoorn/4858959/"
-  }
+  },
+  "horario": "qui 18h30-23h; sex 18h30-1h; sáb 12h-1h; dom 12h30-18h30",
+  "horario_fonte": "https://vivaacidadenews.com.br/lazer/novos-bares-em-pinheiros-e-vila-madalena/",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "oh-madalena-bar",
@@ -522,7 +631,10 @@
   "foto": {
    "autor": "Gerald  Fittipaldi",
    "url": "https://www.flickr.com/photos/geraldfittipaldi/16094788718/"
-  }
+  },
+  "horario": null,
+  "horario_fonte": null,
+  "per": []
  },
  {
   "id": "croma-beer-co",
@@ -552,7 +664,13 @@
   "foto": {
    "autor": "Ippei Suzuki",
    "url": "https://www.flickr.com/photos/is_kyoto_jp/6524927473"
-  }
+  },
+  "horario": "ter a sáb 12h-0h; dom e seg 12h-21h",
+  "horario_fonte": "https://gastronominho.com.br/bebidas/2024/10/croma-beer-lanca-kit-com-tres-cervejas-exclusivas-envelhecidas-em-barris-de-bourbon/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "de-primeira-botequim",
@@ -576,7 +694,13 @@
   "foto": {
    "autor": "Stephanie",
    "url": "https://www.flickr.com/photos/sbogdanich/10695215154"
-  }
+  },
+  "horario": "seg, qua e qui 12h-23h; sex e sáb 12h-0h; dom 12h-19h",
+  "horario_fonte": "https://vivaacidadenews.com.br/gastronomia/vai-um-bauru-historia-lanche-sao-paulo/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "quintana-bar",
@@ -606,7 +730,13 @@
   "foto": {
    "autor": "Irwandy Mazwir",
    "url": "https://www.flickr.com/photos/irwandy/2928338509"
-  }
+  },
+  "horario": "seg a dom 11h40-23h",
+  "horario_fonte": "https://www.instagram.com/quintana_bar/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "bkin-bar",
@@ -633,7 +763,13 @@
   "foto": {
    "autor": "moedusa",
    "url": "https://www.flickr.com/photos/moedusa/7056941345"
-  }
+  },
+  "horario": "ter a sex 17h-0h; sáb 12h-0h; dom 12h-22h",
+  "horario_fonte": "https://www.bkin.com.br/brooklin",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "soul-botequim",
@@ -660,7 +796,13 @@
   "foto": {
    "autor": "Karl Baron",
    "url": "https://www.flickr.com/photos/kalleboo/5953288350"
-  }
+  },
+  "horario": "ter a qui 16h-0h; sex e sáb 12h-0h; dom 12h-21h",
+  "horario_fonte": "https://www.baressp.com.br/bares/soul-botequim",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "churras-do-alemao",
@@ -687,7 +829,14 @@
   "foto": {
    "autor": "Dirk Vorderstraße",
    "url": "https://www.flickr.com/photos/dirkvorderstrasse/10584631554"
-  }
+  },
+  "horario": "seg a sáb 11h-22h; dom 11h-20h",
+  "horario_fonte": "https://www.baressp.com.br/bares/churras-do-alemao",
+  "per": [
+   "manha",
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "up-bar",
@@ -711,7 +860,14 @@
   "foto": {
    "autor": "David Berkowitz",
    "url": "https://www.flickr.com/photos/davidberkowitz/7598623628"
-  }
+  },
+  "horario": "seg a sáb 6h-22h",
+  "horario_fonte": "https://comidadibuteco.com.br/buteco/up-bar/",
+  "per": [
+   "manha",
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "verissimo-bar",
@@ -741,7 +897,13 @@
   "foto": {
    "autor": "ALES",
    "url": "https://www.flickr.com/photos/assembleialegislativaes/13287051625"
-  }
+  },
+  "horario": "seg a sáb 11h40-23h; dom 11h40-18h",
+  "horario_fonte": "https://www.instagram.com/verissimobar/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "zur-alten-muhle",
@@ -771,7 +933,13 @@
   "foto": {
    "autor": "bloomsburys",
    "url": "https://www.flickr.com/photos/48086813@N03/4815062471"
-  }
+  },
+  "horario": "seg 17h-23h; ter a dom 12h-23h",
+  "horario_fonte": "https://www.baressp.com.br/restaurantes/alemaes/zur-alten-muhle",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "panvino",
@@ -798,7 +966,13 @@
   "foto": {
    "autor": "Evan Bench",
    "url": "https://www.flickr.com/photos/austinevan/448242267"
-  }
+  },
+  "horario": "ter a sáb 12h-23h; dom 12h-18h",
+  "horario_fonte": "https://panvino.com.br/",
+  "per": [
+   "tarde",
+   "noite"
+  ]
  },
  {
   "id": "vigga-bar",
@@ -828,7 +1002,14 @@
   "foto": {
    "autor": "Chloe Lim",
    "url": "https://www.flickr.com/photos/kfoodaddict/6119407106"
-  }
+  },
+  "horario": "ter e qua 18h-0h; qui a sáb 17h-1h",
+  "horario_fonte": "https://www.baressp.com.br/bares/vigga-bar",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  },
  {
   "id": "bar-do-juarez",
@@ -855,6 +1036,13 @@
   "foto": {
    "autor": "rick",
    "url": "https://www.flickr.com/photos/spine/1400594376"
-  }
+  },
+  "horario": "seg a dom 12h-1h",
+  "horario_fonte": "https://www.bardojuarez.com.br/",
+  "per": [
+   "tarde",
+   "noite",
+   "madrugada"
+  ]
  }
 ]
