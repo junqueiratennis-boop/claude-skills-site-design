@@ -186,3 +186,20 @@ nav.baixo .logo{display:none}
  .mt{grid-template-columns:minmax(0,1fr) 340px 230px;gap:44px}
  #folha>div{margin:auto;border-radius:18px}#aviso{bottom:24px}.papo{border-inline:1px solid var(--line)}
 }
+
+/* abertura */
+.ab{position:relative}
+.ab section{padding:92px 24px 0;display:flex;justify-content:center;text-align:center}
+.ab{height:500%}.ab section{height:20%}
+.ab .papel{background:#fbf8f2}.ab .sol{background:var(--sun)}.ab .papel,.ab .sol{color:#1d1213}.ab .verm{background:var(--red);color:#fff}.ab .tinta{background:#1d1213;color:#fff}
+.ab h1,.ab h2{font-size:clamp(46px,14.5vw,72px);line-height:1}.ab section p{font-size:18px;font-weight:500;margin-top:14px;max-width:21em;margin-inline:auto;text-wrap:balance}
+.ab .bts{grid-template-columns:1fr 1fr;margin-top:18px;position:relative;z-index:4}.ab .sol .bt:not(.v){border-color:#1d1213}
+.abt{position:sticky;top:0;z-index:5;height:0;display:flex;justify-content:space-between;align-items:flex-start}
+.abt .logo{padding:20px 0 0 20px;font-size:32px}.pula{margin:12px 14px 0 0;min-height:44px;padding:0 18px;border-radius:22px;background:#1d1213;color:#fff;font-weight:600;font-size:16px;text-decoration:none;display:grid;place-items:center;flex:none}
+.ab[data-c=papel] .abt,.ab[data-c=sol] .abt{color:#1d1213;--go:var(--red)}.ab[data-c=verm] .abt,.ab[data-c=tinta] .abt{color:#fff}.ab[data-c=tinta] .pula{background:#fff;color:#1d1213}
+.abv{position:absolute;inset:0;z-index:3;pointer-events:none}.abo{position:sticky;top:0;height:20%;display:flex;align-items:flex-end;justify-content:center}
+#lanche{height:min(66%,150vw);max-width:100%;object-fit:contain;object-position:50% 100%;display:block}
+@media(max-height:740px){#lanche{height:54%}.ab section{padding-top:78px}.ab h1,.ab h2{font-size:clamp(40px,12vw,60px)}}
+@media(min-width:900px),(min-width:560px) and (max-height:500px){.ab section{padding:0 max(48px,calc(50% - 590px));justify-content:flex-start;align-items:center;text-align:left}.ab section>div{width:46%}.ab h1,.ab h2{font-size:clamp(64px,7.4vw,112px)}.ab section p{font-size:22px;margin-inline:0;margin-top:20px}.ab .bts{justify-content:start;grid-template-columns:auto auto;margin-top:28px}.abo{justify-content:flex-end;padding-right:max(24px,calc(50% - 600px))}#lanche{height:94%;max-width:50%}.abt .logo{visibility:hidden}}
+@media(min-width:560px) and (max-height:500px){.ab h1,.ab h2{font-size:48px}.ab section p{font-size:17px;margin-top:10px}.ab section{padding:30px 32px 0}.ab .bts{margin-top:12px}.abo{padding-right:90px}#lanche{height:96%}}
+@media(max-width:899px){.abt .logo{visibility:visible}}

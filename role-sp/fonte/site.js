@@ -135,12 +135,30 @@ const resultados=()=>{const f=S.f,a=ativos(f),r=LUGARES.filter(l=>passa(l,f));
  h+=`<p class="peq">Bares reais, ainda sem nota. Fotos ilustrativas, não são das casas.</p><ul class="l">${a.length?'':item(DEMO[0])}${r.map(item).join('')}${a.length?'':FALTA}</ul>`;
  return a.length?h:h+`<section class="ex"><h2>E se o lugar mudar?</h2><p>A nota cai quando a casa piora, e pagar não compra nota.</p><ul class="l">${DEMO.slice(1).map(item).join('')}</ul></section>`};
 const T={};
+// abertura: o lanche se monta conforme a rolagem (quadros prontos em site/lanche)
+const AB=[['papel','Qual vai ser o rolê?','Role a tela e monte o seu.'],['sol','O lugar.','São 30 bares reais em Pinheiros, Vila Madalena, Berrini e Brooklin.'],['verm','A hora.','Escolha manhã, tarde, noite ou madrugada.'],['tinta','A turma.','Cada um vota num bar, e acaba o “tanto faz”.'],['sol','Rolê montado.','O Vingou está em teste em São Paulo.']];
+T.abertura=()=>`<div class="ab cheio" data-c="papel"><div class="abt"><span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">in<b>GO</b>u</span></span><a class="pula" href="#inicio">Pular</a></div>
+ <div class="abv"><div class="abo"><canvas id="lanche" width="720" height="1040" role="img" aria-label="Um lanche que se monta conforme você rola"></canvas></div></div>
+ ${AB.map(([c,t,p],i)=>`<section class="${c}"><div>${i?`<h2>${t}</h2>`:`<h1 tabindex="-1">${t}</h1>`}<p>${p}</p>${i===4?'<div class="bts"><a class="bt v" href="#inicio">Ver os bares</a><a class="bt" href="#donos">Tenho um bar</a></div>':''}</div></section>`).join('')}</div>`;
+const NQ=72,qd=[];let pq=0,rq=0,uq=-1;
+const lanche=()=>{const c=$('#lanche');if(!c){rq=0;return}
+ const y=tela.scrollTop,H=tela.clientHeight,alvo=Math.min(1,Math.max(0,y/(tela.scrollHeight-H||1)));
+ pq=matchMedia('(prefers-reduced-motion:reduce)').matches?alvo:pq+(alvo-pq)*.2;if(Math.abs(alvo-pq)<.002)pq=alvo;
+ const sc=c.closest('.ab');sc.dataset.c=AB[Math.min(4,Math.floor((y+38)/H))][0];
+ const n=Math.round(pq*(NQ-1));let m=-1;for(let d=0;d<NQ&&m<0;d++)m=qd[n-d]?.ok?n-d:qd[n+d]?.ok?n+d:-1;
+ if(m>=0&&m!==uq){const x=c.getContext('2d');x.clearRect(0,0,720,1040);x.drawImage(qd[m],0,0);uq=m}
+ rq=pq!==alvo?requestAnimationFrame(lanche):0};
+const pedeL=()=>{if(!rq)rq=requestAnimationFrame(lanche)};
+const abreLanche=()=>{uq=-1;pq=0;if(!qd.length){const f=[0,NQ-1];for(const p of[8,4,2,1])for(let i=0;i<NQ;i+=p)if(!f.includes(i))f.push(i);
+  for(const i of f){const g=new Image();g.onload=()=>{g.ok=true;uq=-1;pedeL()};g.src=`lanche/${String(i).padStart(2,'0')}.webp`;qd[i]=g}}pedeL()};
+const vista=v=>{try{if(v)localStorage.setItem('vingou-abertura','1');return!!localStorage.getItem('vingou-abertura')}catch(e){return false}};
+tela.addEventListener('scroll',()=>{if(atual==='abertura')pedeL()},{passive:true});addEventListener('resize',()=>{if(atual==='abertura')pedeL()});
 T.inicio=()=>{const f=S.f;
  return `<header class="topo cheio"><div><span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">in<b>GO</b>u</span></span><h1 tabindex="-1">Onde vai ser o rolê?</h1>
  <div class="seg" role="group" aria-label="Quando">${PER.map(p=>`<button data-quando="${p[0]}" id="q-${p[1]}" aria-pressed="${f.quando===p[0]}">${p[2]}</button>`).join('')}</div>
  <div class="bus"><input type="search" id="busca" aria-label="Buscar bar, rua ou tipo" placeholder="Buscar bar, rua ou tipo" autocomplete="off" value="${esc(f.q)}"><select id="onde" data-f="onde" aria-label="Região">${opt(ONDE,f.onde)}</select></div></div></header>
  <div class="lar"><div class="fil" role="group" aria-label="Tipo">${['',...CAT].map(c=>`<button data-cat="${c}" aria-pressed="${f.cat===c}">${c||'Todos'}</button>`).join('')}</div><div id="res">${resultados()}</div></div>
- <footer class="pe cheio"><div><p>O Vingou está em teste. Estas casas ainda não são parceiras: os dados são públicos e servem de exemplo.</p><p>É o dono e algo está errado, ou quer sair da lista? Fale com quem mostrou este site.</p><a class="lk" href="#donos">Tenho um bar</a><details><summary class="lk">Créditos das fotos</summary><p class="cre">Todas do Flickr, com licença ${elo('https://creativecommons.org/licenses/by/2.0/','CC BY 2.0')}, cortadas e reduzidas. ${TODOS.filter(l=>l.foto).map(l=>`${esc(l.nome)}: ${elo(l.foto.url,l.foto.autor)}`).join('; ')}. No topo, escurecidas: Vila Madalena, de ${elo('https://www.flickr.com/photos/78112145@N00/387905232','Rodrigo Paoletti')}, e Rua Augusta, de ${elo('https://www.flickr.com/photos/markhillary/13101056615/','Mark Hillary')}.</p></details></div></footer>`};
+ <footer class="pe cheio"><div><p>O Vingou está em teste. Estas casas ainda não são parceiras: os dados são públicos e servem de exemplo.</p><p>É o dono e algo está errado, ou quer sair da lista? Fale com quem mostrou este site.</p><a class="lk" href="#donos">Tenho um bar</a><a class="lk" href="#abertura">Ver a abertura</a><details><summary class="lk">Créditos das fotos</summary><p class="cre">Todas do Flickr, com licença ${elo('https://creativecommons.org/licenses/by/2.0/','CC BY 2.0')}, cortadas e reduzidas. ${TODOS.filter(l=>l.foto).map(l=>`${esc(l.nome)}: ${elo(l.foto.url,l.foto.autor)}`).join('; ')}. No topo, escurecidas: Vila Madalena, de ${elo('https://www.flickr.com/photos/78112145@N00/387905232','Rodrigo Paoletti')}, e Rua Augusta, de ${elo('https://www.flickr.com/photos/markhillary/13101056615/','Mark Hillary')}.</p></details></div></footer>`};
 const mapa=l=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.nome+', '+l.endereco+', São Paulo')}`;
 T.lugar=id=>{const l=acha(id),v=S.votos[id],f=temFoto(l),real=!l.demo;
  const topo=`<div class="capa ${f?'foto':'cheio'}" ${f?'':`style="background:${GRUPOS[l.g][1]}"`}>${barra(bSalvar(l))}${f?`<img src="${esc(l.foto.src)}" alt="Foto de ${esc(l.nome)}" data-foto="${id}">`:`<div class="fig">${DES[l.g]}</div>`}</div>${f?credito(l):''}`;
@@ -382,7 +400,7 @@ const NAV=[['inicio','Rolês','rua'],['esquenta','Esquenta','papo'],['salvos','S
 
 // ---------- rotas ----------
 const hora=()=>$('#sala').dataset.h=PER.find(p=>p[0]===S.f.quando)?.[1]||'';
-const rota=()=>{const h=location.hash.slice(1);
+const rota=()=>{const h=location.hash.slice(1);if(!h&&!vista())return['abertura'];
  if(h==='grupo'||(h==='amigo'&&S.vt.length<2))return['votacao']; // #grupo: endereço antigo
  if(h.startsWith('vou-')&&acha(h.slice(4)))return h.slice(4)===CASA?[S.esq.ok?'papo':'entrar']:['vou',h.slice(4)];
  if(S.esq.ok&&S.esq.fim<Date.now())zera({acabou:true});
@@ -391,10 +409,10 @@ const rota=()=>{const h=location.hash.slice(1);
  if(h==='duas-turmas'&&S.esq.tt.e!=='aceita')return['turmas'];if(h.startsWith('lugar-')&&acha(h.slice(6)))return['lugar',h.slice(6)];if(h==='resultado'&&!S.votos[S.ultimo])return['avaliar'];return[Object.hasOwn(T,h)&&h!=='lugar'&&h!=='vou'?h:'inicio']};
 const rol={};let atual='',passos=0;
 const mostra=(foco=true)=>{const[r,id]=rota(),chave=r+(id||'');if(atual)rol[atual]=tela.scrollTop;
- fecha(false);tela.innerHTML=T[r](id);hora();$('nav.baixo').classList.toggle('sai',!!salaAtual());if(r==='donos')ficha();if(salaAtual()){cresce();fim()}if(r==='turmas')aceita();
+ fecha(false);tela.innerHTML=T[r](id);hora();$('nav.baixo').classList.toggle('sai',!!salaAtual()||r==='abertura');if(r==='donos')ficha();if(salaAtual()){cresce();fim()}if(r==='turmas')aceita();
  const nv=r==='dono'?'donos':['lugar','avaliar','resultado'].includes(r)?'inicio':[...FECHADAS,'entrar','vou','votacao','amigo','sair-em-turma'].includes(r)?'esquenta':r;
  $('nav.baixo').innerHTML=`<a class="logo" href="#inicio" aria-label="Vingou, início">${V}in<b>GO</b>u</a>`+NAV.map(([k,t,i])=>`<a href="#${k}" ${k===nv?'aria-current="page"':''}>${IC[i]}<span>${t}</span></a>`).join('');
- tela.scrollTop=['inicio','salvos','donos'].includes(r)?rol[chave]||0:0;atual=chave;
+ tela.scrollTop=['inicio','salvos','donos'].includes(r)?rol[chave]||0:0;atual=chave;if(r==='abertura')abreLanche();else vista(true);
  if(vaiForm&&r==='donos')$('#perfil').scrollIntoView();vaiForm=false;
  if(foco)$('#aviso').classList.remove('on');
  if(foco)tela.querySelector('h1')?.focus({preventScroll:true})};

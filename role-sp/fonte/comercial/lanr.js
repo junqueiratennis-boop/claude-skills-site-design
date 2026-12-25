@@ -1,0 +1,7 @@
+// node render.js folha [t,t,...] | node render.js video ini fim saida
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),{spawn}=require('child_process');const[,,m,a,b2,o]=process.argv,FPS=30,MI={js:'text/javascript',html:'text/html',json:'application/json',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',woff2:'font/woff2'};
+(async()=>{const s=http.createServer((q,r)=>{const f='.'+decodeURIComponent(q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MI[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',x=>['error','warning'].includes(x.type())&&!/GPU stall|favicon|404/.test(x.text())&&console.log(x.text()));p.on('pageerror',e=>console.log('ERRO',e.message));
+await p.goto(`http://127.0.0.1:${s.address().port}/lan.html`);await p.waitForFunction('window.pronto',null,{timeout:60000});const T=await p.evaluate('total');
+const N=72;for(let i=+m;i<N;i+=4){await p.evaluate(x=>new Promise(r=>{lanche(x);requestAnimationFrame(()=>r())}),i/(N-1));fs.writeFileSync(`lan/${String(i).padStart(2,'0')}.png`,await p.screenshot({omitBackground:true,clip:{x:0,y:240,width:1080,height:1560}}))}
+await b.close();s.close()})()

@@ -69,3 +69,4 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 47. **Proposta mantida** e ligada ao site único, com telas novas e os 30 bares. As páginas antigas do protótipo e do dono saem da conta; o código fica no histórico.
 48. **Vídeo 4 regravado** com o site único: foto de SP no topo, noite na Rua Augusta, story pronto e a avaliação. Voz e trilha iguais.
 49. **Vídeo 5, comercial:** 25 s, vertical, no estilo das duas referências enviadas (frases que se montam, objetos 3D, blocos de cor). Cenas em three.js, trilha original, voz aprovada. Nota só no Bar Exemplo, com aviso de fictício.
+50. **Abertura do site:** o lanche 3D se monta conforme a rolagem (72 quadros prontos em site/lanche, 2,2 MB, sem 3D ao vivo). Só na primeira visita, com "Pular"; depois o site abre direto nos bares. Volta por "Ver a abertura", no rodapé.
