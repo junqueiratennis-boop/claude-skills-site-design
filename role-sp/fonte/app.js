@@ -180,7 +180,7 @@ const cidade=(()=>{
 const PREMIADOS=LUGARES.filter(l=>l.rec.length&&['boteco','coquetel','vinho','vinil'].includes(l.g));
 const carrossel=()=>`<section class="premio"><div class="cabec"><h2 id="tcar">Bares premiados</h2><button class="ic" data-car="-1" aria-label="Bares anteriores">${IC.volta}</button><button class="ic" data-car="1" aria-label="Próximos bares" style="transform:rotate(180deg)">${IC.volta}</button></div><ul class="car" id="car" aria-labelledby="tcar">${PREMIADOS.map(l=>`<li><a href="#lugar-${l.id}"><span class="ico" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span><div><h3>${esc(l.nome)}</h3><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p></div></a></li>`).join('')}</ul></section>`;
 const T={};
-T.inicio=()=>{const f=S.f,c=`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">ingou</span></span><h1 tabindex="-1">Qual vai ser o rolê?</h1>`;
+T.inicio=()=>{const f=S.f,c=`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">in<b>GO</b>u</span></span><h1 tabindex="-1">Qual vai ser o rolê?</h1>`;
  return `<header class="topo cheio">${cidade.html(c)}<div class="esco">
  <div class="seg" role="group" aria-label="Quando">${PER.map(p=>`<button data-quando="${p[0]}" id="q-${p[1]}" aria-pressed="${f.quando===p[0]}">${p[2]}</button>`).join('')}</div>
  <div class="duo"><select id="onde" data-f="onde" aria-label="Região">${opt(ONDE,f.onde)}</select><button class="bt" id="bfil" data-folha="filtros">${tFiltros()}</button></div>

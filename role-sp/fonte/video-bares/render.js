@@ -18,16 +18,16 @@ await p.evaluate(async([F,T])=>{
  // ações: aplicadas em ordem, uma vez
  let feito=0;const clica=s=>q(s).click(),poe=(id,v)=>{const e=q('#'+id);if(e.value!==v){e.value=v;e.dispatchEvent(new w.Event('input',{bubbles:true}))}};
  const reg=v=>{const e=q('#reg');e.value=v;e.dispatchEvent(new w.Event('change',{bubbles:true}))};
- const T2=[L('v2',.22),L('v2',.6),L('v2',.76),L('v2',.9)];
- const ac=[[0,()=>{w.location.hash=''}],[L('v2')-.3,()=>w.scrollTo(0,0)],[T2[0],()=>reg('Pinheiros')],[T2[1],()=>clica('#t1')],[T2[2],()=>clica('#t2')],[T2[3],()=>clica('#t6')],
+ const TH=[L('v2',.03),L('v2',.15)],T2=[L('v2',.29),L('v2',.6),L('v2',.76),L('v2',.9)];
+ const ac=[[0,()=>{w.location.hash=''}],[L('v2')-.3,()=>w.scrollTo(0,0)],[TH[0],()=>clica('#h-tarde')],[TH[1],()=>clica('#h-noite')],[T2[0],()=>reg('Pinheiros')],[T2[1],()=>clica('#t1')],[T2[2],()=>clica('#t2')],[T2[3],()=>clica('#t6')],
   [L('v3')-.2,()=>{clica('#limpa');q('#q').blur();w.scrollTo(0,0)}],[L('v3',.45),()=>{w.location.hash='#bar-exemplo'}],[L('v4',.2),()=>w.poeFoto(dono)],[L('v5')-.15,()=>{w.location.hash='#nota'}]];
  const rol=(a,b,x,y,t)=>x+(y-x)*sm((t-a)/(b-a));
  window.quadro=async t=>{
   while(feito<ac.length&&t>=ac[feito][0]){ac[feito++][1]();await new Promise(o=>setTimeout(o,60))}
   let y=null;const f0=q('#ficha');
   if(t<L('v2')-.3)y=rol(.7,L('v2')-.5,0,930,t);
-  else if(t<L('v3')-.2)y=rol(T2[0]+.25,T2[0]+.9,0,150,t);
-  else if(t<L('v3',.45))y=rol(L('v3')-.2,L('v3',.3),0,190,t);
+  else if(t<L('v3')-.2)y=rol(T2[0]+.25,T2[0]+.9,0,216,t);
+  else if(t<L('v3',.45))y=rol(L('v3')-.2,L('v3',.3),0,256,t);
   else if(t<L('v5')-.15){const top=e=>q(e).getBoundingClientRect().top+w.scrollY,yf=top('#ficha')-12,yF=top('#f')-40;
    if(t<L('v4')-.1)y=rol(L('v3',.55),L('v3',1),0,yf,t);else if(t<L('v4',.24))y=rol(L('v4')-.1,L('v4',.12),yf,yF,t);
    else y=rol(L('v4',.73),L('v4',.84),yF,yf+120,t);
@@ -36,7 +36,7 @@ await p.evaluate(async([F,T])=>{
    const k=sm((t-L('v5'))/1.1);q('#nota .n').textContent=(9*k).toFixed(1).replace('.',',');[92,88,85,92,94].forEach((v,i)=>q('#crs').children[i].children[2].style.setProperty('--w',v*sm((t-L('v5')-.5-i*.12)/.8)+'%'))}
   if(y!==null)w.scrollTo(0,y);
   // dedo
-  const tq=[[T2[0],()=>pos('#reg')],[T2[1],()=>pos('#t1')],[T2[2],()=>pos('#t2')],[T2[3],()=>pos('#t6')],[L('v3',.45),()=>pos('#gr li')],[L('v4',.2),()=>pos('.arq')],[L('v4',.29),()=>pos('#atr')],[L('v4',.55),()=>pos('#hora')],[L('v4',.61),()=>pos('#ent')]];
+  const tq=[[TH[0],()=>pos('#h-tarde')],[TH[1],()=>pos('#h-noite')],[T2[0],()=>pos('#reg')],[T2[1],()=>pos('#t1')],[T2[2],()=>pos('#t2')],[T2[3],()=>pos('#t6')],[L('v3',.45),()=>pos('#gr li')],[L('v4',.2),()=>pos('.arq')],[L('v4',.29),()=>pos('#atr')],[L('v4',.55),()=>pos('#hora')],[L('v4',.61),()=>pos('#ent')]];
   const d=$('d');let op=0;for(const[u,f]of tq){const x=t-u;if(x>-.45&&x<.28&&!(u===L('v3',.45)&&x>.02)){const[a,b]=f();if(a>890)break;op=.92*Math.min(1,(x+.45)/.2)*(x>0?1-x/.28:1);const z=x<-.1?1.25:x<.05?.85:1;d.style.transform=`translate(${a}px,${b}px) scale(${z})`;break}}d.style.opacity=op;
   // no celular, a fila de tipos rola de lado para mostrar o escolhido
   const fi=q('#fil');if(t>T2[2]&&t<L('v3')-.2)fi.scrollLeft=600*sm((t-T2[2]-.08)/.26);

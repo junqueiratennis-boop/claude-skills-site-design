@@ -3,7 +3,7 @@ const { h, cru } = require('./html');
 const { diaPorExtenso, horaSP, horaCurta } = require('./regras');
 
 const V = cru('<svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg>');
-const logo = h`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">ingou</span></span>`;
+const logo = h`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">in<b>GO</b>u</span></span>`;
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const maiuscula = (s) => s[0].toUpperCase() + s.slice(1);
 const etiqueta = (casa) => casa.ficticia ? h`<span class="tag">Casa fictícia</span>` : '';

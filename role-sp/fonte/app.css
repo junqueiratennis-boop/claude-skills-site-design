@@ -2,7 +2,7 @@ html,body{height:100%}
 body{overflow:hidden}
 #sala{height:100%;background:var(--ceu);color:var(--tceu);transition:background .5s}
 /* a cor de fundo acompanha a hora do rolê */
-[data-h]{--ceu:#d32a17;--tceu:#fff}[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213}[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213}[data-h=madrugada]{--ceu:#381722;--tceu:#fff}
+[data-h]{--ceu:#d32a17;--tceu:#fff;--go:var(--sun)}[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213;--go:var(--red)}[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213;--go:var(--red)}[data-h=madrugada]{--ceu:#381722;--tceu:#fff;--go:var(--sun)}
 #lado{display:none}
 #app{position:relative;height:100%;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
 #tela{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}

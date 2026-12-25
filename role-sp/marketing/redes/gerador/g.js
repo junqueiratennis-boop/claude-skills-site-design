@@ -10,14 +10,14 @@ const A={
 'posts/post-01-abertura':['k g',ft('vila','object-position:38% 50%')+T(600,L('Qual vai')+L('ser o rolê?'),'v')+pe('Vila Madalena depois da chuva.<br>Foto: Rodrigo Paoletti, CC BY 2.0','branco')],
 'posts/post-02-tantofaz':['y',tf+pe('','tinta')],
 'posts/post-03-comofunciona-1':['r',T(1090,L('Como')+L('o Vingou')+L('funciona','y2'))+pe('Passe para o lado','branco')],
-'posts/post-03-comofunciona-2':['p',T(1090,L('A casa promete')+`<div class=cz>${L('Samba')}${L('21h · R$ 30')}</div>`)+pe('Exemplo fictício','vermelho')],
+'posts/post-03-comofunciona-2':['p',T(1090,L('A casa promete')+`<div class=cz>${L('Samba')}${L('21h · R$ 30')}</div>`)+pe('Exemplo fictício','tinta')],
 'posts/post-03-comofunciona-3':['y',T(300,L('Você vai')+L('e lê o código'))+`<div class=qr>${QR()}</div>`+pe('O código muda sozinho.<br>Este é só um exemplo.','tinta')],
-'posts/post-03-comofunciona-4':['p',T(1080,L('E responde')+L('cumpriu','v')+L('não cumpriu'))+pe('O código mostra que alguém esteve perto dele. Não prova que são pessoas diferentes.','vermelho')],
+'posts/post-03-comofunciona-4':['p',T(1080,L('E responde')+L('cumpriu','v')+L('não cumpriu'))+pe('O código mostra que alguém esteve perto dele. Não prova que são pessoas diferentes.','tinta')],
 'posts/post-04-donos':['y g',dn+`<img class=ba src="f/r_rua.jpg">`+pe(cGov,'branco')],
 'posts/post-05-vazio':['k',ft('r_fechando')+vz+pe('Foto: Fabio Goveia,<br>CC BY 2.0, modificada','branco')],
 'posts/post-06-teve':['r g',T(500,L('Prometeu samba às nove')+L('Teve?','y2'))+`<img class=ba src="f/r_show.jpg">`+pe('Foto: Teca Lamboglia,<br>CC BY 2.0, modificada','branco')],
 'posts/post-07-cidade':['k g',ft('augusta')+T(700,L('São Paulo')+L('é grande'))+`<div class=me>A gente começa por<br>Pinheiros e Vila Madalena.</div>`+pe('Rua Augusta.<br>Foto: Mark Hillary, CC BY 2.0','branco')],
-'posts/post-08-votacao':['p',T(400,L('Três lugares, um link')+L('a turma vota','v'))+`<div class=tr><div><img src="f/croquete.jpg" style="object-position:35% 50%"><b>1</b></div><div><img src="f/maos.jpg"><b>2</b></div><div><img src="f/augusta.jpg"><b>3</b></div></div>`+pe('Fotos: Fabio Goveia, Teca Lamboglia<br>e Mark Hillary, CC BY 2.0','vermelho')],
+'posts/post-08-votacao':['p',T(400,L('Três lugares, um link')+L('a turma vota','v'))+`<div class=tr><div><img src="f/croquete.jpg" style="object-position:35% 50%"><b>1</b></div><div><img src="f/maos.jpg"><b>2</b></div><div><img src="f/augusta.jpg"><b>3</b></div></div>`+pe('Fotos: Fabio Goveia, Teca Lamboglia<br>e Mark Hillary, CC BY 2.0','tinta')],
 'posts/post-09-data':['r',T(1090,L('15/2','y2')+L('começa o teste')+L('Pinheiros')+L('e Vila Madalena'))+pe('Guia de rolês de São Paulo','branco')],
 'capas-videos/capa-02-tantofaz':['y st',tf+pe('','tinta'),1920],
 'capas-videos/capa-04-donos':['y st',T(700,L('Tem bar')+L('em Pinheiros')+L('ou na Vila?','v'))+`<img class="ba al" src="f/r_rua.jpg">`+'<div class=sob></div>'+pe(cGov,'branco'),1920],
@@ -26,8 +26,8 @@ const A={
 };A['aplicacoes/adesivo-codigo']=['y',T(300,L('Cumpriu?'))+`<div class=qr style="width:640px">${QR()}</div>`+pe('Leia o código e responda.<br>No lugar do exemplo vai a tela que muda sozinha.','tinta')];for(const e of [0,1]){const x=e?'exemplo':'vazio',n=e?'Exemplo fictício':'';
 A['modelos/story-1-hoje-tem-'+x]=['y st',T(430,L('Hoje tem'))+camp(e)+pe(n,'tinta'),1920];
 A['modelos/story-2-cumpriu-'+x]=['r st',T(560,L('Já foi?')+L('Cumpriu?','y2'))+`<div class=fo>${e?'<img src="f/maos.jpg">':'<p>Sua foto aqui</p>'}</div>`+pe(e?'Exemplo. Foto: Teca Lamboglia, CC BY 2.0':'','branco'),1920];
-A['modelos/post-circuito-'+x]=['p',T(330,L('Hoje no Circuito','v'))+camp(e)+pe(n?n+'. 18+':'18+','vermelho')]}
-const V=JSON.parse(fs.readFileSync('cartelas.json'));for(const [v,l] of Object.entries(V))l.forEach((c,i)=>{const av=v=='p4'?'Lugar e nota fictícios. Voz sintética.':'Lugar e nota fictícios. Vozes sintéticas.';for(const q of [0,1])A[`cart/${v}-${String(i).padStart(2,'0')}-${q}`]=[c.bg+' st vd'+q,(c.ft?ft(c.ft,c.pos||''):'')+(c.fim?`<div class=fim>${logo('branco')}</div>`+T(c.h,c.l.map(x=>L(...x)).join('')):T(c.h,c.l.map(x=>L(...x)).join('')))+`<footer>${c.fim?'':logo(c.bg=='y'?'tinta':c.bg=='p'?'vermelho':'branco')}<small>${c.cr?c.cr+'<br>':''}${av}</small></footer>`,1920]});
+A['modelos/post-circuito-'+x]=['p',T(330,L('Hoje no Circuito','v'))+camp(e)+pe(n?n+'. 18+':'18+','tinta')]}
+const V=JSON.parse(fs.readFileSync('cartelas.json'));for(const [v,l] of Object.entries(V))l.forEach((c,i)=>{const av=v=='p4'?'Lugar e nota fictícios. Voz sintética.':'Lugar e nota fictícios. Vozes sintéticas.';for(const q of [0,1])A[`cart/${v}-${String(i).padStart(2,'0')}-${q}`]=[c.bg+' st vd'+q,(c.ft?ft(c.ft,c.pos||''):'')+(c.fim?`<div class=fim>${logo('branco')}</div>`+T(c.h,c.l.map(x=>L(...x)).join('')):T(c.h,c.l.map(x=>L(...x)).join('')))+`<footer>${c.fim?'':logo(/[yp]/.test(c.bg)?'tinta':'branco')}<small>${c.cr?c.cr+'<br>':''}${av}</small></footer>`,1920]});
 const css=`@font-face{font-family:LG;src:url(package/files/league-gothic-latin-400-normal.woff2)}@font-face{font-family:A;font-weight:100 900;src:url(data:font/woff2;base64,${b(R+'fonte/fontes/asap-latin-wght-normal.woff2')})}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:A;display:flex;flex-direction:column;padding:92px 60px 0}
 .y{background:#ffc935;color:#1d1213}.r{background:#d32a18;color:#fff}.p{background:#f4f0e8;color:#1d1213}.k{background:#1d1213;color:#fff}

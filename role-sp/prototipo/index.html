@@ -20,6 +20,7 @@ p{margin:0}a{color:inherit;text-underline-offset:3px}button,input,select,textare
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .logo{font:italic 900 30px/1 "Sansita","Asap",sans-serif;display:inline-flex;align-items:baseline;letter-spacing:-.01em}
+.logo b{font-weight:900;color:var(--go,var(--sun));margin:0 .015em 0 .03em}
 .logo svg{width:1em;height:.98em;margin-right:-.1em;overflow:visible;align-self:flex-end;margin-bottom:.1em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
@@ -27,7 +28,7 @@ html,body{height:100%}
 body{overflow:hidden}
 #sala{height:100%;background:var(--ceu);color:var(--tceu);transition:background .5s}
 /* a cor de fundo acompanha a hora do rolê */
-[data-h]{--ceu:#d32a17;--tceu:#fff}[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213}[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213}[data-h=madrugada]{--ceu:#381722;--tceu:#fff}
+[data-h]{--ceu:#d32a17;--tceu:#fff;--go:var(--sun)}[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213;--go:var(--red)}[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213;--go:var(--red)}[data-h=madrugada]{--ceu:#381722;--tceu:#fff;--go:var(--sun)}
 #lado{display:none}
 #app{position:relative;height:100%;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
 #tela{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
@@ -208,7 +209,7 @@ ul.l img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radiu
 </head>
 <body>
 <div id="sala" data-h="noite">
- <aside id="lado" aria-label="Sobre esta tela"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg>ingou</span><h2 id="ltit"></h2><p id="ltxt"></p></aside>
+ <aside id="lado" aria-label="Sobre esta tela"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg>in<b>GO</b>u</span><h2 id="ltit"></h2><p id="ltxt"></p></aside>
  <div id="app">
   <main id="tela" tabindex="-1"></main>
   <div id="aviso" role="status" aria-live="polite"></div>
@@ -440,7 +441,7 @@ const cidade=(()=>{
 const PREMIADOS=LUGARES.filter(l=>l.rec.length&&['boteco','coquetel','vinho','vinil'].includes(l.g));
 const carrossel=()=>`<section class="premio"><div class="cabec"><h2 id="tcar">Bares premiados</h2><button class="ic" data-car="-1" aria-label="Bares anteriores">${IC.volta}</button><button class="ic" data-car="1" aria-label="Próximos bares" style="transform:rotate(180deg)">${IC.volta}</button></div><ul class="car" id="car" aria-labelledby="tcar">${PREMIADOS.map(l=>`<li><a href="#lugar-${l.id}"><span class="ico" style="background:${GRUPOS[l.g][1]}">${DES[l.g]}</span><div><h3>${esc(l.nome)}</h3><p class="meta">${esc(cap(l.tipo))} · ${esc(l.bairro)}</p></div></a></li>`).join('')}</ul></section>`;
 const T={};
-T.inicio=()=>{const f=S.f,c=`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">ingou</span></span><h1 tabindex="-1">Qual vai ser o rolê?</h1>`;
+T.inicio=()=>{const f=S.f,c=`<span class="logo" role="img" aria-label="Vingou">${V}<span aria-hidden="true">in<b>GO</b>u</span></span><h1 tabindex="-1">Qual vai ser o rolê?</h1>`;
  return `<header class="topo cheio">${cidade.html(c)}<div class="esco">
  <div class="seg" role="group" aria-label="Quando">${PER.map(p=>`<button data-quando="${p[0]}" id="q-${p[1]}" aria-pressed="${f.quando===p[0]}">${p[2]}</button>`).join('')}</div>
  <div class="duo"><select id="onde" data-f="onde" aria-label="Região">${opt(ONDE,f.onde)}</select><button class="bt" id="bfil" data-folha="filtros">${tFiltros()}</button></div>

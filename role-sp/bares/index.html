@@ -20,6 +20,7 @@ p{margin:0}a{color:inherit;text-underline-offset:3px}button,input,select,textare
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .logo{font:italic 900 30px/1 "Sansita","Asap",sans-serif;display:inline-flex;align-items:baseline;letter-spacing:-.01em}
+.logo b{font-weight:900;color:var(--go,var(--sun));margin:0 .015em 0 .03em}
 .logo svg{width:1em;height:.98em;margin-right:-.1em;overflow:visible;align-self:flex-end;margin-bottom:.1em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
@@ -48,7 +49,7 @@ p{max-width:60ch}.ld{font-size:clamp(19px,1.8vw,23px)}.p{font-size:15px}
 .topo{--ceu:#d32a17;--tceu:#fff;background:var(--ceu);color:var(--tceu);transition:background .5s;padding:24px max(6vw,20px) 28px}.topo>*{max-width:1180px;margin-inline:auto}
 .topo .logo{display:flex;font-size:32px}.topo h1{font-size:clamp(34px,4.4vw,56px);max-width:none;margin-block:clamp(22px,3vw,38px) 20px}
 :is(.topo,.cab) :focus-visible{outline-color:#fff;box-shadow:none}
-.topo[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213}.topo[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213}.topo[data-h=madrugada]{--ceu:#381722}
+.topo[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213;--go:var(--red)}.topo[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213;--go:var(--red)}.topo[data-h=madrugada]{--ceu:#381722}
 .topo :focus-visible{outline-color:var(--tceu)}
 .seg{display:flex;background:var(--bg);color:var(--ink);border-radius:8px;padding:4px;margin-bottom:12px!important}.seg button{flex:1 1 auto;font-size:min(1em,4.1vw);min-height:46px;border:0;border-radius:6px;background:none;padding:0 4px;font-weight:600;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline-color:var(--ink);outline-offset:-4px}
 .bus{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
@@ -100,13 +101,13 @@ textarea{width:100%;border:1px solid var(--soft);border-radius:8px;background:va
 </head>
 <body>
 <div id="lista">
-<header class="topo" id="topo"><span class="logo" role="img" aria-label="Vingou"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg><span aria-hidden="true">ingou</span></span><h1>Onde vai ser o rolê?</h1>
+<header class="topo" id="topo"><span class="logo" role="img" aria-label="Vingou"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg><span aria-hidden="true">in<b>GO</b>u</span></span><h1>Onde vai ser o rolê?</h1>
  <div class="seg" role="group" aria-label="Quando" id="seg"></div>
  <div class="bus"><input type="search" id="q" aria-label="Buscar bar, rua ou tipo" placeholder="Buscar bar, rua ou tipo" autocomplete="off"><select id="reg" aria-label="Região"></select></div></header>
 <main class="b lst"><div class="fil" role="group" aria-label="Tipo" id="fil"></div><div class="qt"><strong id="qt" role="status"></strong><button type="button" id="limpa" hidden>Limpar</button></div><p class="peq" id="peq">Bares reais, ainda sem nota. Fotos ilustrativas, não são das casas.</p><ul class="gr" id="gr"></ul></main>
 </div>
 <div id="bar" hidden>
-<header class="cab"><nav><a href="#todos">Todos os bares</a><span class="logo" role="img" aria-label="Vingou"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg><span aria-hidden="true">ingou</span></span></nav><h1 id="nome" tabindex="-1"></h1><p class="ld" id="sub"></p></header>
+<header class="cab"><nav><a href="#todos">Todos os bares</a><span class="logo" role="img" aria-label="Vingou"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 12 26 29 1"/></svg><span aria-hidden="true">in<b>GO</b>u</span></span></nav><h1 id="nome" tabindex="-1"></h1><p class="ld" id="sub"></p></header>
 <main>
 <section class="b"><div class="mt"><div><h2>Sua casa no app</h2><p class="ld">Ponha uma foto e o que tem hoje. A ficha muda na hora.</p>
  <form id="f"><label class="arq"><span id="ft">Escolher foto</span><input type="file" id="foto" accept="image/*"></label><p class="erro" id="ferro" role="alert"></p>

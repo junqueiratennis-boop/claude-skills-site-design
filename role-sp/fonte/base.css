@@ -12,5 +12,6 @@ p{margin:0}a{color:inherit;text-underline-offset:3px}button,input,select,textare
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .logo{font:italic 900 30px/1 "Sansita","Asap",sans-serif;display:inline-flex;align-items:baseline;letter-spacing:-.01em}
+.logo b{font-weight:900;color:var(--go,var(--sun));margin:0 .015em 0 .03em}
 .logo svg{width:1em;height:.98em;margin-right:-.1em;overflow:visible;align-self:flex-end;margin-bottom:.1em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
