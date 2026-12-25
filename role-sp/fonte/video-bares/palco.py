@@ -1,21 +1,20 @@
 # monta palco.html a partir da página de verdade: a página roda num quadro, o palco só anima
 import json,re
 R='/home/user/claude-skills-site-design/role-sp/'
-h=open(R+'bares/index.html').read()
-# Bar Exemplo (fictício) ganha ficha própria só no vídeo
-ex={'id':'bar-exemplo','nome':'Bar Exemplo','tipo':'boteco, fictício','g':'boteco','regiao':'x','bairro':'Pinheiros','endereco':'Endereço fictício','conhecido_por':'Casa inventada para mostrar a ficha.','fontes':[],'conferido':'','cat':'x','foto':{'autor':'','url':'x'}}
-h=h.replace("BARES.find(x=>'#'+x.id===location.hash)","[...BARES,"+json.dumps(ex,ensure_ascii=False)+"].find(x=>'#'+x.id===location.hash)")
-h=h.replace('fotos/${b.id}.jpg" alt=""><span>','fotos/${b.id==="bar-exemplo"?"exemplo":b.id}.jpg" alt=""><span>').replace('loading="lazy"','')
-h=h.replace("if(foto)URL.revokeObjectURL(foto);foto=URL.createObjectURL(b);","foto=URL.createObjectURL(b);").replace('</style>','::-webkit-scrollbar{display:none}*{caret-color:transparent;outline:0!important}:focus,:focus-visible{box-shadow:none!important}.ficha{border:0!important;border-radius:14px!important}</style>',1)
-h=h.replace("const semFoto=","window.poeFoto=u=>{foto=u;$('#ft').textContent='Trocar foto';ficha()};const semFoto=")
-h=h.replace('type="time"','type="text"').replace('<p class="sem">Ainda sem nota</p>','<p class="sem">${b.id==="bar-exemplo"?"Nota 9,0":"Ainda sem nota"}</p>')
-a='<p>${b.horario?';assert h.count(a)==1;h=h.replace(a,'<p${b.id==="bar-exemplo"?" hidden":""}>${b.horario?')
-open('va/pag.html','w').write(h)
+h=open(R+'site/index.html').read()
+def r(a,b,n=1):
+    global h
+    assert h.count(a)==n,(h.count(a),a);h=h.replace(a,b)
+h=h.replace(' loading="lazy"','')
+r('// ---------- começa ----------',"window.VZ={S,poeFoto,ir:x=>{if(x==='avaliar'){S.passo=0;S.voto=novoVoto()}location.hash=x}};\n// ---------- começa ----------")
+r('if(foto)URL.revokeObjectURL(foto);foto=u;','foto=u;');r('type="time"','type="text"')
+r('</style>','::-webkit-scrollbar{display:none}*{caret-color:transparent;outline:0!important}:focus,:focus-visible{box-shadow:none!important}#aviso{display:none}</style>',2) if h.count('</style>')==2 else None
+open('pag.html','w').write(h)
 c=json.load(open(R+'dados/bares.json'));aut=[]
-for x in [b['foto']['autor'] for b in c]+['Steve Mays','Fabio Goveia']:
+for x in [b['foto']['autor'] for b in c]+['Steve Mays','Fabio Goveia','Rodrigo Paoletti','Mark Hillary']:
     if x not in aut:aut.append(x)
 logo=re.search(r'<svg viewBox="0 0 30 30".*?</svg>',h)[0]
-open('va/palco.html','w').write('''<!DOCTYPE html><meta charset=utf-8><style>
+open('palco.html','w').write('''<!DOCTYPE html><meta charset=utf-8><style>
 @font-face{font-family:LG;src:url(lg.woff2)}@font-face{font-family:A;src:url(asap.woff2);font-weight:100 900}
 @font-face{font-family:S;src:url(sans.woff2)}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:A;color:#fff;background:#d32a18}

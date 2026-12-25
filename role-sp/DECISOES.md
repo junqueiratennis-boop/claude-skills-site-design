@@ -67,3 +67,4 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 45. **Foto real de SP no topo da página dos bares** (pedido dos sócios): Vila Madalena (Rodrigo Paoletti) de manhã, à tarde e na abertura; Rua Augusta (Mark Hillary) à noite e de madrugada. CC BY 2.0, com crédito no rodapé. Substitui a cor lisa que mudava com a hora.
 46. **Um site só** (pedido dos sócios): `site/`, feito de `fonte/site.*`, junta o app proposto com os 30 bares reais e a área do dono. Saem os 40 lugares antigos, a cidade desenhada e os filtros sem dado real (vibe, com quem, grátis). `prototipo/`, `bares/` e `donos/` ficam só como histórico.
 47. **Proposta mantida** e ligada ao site único, com telas novas e os 30 bares. As páginas antigas do protótipo e do dono saem da conta; o código fica no histórico.
+48. **Vídeo 4 regravado** com o site único: foto de SP no topo, noite na Rua Augusta, story pronto e a avaliação. Voz e trilha iguais.
