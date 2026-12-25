@@ -8,9 +8,12 @@
 <style>
 {{BASE}}
 {{PAG}}
-.topo{background:var(--red);color:#fff;padding:24px max(6vw,20px) 28px}.topo>*{max-width:1180px;margin-inline:auto}
+.topo{--ceu:#d32a17;--tceu:#fff;background:var(--ceu);color:var(--tceu);transition:background .5s;padding:24px max(6vw,20px) 28px}.topo>*{max-width:1180px;margin-inline:auto}
 .topo .logo{display:flex;font-size:32px}.topo h1{font-size:clamp(34px,4.4vw,56px);max-width:none;margin-block:clamp(22px,3vw,38px) 20px}
 :is(.topo,.cab) :focus-visible{outline-color:#fff;box-shadow:none}
+.topo[data-h=manha]{--ceu:#a9d9ef;--tceu:#1d1213}.topo[data-h=tarde]{--ceu:#ffc935;--tceu:#1d1213}.topo[data-h=madrugada]{--ceu:#381722}
+.topo :focus-visible{outline-color:var(--tceu)}
+.seg{display:flex;background:var(--bg);color:var(--ink);border-radius:8px;padding:4px;margin-bottom:12px!important}.seg button{flex:1;min-height:46px;border:0;border-radius:6px;background:none;padding:0 4px;font-weight:600;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline-color:var(--ink);outline-offset:-4px}
 .bus{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
 input[type=search],select{width:100%;min-height:52px;border:0;border-radius:8px;background-color:var(--bg);color:var(--ink);padding:11px 14px;font-size:17px}
 select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:7px 7px;background-position:right 19px center,right 12px center;background-repeat:no-repeat}option{color:var(--ink);background:var(--bg)}
@@ -57,7 +60,8 @@ textarea{width:100%;border:1px solid var(--soft);border-radius:8px;background:va
 </head>
 <body>
 <div id="lista">
-<header class="topo"><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span><h1>Onde vai ser o rolê?</h1>
+<header class="topo" id="topo"><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span><h1>Onde vai ser o rolê?</h1>
+ <div class="seg" role="group" aria-label="Quando" id="seg"></div>
  <div class="bus"><input type="search" id="q" aria-label="Buscar bar, rua ou tipo" placeholder="Buscar bar, rua ou tipo" autocomplete="off"><select id="reg" aria-label="Região"></select></div></header>
 <main class="b lst"><div class="fil" role="group" aria-label="Tipo" id="fil"></div><div class="qt"><strong id="qt" role="status"></strong><button type="button" id="limpa" hidden>Limpar</button></div><p class="peq" id="peq">Bares reais, ainda sem nota. Fotos ilustrativas, não são das casas.</p><ul class="gr" id="gr"></ul></main>
 </div>
@@ -81,7 +85,8 @@ textarea{width:100%;border:1px solid var(--soft);border-radius:8px;background:va
 const BARES={{BARES}};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const REG=['Pinheiros','Vila Madalena','Berrini e Brooklin'],TIPO=['Drinques','Vinho','Cerveja','Boteco','Comida','Música ao vivo'],EXF={"autor": "Steve Mays", "url": "https://www.flickr.com/photos/smays/18272265212"};
-let reg='',tipo='',q='',atual=null,S={},foto='',vez=0;
+const PER=[['manha','Manhã'],['tarde','Tarde'],['noite','Noite'],['madrugada','Madrugada']];
+let reg='',hora='',tipo='',q='',atual=null,S={},foto='',vez=0;
 const maius=t=>t[0].toUpperCase()+t.slice(1),limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('#reg').innerHTML='<option value="">Todas as regiões</option>'+REG.map(r=>`<option>${r}</option>`).join('');
 $('#crs').innerHTML=[['Vibe','9,2'],['Atendimento','8,8'],['Preço justo','8,5'],['Som e espaço','9,2'],['Segurança e respeito','9,4']].map(([c,n])=>`<div class="cr"><span>${c}</span><b>${n}</b><i style="--w:${n.replace(',','.')*10}%"></i></div>`).join('');
@@ -89,16 +94,17 @@ $('#cred').innerHTML='Todas do Flickr, com licença <a href="https://creativecom
 const cartao=b=>`<li><a href="#${b.id}"><img src="fotos/${b.id}.jpg" alt="" width="800" height="600" loading="lazy"><h2>${esc(b.nome)}</h2><p class="soft">${esc(maius(b.tipo))} · ${esc(b.bairro)}</p><p class="nn">Ainda sem nota</p></a></li>`;
 const EXC='<li><a href="#nota"><img src="fotos/exemplo.jpg" alt="" width="800" height="600"><h2>Bar Exemplo</h2><p class="soft">Boteco · Pinheiros</p><p class="nn"><b>9,0</b><span class="tag">Fictício</span></p></a></li>';
 const FALTA='<li><a href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf" target="_blank" rel="noopener"><span class="add">{{V}}</span><h2>Falta o seu?</h2><p class="soft">Monte o perfil da sua casa</p></a></li>';
-const lista=()=>{const f=reg||tipo||q.trim(),ps=limpo(q).trim().split(/\s+/),L=BARES.filter(b=>(!reg||b.regiao===reg)&&(!tipo||b.cat===tipo)&&ps.every(p=>limpo([b.nome,b.tipo,b.cat,b.endereco,b.bairro,b.conhecido_por].join(' ')).includes(p)));
- $('#reg').value=reg;$('#fil').innerHTML=['',...TIPO].map((t,i)=>`<button type="button" id="t${i}" data-t="${t}" aria-pressed="${t===tipo}">${t||'Todos'}</button>`).join('');
+const lista=()=>{const f=reg||hora||tipo||q.trim(),ps=limpo(q).trim().split(/\s+/),L=BARES.filter(b=>(!reg||b.regiao===reg)&&(!hora||b.per.includes(hora))&&(!tipo||b.cat===tipo)&&ps.every(p=>limpo([b.nome,b.tipo,b.cat,b.endereco,b.bairro,b.conhecido_por].join(' ')).includes(p)));
+ $('#reg').value=reg;$('#topo').dataset.h=hora;$('#seg').innerHTML=PER.map(([k,t])=>`<button type="button" id="h-${k}" data-k="${k}" aria-pressed="${k===hora}">${t}</button>`).join('');$('#fil').innerHTML=['',...TIPO].map((t,i)=>`<button type="button" id="t${i}" data-t="${t}" aria-pressed="${t===tipo}">${t||'Todos'}</button>`).join('');
  $('#qt').textContent=L.length?L.length+(L.length===1?' bar':' bares'):'Nada com essa combinação';$('#limpa').hidden=!f;$('#peq').hidden=!L.length;
  $('#gr').innerHTML=(f?'':EXC)+L.map(cartao).join('')+(f?'':FALTA)};
 $('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const x=$('#fil').scrollLeft;tipo=b.dataset.t;const id=b.id;lista();$('#fil').scrollLeft=x;$('#'+id).focus({preventScroll:true})}});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hora=hora===b.dataset.k?'':b.dataset.k;const id=b.id;lista();$('#'+id).focus({preventScroll:true})}});
 $('#reg').addEventListener('change',e=>{reg=e.target.value;lista()});$('#q').addEventListener('input',e=>{q=e.target.value;lista()});
-$('#limpa').addEventListener('click',()=>{reg=tipo=q=$('#q').value='';lista();$('#q').focus()});
+$('#limpa').addEventListener('click',()=>{reg=hora=tipo=q=$('#q').value='';lista();$('#q').focus()});
 const hBr=h=>h?+h.slice(0,2)+'h'+(h.slice(3)==='00'?'':h.slice(3)):'';
 const ficha=()=>{const b=atual,d=S[b.id]||{},n=[d.atr,hBr(d.hora),d.ent&&'entrada '+d.ent.replace(/^R\$ /,'R$\u00a0')].filter(Boolean).join(', ');
- $('#ficha').innerHTML=`<div class="foto">${foto?`<img src="${foto}" alt="Sua foto">`:`<img src="fotos/${b.id}.jpg" alt=""><span>Foto ilustrativa</span>`}</div><div class="t"><span class="tag">Prévia, não publicada</span><div><h3>${esc(b.nome)}</h3><p class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))} · ${esc(b.bairro)}</p></div><p class="sem">Ainda sem nota</p><p>${esc(b.conhecido_por)}</p>${n?`<p>Hoje: <b>${esc(n)}</b></p>`:''}<p class="soft">${esc(b.endereco)}</p><div class="eu" aria-hidden="true">Eu vou</div></div>`};
+ $('#ficha').innerHTML=`<div class="foto">${foto?`<img src="${foto}" alt="Sua foto">`:`<img src="fotos/${b.id}.jpg" alt=""><span>Foto ilustrativa</span>`}</div><div class="t"><span class="tag">Prévia, não publicada</span><div><h3>${esc(b.nome)}</h3><p class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))} · ${esc(b.bairro)}</p></div><p class="sem">Ainda sem nota</p><p>${esc(b.conhecido_por)}</p>${n?`<p>Hoje: <b>${esc(n)}</b></p>`:''}<p>${b.horario?'Abre: <b>'+esc(b.horario)+'</b>':'Horário a confirmar com a casa'}</p><p class="soft">${esc(b.endereco)}</p><div class="eu" aria-hidden="true">Eu vou</div></div>`};
 const semFoto=()=>{vez++;if(foto)URL.revokeObjectURL(foto);foto='';$('#ft').textContent='Escolher foto';$('#ferro').textContent=''};
 const abre=foco=>{const b=BARES.find(x=>'#'+x.id===location.hash);
  if(b!==atual)semFoto();
@@ -115,8 +121,8 @@ $('#foto').addEventListener('change',async e=>{const a=e.target.files[0];e.targe
 $('#copiar').addEventListener('click',async()=>{const d=S[atual.id]||{},t=$('#recado');t.value=['Quero conversar sobre o teste do Vingou.','Casa: '+atual.nome,'Endereço: '+atual.endereco+', '+atual.bairro,...(d.atr?['Noite: '+[d.atr,hBr(d.hora),d.ent&&'entrada '+d.ent].filter(Boolean).join(', ')]:[]),'Meu nome e telefone: '].join('\n');
  try{await navigator.clipboard.writeText(t.value);t.hidden=true;$('#cop').textContent='Copiado. Agora é só colar e mandar para a gente.'}catch(e){t.hidden=false;t.focus();t.select();$('#cop').textContent='Copie o texto abaixo.'}});
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,reg,tipo,q}));
-const comeca=d=>{if(d?.S&&typeof d.S==='object')S=d.S;if(REG.includes(d?.reg))reg=d.reg;if(TIPO.includes(d?.tipo))tipo=d.tipo;if(typeof d?.q==='string')q=$('#q').value=d.q;lista();abre(false)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,reg,hora,tipo,q}));
+const comeca=d=>{if(d?.S&&typeof d.S==='object')S=d.S;if(REG.includes(d?.reg))reg=d.reg;if(PER.some(p=>p[0]===d?.hora))hora=d.hora;if(TIPO.includes(d?.tipo))tipo=d.tipo;if(typeof d?.q==='string')q=$('#q').value=d.q;lista();abre(false)};
 hot?.ready?hot.ready(comeca):comeca(hot?.data);
 }
 </script>
