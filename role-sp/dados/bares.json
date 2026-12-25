@@ -22,7 +22,12 @@
     "url": "https://gula.menu/en/sao-paulo/tan-tan"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Michael Sheehan",
+   "url": "https://www.flickr.com/photos/hightechdad/9088230185"
+  }
  },
  {
   "id": "boca-de-ouro",
@@ -44,7 +49,12 @@
     "url": "https://exame.com/casual/os-100-melhores-bares-do-brasil-2025/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Jeff Wilcox",
+   "url": "https://www.flickr.com/photos/jeffwilcox/11201231156"
+  }
  },
  {
   "id": "santana-bar",
@@ -69,7 +79,12 @@
     "url": "https://superbacanamais.substack.com/p/sao-paulo-dicas-de-bares-e-botecos"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Didriks",
+   "url": "https://www.flickr.com/photos/dinnerseries/15175835669"
+  }
  },
  {
   "id": "caledonia-whisky-co",
@@ -97,7 +112,12 @@
     "url": "https://exame.com/estilo-de-vida/sao-paulo-ganha-um-santuario-do-uisque/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "durdaneta",
+   "url": "https://www.flickr.com/photos/diego440/17920936986"
+  }
  },
  {
   "id": "ambar-cervejas-artesanais",
@@ -125,7 +145,12 @@
     "url": "https://www.brewnews.com.br/bares/ambar-cervejas-artesanais/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Cerveja",
+  "foto": {
+   "autor": "Kai 'Oswald' Seidler",
+   "url": "https://www.flickr.com/photos/kaiseidler/17143670128"
+  }
  },
  {
   "id": "clementina-bar-de-vinhos",
@@ -150,7 +175,12 @@
     "url": "https://visitesaopaulo.com/bar-de-vinho-2-locais-para-apreciar-bons-rotulos/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Vinho",
+  "foto": {
+   "autor": "Chris Owen",
+   "url": "https://www.flickr.com/photos/chriscruises/15554810938/"
+  }
  },
  {
   "id": "o-do-borogodo",
@@ -175,7 +205,12 @@
     "url": "https://pt.wikipedia.org/wiki/%C3%93_do_Borogod%C3%B3_(bar)"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Música ao vivo",
+  "foto": {
+   "autor": "Luis de Bethencourt",
+   "url": "https://www.flickr.com/photos/luisbg/2083442797"
+  }
  },
  {
   "id": "sede261",
@@ -200,7 +235,12 @@
     "url": "https://vivaacidadenews.com.br/lifestyle/wine-bars-crescem-em-sao-paulo/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Vinho",
+  "foto": {
+   "autor": "Øystein Vidnes",
+   "url": "https://www.flickr.com/photos/oysteinv/8020509451"
+  }
  },
  {
   "id": "fifty-fifty",
@@ -222,7 +262,12 @@
     "url": "https://baressp.com.br/bares/fifty-fifty-bar"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Ralph Daily",
+   "url": "https://www.flickr.com/photos/ralphandjenny/5434949056"
+  }
  },
  {
   "id": "picles",
@@ -247,7 +292,12 @@
     "url": "https://ma.to/venue/piclescardeal"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Música ao vivo",
+  "foto": {
+   "autor": "hmomoy",
+   "url": "https://www.flickr.com/photos/53807034@N05/4978577929"
+  }
  },
  {
   "id": "o-pasquim-bar-e-prosa",
@@ -269,7 +319,12 @@
     "url": "https://baressp.com.br/eventos/o-pasquim-bar-e-prosa-completa-12-anos-e-transforma-expansao-em-nova-fase-da-marca"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Música ao vivo",
+  "foto": {
+   "autor": "Dennis Hill",
+   "url": "https://www.flickr.com/photos/7888217@N04/3496234148"
+  }
  },
  {
   "id": "barbarosa",
@@ -291,7 +346,12 @@
     "url": "https://oazis.app/pt/evento/reveillon-2027-en-rose-barbarosa"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "erin leigh mcconnell",
+   "url": "https://www.flickr.com/photos/balladist/2267663899"
+  }
  },
  {
   "id": "casa-marafo",
@@ -313,7 +373,12 @@
     "url": "https://www.tripadvisor.com/Restaurant_Review-g303631-d34031373-Reviews-Casa_Marafo_Bar-Sao_Paulo_State_of_Sao_Paulo.html"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "guilherme jofili",
+   "url": "https://www.flickr.com/photos/gjofili/6225973058"
+  }
  },
  {
   "id": "the-door",
@@ -335,7 +400,12 @@
     "url": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/the-door-hideout-bar-escondido-pero-no-mucho-na-vila-madalena-em-sao-paulo/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Andrew Crookston",
+   "url": "https://www.flickr.com/photos/acrookston/7154944477/"
+  }
  },
  {
   "id": "bar-filial",
@@ -360,7 +430,12 @@
     "url": "https://www.baressp.com.br/bares/filial-bar"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Boteco",
+  "foto": {
+   "autor": "Dario Alvarez",
+   "url": "https://www.flickr.com/photos/darioalvarez/13331653244"
+  }
  },
  {
   "id": "banqueta-bar",
@@ -382,7 +457,12 @@
     "url": "https://www.tasteandfly.com.br/nascido-em-moema-bar-banqueta-leva-sua-competente-coquetelaria-para-vila-madalena/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Shreveport-Bossier Convention and Tourist Bureau",
+   "url": "https://www.flickr.com/photos/shreveportbossier/7109628547"
+  }
  },
  {
   "id": "gnomo-vinhos",
@@ -407,7 +487,12 @@
     "url": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/onde-tomar-vinho-em-sao-paulo-mais-de-16-wine-bars-para-conhecer/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Vinho",
+  "foto": {
+   "autor": "Paul IJsendoorn",
+   "url": "https://www.flickr.com/photos/ijsendoorn/4858959/"
+  }
  },
  {
   "id": "oh-madalena-bar",
@@ -432,7 +517,12 @@
     "url": "https://www.ohmadalenahostel.com/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Música ao vivo",
+  "foto": {
+   "autor": "Gerald  Fittipaldi",
+   "url": "https://www.flickr.com/photos/geraldfittipaldi/16094788718/"
+  }
  },
  {
   "id": "croma-beer-co",
@@ -457,7 +547,12 @@
     "url": "https://www.instagram.com/cromabeer/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Cerveja",
+  "foto": {
+   "autor": "Ippei Suzuki",
+   "url": "https://www.flickr.com/photos/is_kyoto_jp/6524927473"
+  }
  },
  {
   "id": "de-primeira-botequim",
@@ -476,7 +571,12 @@
     "url": "https://vivaacidadenews.com.br/gastronomia/vai-um-bauru-historia-lanche-sao-paulo/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Boteco",
+  "foto": {
+   "autor": "Stephanie",
+   "url": "https://www.flickr.com/photos/sbogdanich/10695215154"
+  }
  },
  {
   "id": "quintana-bar",
@@ -501,7 +601,12 @@
     "url": "https://www.baressp.com.br/restaurantes/bar-e-restaurante/quintana-bar-"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Comida",
+  "foto": {
+   "autor": "Irwandy Mazwir",
+   "url": "https://www.flickr.com/photos/irwandy/2928338509"
+  }
  },
  {
   "id": "bkin-bar",
@@ -523,7 +628,12 @@
     "url": "https://espaces.com.br/bkin-brooklin"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Comida",
+  "foto": {
+   "autor": "moedusa",
+   "url": "https://www.flickr.com/photos/moedusa/7056941345"
+  }
  },
  {
   "id": "soul-botequim",
@@ -545,7 +655,12 @@
     "url": "https://www.tripadvisor.com/Restaurant_Review-g303631-d12879077-Reviews-Soul_Botequim-Sao_Paulo_State_of_Sao_Paulo.html"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Cerveja",
+  "foto": {
+   "autor": "Karl Baron",
+   "url": "https://www.flickr.com/photos/kalleboo/5953288350"
+  }
  },
  {
   "id": "churras-do-alemao",
@@ -567,7 +682,12 @@
     "url": "https://www.baressp.com.br/bares/churras-do-alemao"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Comida",
+  "foto": {
+   "autor": "Dirk Vorderstraße",
+   "url": "https://www.flickr.com/photos/dirkvorderstrasse/10584631554"
+  }
  },
  {
   "id": "up-bar",
@@ -586,7 +706,12 @@
     "url": "https://www.baressp.com.br/comida-di-buteco"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Boteco",
+  "foto": {
+   "autor": "David Berkowitz",
+   "url": "https://www.flickr.com/photos/davidberkowitz/7598623628"
+  }
  },
  {
   "id": "verissimo-bar",
@@ -611,7 +736,12 @@
     "url": "https://www.instagram.com/verissimobar/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Música ao vivo",
+  "foto": {
+   "autor": "ALES",
+   "url": "https://www.flickr.com/photos/assembleialegislativaes/13287051625"
+  }
  },
  {
   "id": "zur-alten-muhle",
@@ -636,7 +766,12 @@
     "url": "https://barzur.com.br/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Comida",
+  "foto": {
+   "autor": "bloomsburys",
+   "url": "https://www.flickr.com/photos/48086813@N03/4815062471"
+  }
  },
  {
   "id": "panvino",
@@ -658,7 +793,12 @@
     "url": "https://panvino.com.br/"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Vinho",
+  "foto": {
+   "autor": "Evan Bench",
+   "url": "https://www.flickr.com/photos/austinevan/448242267"
+  }
  },
  {
   "id": "vigga-bar",
@@ -683,7 +823,12 @@
     "url": "https://www.guiadasemana.com.br/restaurantes/noticia/novidade-no-brooklin-vigga-bar-entrega-drinks-requintados-inspirados-em-pontos-turisticos-de-sao-paulo"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Drinques",
+  "foto": {
+   "autor": "Chloe Lim",
+   "url": "https://www.flickr.com/photos/kfoodaddict/6119407106"
+  }
  },
  {
   "id": "bar-do-juarez",
@@ -705,6 +850,11 @@
     "url": "https://espaces.com.br/bar-do-juarez-brooklin"
    }
   ],
-  "conferido": "dezembro de 2026"
+  "conferido": "dezembro de 2026",
+  "cat": "Boteco",
+  "foto": {
+   "autor": "rick",
+   "url": "https://www.flickr.com/photos/spine/1400594376"
+  }
  }
 ]

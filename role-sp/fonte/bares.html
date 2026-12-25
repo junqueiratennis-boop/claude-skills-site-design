@@ -4,24 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bares no Vingou</title>
-<meta name="claude:search" content="Lista de bares reais de Pinheiros, Vila Madalena, Berrini e Brooklin, em São Paulo, feita para mostrar aos donos como a casa apareceria no Vingou. Cada bar abre uma ficha própria, ainda sem nota, onde o dono põe a foto e a noite de hoje e vê a prévia na hora. Vermelho e amarelo, letras grandes. Nada é enviado.">
+<meta name="claude:search" content="Guia com 30 bares reais de Pinheiros, Vila Madalena, Berrini e Brooklin, em São Paulo, no formato do app Vingou: foto, nota, busca e filtros de região e tipo. Feito para mostrar aos donos. Cada bar abre uma ficha onde o dono põe a própria foto e a noite de hoje e vê a prévia. Os bares reais estão sem nota, e um bar fictício mostra como ela aparece. Nada é enviado.">
 <style>
 {{BASE}}
 {{PAG}}
-.topo{position:relative;background:#1d1213;color:#fff;padding:32px max(6vw,20px) clamp(40px,5vw,72px);min-height:min(72vh,620px);display:grid;align-content:space-between;gap:80px;isolation:isolate;overflow:hidden}
-.topo>*{width:100%;max-width:1180px;margin-inline:auto}.topo>img{position:absolute;inset:0;max-width:none;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
-.topo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1d1213b0,#1d121330 34%,#1d1213e8)}
-.topo .logo{font-size:34px}.topo h1{max-width:15ch;margin-bottom:18px}.topo small{display:block;font-size:13px;margin-top:22px}.topo small a{display:inline-block;padding-block:4px}
+.topo{background:var(--red);color:#fff;padding:24px max(6vw,20px) 28px}.topo>*{max-width:1180px;margin-inline:auto}
+.topo .logo{display:flex;font-size:32px}.topo h1{font-size:clamp(34px,4.4vw,56px);max-width:none;margin-block:clamp(22px,3vw,38px) 20px}
 :is(.topo,.cab) :focus-visible{outline-color:#fff;box-shadow:none}
-.lst{padding-top:clamp(28px,4vw,48px)}
-.fil{display:flex;flex-wrap:wrap;gap:8px}
-.fil button{border:0;border-radius:8px;min-height:48px;padding:0 18px;background:var(--fill);font-weight:600;cursor:pointer}.fil [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lst h2{margin-top:clamp(40px,5vw,64px);margin-bottom:14px}
-.lst ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-.lst li{border-top:1px solid var(--line)}
-.lst li a{display:grid;gap:2px;padding:18px 34px 18px 0;text-decoration:none;position:relative;min-height:92px;align-content:center}
-.lst li b{font:800 clamp(23px,2.2vw,29px)/1.1 "Sansita",sans-serif}.lst li a:hover b{color:var(--hot)}
-.lst li a::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border:solid var(--red);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.bus{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
+input[type=search],select{width:100%;min-height:52px;border:0;border-radius:8px;background-color:var(--bg);color:var(--ink);padding:11px 14px;font-size:17px}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:7px 7px;background-position:right 19px center,right 12px center;background-repeat:no-repeat}option{color:var(--ink);background:var(--bg)}
+.lst{padding-top:22px;padding-bottom:clamp(48px,6vw,80px)}
+.fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:auto;padding:4px}.fil::-webkit-scrollbar{display:none}
+.fil button{flex:none;border:0;border-radius:8px;min-height:46px;padding:0 17px;background:var(--fill);font-weight:600;cursor:pointer}.fil [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.qt{display:flex;gap:18px;align-items:center;min-height:44px;margin-top:10px!important}.qt button{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.gr{list-style:none;padding:0;margin-top:8px!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+.gr a{display:block;text-decoration:none}.gr img,.gr .add{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--fill)}
+.gr .add{background:var(--sun);color:var(--red);display:grid;place-items:center}.gr .add svg{width:56px;height:56px}
+.gr h2{font-size:clamp(19px,1.8vw,23px);max-width:none;margin:12px 0 3px}.gr a:hover h2{text-decoration:underline;text-underline-offset:4px}
+.gr p{font-size:15px;line-height:1.35}.gr .nn{font-weight:600;margin-top:5px;display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center}.gr .nn b{font:800 27px/1 "Sansita",sans-serif}
+.lst>.peq{font-size:15px;color:var(--soft);margin-top:0}
+.no{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
+.no .n{font:800 clamp(110px,15vw,190px)/.85 "Sansita",sans-serif}.no h2{margin-bottom:18px}.no .tag{display:inline-block;margin-bottom:14px}
+.cr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:7px 0;font-weight:600}.cr i{grid-column:1/-1;height:9px;border-radius:5px;background:linear-gradient(var(--red) 0 0) 0/var(--w) 100% no-repeat color-mix(in srgb,#1d1213 14%,transparent)}
+.pe summary{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;font-weight:600}.pe details p{font-size:14px;line-height:1.7;max-width:none}
 .soft{color:var(--soft)}
 /* um bar */
 .cab{background:var(--red);color:#fff;padding:24px max(6vw,20px) clamp(36px,4vw,56px)}.cab>*{max-width:1180px;margin-inline:auto}
@@ -35,7 +41,7 @@ input:is([type=text],[type=time]){width:100%;min-height:52px;border:1px solid va
 .arq{position:relative;overflow:hidden;justify-self:start;border:1px solid var(--soft);border-radius:8px;min-height:52px;padding:0 20px;font-weight:700;display:flex;align-items:center;cursor:pointer}.arq input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.arq:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
 .erro{color:var(--hot);font-weight:600}.erro:empty,#cop:empty{display:none}
 .ficha{border:10px solid #1d1213;border-radius:42px;overflow:hidden;background:var(--bg);outline:1px solid var(--line)}
-.foto{aspect-ratio:3/2;display:grid;place-items:center;align-content:center;gap:8px;overflow:hidden;color:#1d1213;font-weight:700}.foto svg{width:84px;height:84px}.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto{aspect-ratio:3/2;display:grid;place-items:center;align-content:center;gap:8px;overflow:hidden;color:#1d1213;font-weight:700}.foto{position:relative}.foto span{position:absolute;left:10px;bottom:10px;background:#1d1213;color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px}.foto img{width:100%;height:100%;object-fit:cover;display:block}
 .ficha .t{padding:20px 20px 28px;display:grid;gap:14px;overflow-wrap:anywhere}.ficha h3{font-size:31px;margin-bottom:4px}
 .tag{justify-self:start;background:var(--field);color:var(--onfield);font-size:14px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:4px}
 .sem{font:800 23px/1.1 "Sansita",sans-serif}.eu{background:var(--red);color:#fff;border-radius:8px;min-height:50px;display:grid;place-items:center;font-weight:700}
@@ -44,20 +50,19 @@ button.bt{border:0;cursor:pointer;justify-self:start}
 #oferta{display:block}
 textarea{width:100%;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px;font-size:16px;line-height:1.45}
 .pe{padding-block:clamp(36px,4vw,56px)}.pe>*+*{margin-top:12px}.pe a{display:inline-block;padding-block:6px}
-@media(max-width:860px){.mt{grid-template-columns:minmax(0,1fr)}.ficha{width:min(370px,100%);justify-self:center;grid-row:1}.lst ul,.tres{grid-template-columns:minmax(0,1fr)}.topo{min-height:520px}}
+@media(max-width:860px){.mt{grid-template-columns:minmax(0,1fr)}.ficha{width:min(370px,100%);justify-self:center;grid-row:1}.tres{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.bus,.no{grid-template-columns:minmax(0,1fr)}.no{gap:26px}}
 </style>
 <style>/* fontes embutidas: Sansita e Asap (Omnibus-Type, licença OFL) */
 {{FONTS}}</style>
 </head>
 <body>
 <div id="lista">
-<header class="topo"><img src="vila.jpg" alt=""><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span>
- <div><h1>Veja sua casa no Vingou</h1><p class="ld"><span id="total"></span> bares de Pinheiros, Vila Madalena, Berrini e Brooklin. Toque no seu.</p>
- <small>Foto da Vila Madalena: <a href="https://www.flickr.com/photos/78112145@N00/387905232">Rodrigo Paoletti</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, reduzida e escurecida.</small></div></header>
-<main class="b lst"><div class="fil" role="group" aria-label="Região" id="fil"></div><div id="regs"></div></main>
+<header class="topo"><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span><h1>Onde vai ser o rolê?</h1>
+ <div class="bus"><input type="search" id="q" aria-label="Buscar bar, rua ou tipo" placeholder="Buscar bar, rua ou tipo" autocomplete="off"><select id="reg" aria-label="Região"></select></div></header>
+<main class="b lst"><div class="fil" role="group" aria-label="Tipo" id="fil"></div><div class="qt"><strong id="qt" role="status"></strong><button type="button" id="limpa" hidden>Limpar</button></div><p class="peq" id="peq">Bares reais, ainda sem nota. Fotos ilustrativas, não são das casas.</p><ul class="gr" id="gr"></ul></main>
 </div>
 <div id="bar" hidden>
-<header class="cab"><nav><a href="#lista">Todos os bares</a><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span></nav><h1 id="nome" tabindex="-1"></h1><p class="ld" id="sub"></p></header>
+<header class="cab"><nav><a href="#todos">Todos os bares</a><span class="logo" role="img" aria-label="Vingou">{{V}}<span aria-hidden="true">ingou</span></span></nav><h1 id="nome" tabindex="-1"></h1><p class="ld" id="sub"></p></header>
 <main>
 <section class="b"><div class="mt"><div><h2>Sua casa no app</h2><p class="ld">Ponha uma foto e o que tem hoje. A ficha muda na hora.</p>
  <form id="f"><label class="arq"><span id="ft">Escolher foto</span><input type="file" id="foto" accept="image/*"></label><p class="erro" id="ferro" role="alert"></p>
@@ -69,29 +74,39 @@ textarea{width:100%;border:1px solid var(--soft);border-radius:8px;background:va
 <section class="b"><div class="fm" style="display:grid;gap:20px;justify-items:start"><h2>Quer entrar no teste?</h2><p class="ld" id="conv"></p><button type="button" class="bt" id="copiar">Copiar meu recado</button><p id="cop" role="status"></p><textarea id="recado" rows="7" readonly hidden aria-label="Recado"></textarea></div></section>
 </main>
 </div>
-<footer class="b red pe"><p>O Vingou está em teste. Estas casas ainda não são parceiras: os dados são públicos e servem de exemplo.</p><p>É o dono e algo está errado, ou quer sair da lista? Fale com quem mostrou esta página.</p><p id="fontes"></p><p><a href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf">Página para donos</a> &nbsp; <a href="https://claude.ai/artifact/EKvx7iz4u77Ji49DCYNdHr">Ver o app</a></p></footer>
+<section class="b sun" id="nota"><div class="no"><div class="n" aria-hidden="true">9,0</div><div><span class="tag">Bar Exemplo, fictício</span><h2>Como a nota aparece</h2><div id="crs"></div></div></div></section>
+<footer class="b red pe"><p>O Vingou está em teste. Estas casas ainda não são parceiras: os dados são públicos e servem de exemplo.</p><p>É o dono e algo está errado, ou quer sair da lista? Fale com quem mostrou esta página.</p><p id="fontes"></p><details><summary>Créditos das fotos</summary><p id="cred"></p></details><p><a href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf">Página para donos</a> &nbsp; <a href="https://claude.ai/artifact/EKvx7iz4u77Ji49DCYNdHr">Ver o app</a></p></footer>
 <script>
 {
-{{DES}}
 const BARES={{BARES}};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const REG=['Pinheiros','Vila Madalena','Berrini e Brooklin'],COR={boteco:'#ffc935',samba:'#a9d9ef',vinho:'#f0a9a0',coquetel:'#ffc935',vinil:'#a9d9ef',show:'#ffc935'};
-let reg='',atual=null,S={},foto='',vez=0;
-$('#total').textContent=BARES.length;
-const lista=()=>{$('#fil').innerHTML=['',...REG].map((r,i)=>`<button type="button" id="r${i}" data-r="${r}" aria-pressed="${r===reg}">${r||'Todos'}</button>`).join('');
- $('#regs').innerHTML=REG.filter(r=>!reg||r===reg).map(r=>`<h2>${r}</h2><ul>${BARES.filter(b=>b.regiao===r).map(b=>`<li><a href="#${b.id}"><b>${esc(b.nome)}</b><span class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))}. ${esc(b.endereco)}</span></a></li>`).join('')}</ul>`).join('')};
-$('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(b){reg=b.dataset.r;const id=b.id;lista();$('#'+id).focus()}});
+const REG=['Pinheiros','Vila Madalena','Berrini e Brooklin'],TIPO=['Drinques','Vinho','Cerveja','Boteco','Comida','Música ao vivo'],EXF={"autor": "Steve Mays", "url": "https://www.flickr.com/photos/smays/18272265212"};
+let reg='',tipo='',q='',atual=null,S={},foto='',vez=0;
+const maius=t=>t[0].toUpperCase()+t.slice(1),limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('#reg').innerHTML='<option value="">Todas as regiões</option>'+REG.map(r=>`<option>${r}</option>`).join('');
+$('#crs').innerHTML=[['Vibe','9,2'],['Atendimento','8,8'],['Preço justo','8,5'],['Som e espaço','9,2'],['Segurança e respeito','9,4']].map(([c,n])=>`<div class="cr"><span>${c}</span><b>${n}</b><i style="--w:${n.replace(',','.')*10}%"></i></div>`).join('');
+$('#cred').innerHTML='Todas do Flickr, com licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cortadas e reduzidas: '+[...BARES,{nome:'Bar Exemplo',foto:EXF}].map(b=>`${esc(b.nome)}, <a href="${esc(b.foto.url)}">${esc(b.foto.autor)}</a>`).join('; ')+'.';
+const cartao=b=>`<li><a href="#${b.id}"><img src="fotos/${b.id}.jpg" alt="" width="800" height="600" loading="lazy"><h2>${esc(b.nome)}</h2><p class="soft">${esc(maius(b.tipo))} · ${esc(b.bairro)}</p><p class="nn">Ainda sem nota</p></a></li>`;
+const EXC='<li><a href="#nota"><img src="fotos/exemplo.jpg" alt="" width="800" height="600"><h2>Bar Exemplo</h2><p class="soft">Boteco · Pinheiros</p><p class="nn"><b>9,0</b><span class="tag">Fictício</span></p></a></li>';
+const FALTA='<li><a href="https://claude.ai/artifact/5v8cGg9mvLeaAUZGfCeoDf" target="_blank" rel="noopener"><span class="add">{{V}}</span><h2>Falta o seu?</h2><p class="soft">Monte o perfil da sua casa</p></a></li>';
+const lista=()=>{const f=reg||tipo||q.trim(),ps=limpo(q).trim().split(/\s+/),L=BARES.filter(b=>(!reg||b.regiao===reg)&&(!tipo||b.cat===tipo)&&ps.every(p=>limpo([b.nome,b.tipo,b.cat,b.endereco,b.bairro,b.conhecido_por].join(' ')).includes(p)));
+ $('#reg').value=reg;$('#fil').innerHTML=['',...TIPO].map((t,i)=>`<button type="button" id="t${i}" data-t="${t}" aria-pressed="${t===tipo}">${t||'Todos'}</button>`).join('');
+ $('#qt').textContent=L.length?L.length+(L.length===1?' bar':' bares'):'Nada com essa combinação';$('#limpa').hidden=!f;$('#peq').hidden=!L.length;
+ $('#gr').innerHTML=(f?'':EXC)+L.map(cartao).join('')+(f?'':FALTA)};
+$('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const x=$('#fil').scrollLeft;tipo=b.dataset.t;const id=b.id;lista();$('#fil').scrollLeft=x;$('#'+id).focus({preventScroll:true})}});
+$('#reg').addEventListener('change',e=>{reg=e.target.value;lista()});$('#q').addEventListener('input',e=>{q=e.target.value;lista()});
+$('#limpa').addEventListener('click',()=>{reg=tipo=q=$('#q').value='';lista();$('#q').focus()});
 const hBr=h=>h?+h.slice(0,2)+'h'+(h.slice(3)==='00'?'':h.slice(3)):'';
 const ficha=()=>{const b=atual,d=S[b.id]||{},n=[d.atr,hBr(d.hora),d.ent&&'entrada '+d.ent.replace(/^R\$ /,'R$\u00a0')].filter(Boolean).join(', ');
- $('#ficha').innerHTML=`<div class="foto" style="background:${COR[b.g]||'#ffc935'}">${foto?`<img src="${foto}" alt="Sua foto">`:DES[b.g]+'<span>Sua foto aqui</span>'}</div><div class="t"><span class="tag">Prévia, não publicada</span><div><h3>${esc(b.nome)}</h3><p class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))} · ${esc(b.bairro)}</p></div><p class="sem">Ainda sem nota</p><p>${esc(b.conhecido_por)}</p>${n?`<p>Hoje: <b>${esc(n)}</b></p>`:''}<p class="soft">${esc(b.endereco)}</p><div class="eu" aria-hidden="true">Eu vou</div></div>`};
+ $('#ficha').innerHTML=`<div class="foto">${foto?`<img src="${foto}" alt="Sua foto">`:`<img src="fotos/${b.id}.jpg" alt=""><span>Foto ilustrativa</span>`}</div><div class="t"><span class="tag">Prévia, não publicada</span><div><h3>${esc(b.nome)}</h3><p class="soft">${esc(b.tipo[0].toUpperCase()+b.tipo.slice(1))} · ${esc(b.bairro)}</p></div><p class="sem">Ainda sem nota</p><p>${esc(b.conhecido_por)}</p>${n?`<p>Hoje: <b>${esc(n)}</b></p>`:''}<p class="soft">${esc(b.endereco)}</p><div class="eu" aria-hidden="true">Eu vou</div></div>`};
 const semFoto=()=>{vez++;if(foto)URL.revokeObjectURL(foto);foto='';$('#ft').textContent='Escolher foto';$('#ferro').textContent=''};
 const abre=foco=>{const b=BARES.find(x=>'#'+x.id===location.hash);
  if(b!==atual)semFoto();
  $('#lista').hidden=!!b;$('#bar').hidden=!b;atual=b||null;$('#cop').textContent='';$('#recado').hidden=true;
  $('#fontes').innerHTML=b?'Fontes desta ficha: '+b.fontes.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(new URL(f.url).hostname.replace(/^www\./,''))}</a>`).filter((x,i,a)=>a.indexOf(x)===i).join(', ')+`. Pesquisa de ${esc(b.conferido)}, a confirmar com a casa.`:'';
  if(b){$('#nome').textContent=b.nome;$('#conv').textContent=b.regiao===REG[2]?'O primeiro teste é em fevereiro, em Pinheiros e na Vila Madalena. Conte se quer ver sua região na próxima rodada.':'Começa em fevereiro, com 10 casas em Pinheiros e na Vila Madalena. Entrar é de graça.';$('#sub').textContent=b.endereco+', '+b.bairro;const d=S[b.id]||{};for(const k of['atr','hora','ent'])$('#'+k).value=d[k]||'';ficha()}
- if(foco){scrollTo(0,0);if(b)$('#nome').focus({preventScroll:true})}};
-addEventListener('hashchange',()=>abre(true));
+ if(foco&&location.hash==='#nota')$('#nota').scrollIntoView();else if(foco){scrollTo(0,b?0:volta);if(b)$('#nome').focus({preventScroll:true})}};
+let volta=0;$('#gr').addEventListener('click',()=>{volta=scrollY});addEventListener('hashchange',()=>abre(true));
 $('#f').addEventListener('submit',e=>e.preventDefault());
 $('#f').addEventListener('input',e=>{if(e.target.id==='foto')return;S[atual.id]={atr:$('#atr').value.trim(),hora:$('#hora').value,ent:$('#ent').value.trim()};ficha();$('#recado').hidden=true;$('#cop').textContent=''});
 $('#foto').addEventListener('change',async e=>{const a=e.target.files[0];e.target.value='';if(!a)return;const n=++vez,u=URL.createObjectURL(a);$('#ferro').textContent='';
@@ -100,8 +115,8 @@ $('#foto').addEventListener('change',async e=>{const a=e.target.files[0];e.targe
 $('#copiar').addEventListener('click',async()=>{const d=S[atual.id]||{},t=$('#recado');t.value=['Quero conversar sobre o teste do Vingou.','Casa: '+atual.nome,'Endereço: '+atual.endereco+', '+atual.bairro,...(d.atr?['Noite: '+[d.atr,hBr(d.hora),d.ent&&'entrada '+d.ent].filter(Boolean).join(', ')]:[]),'Meu nome e telefone: '].join('\n');
  try{await navigator.clipboard.writeText(t.value);t.hidden=true;$('#cop').textContent='Copiado. Agora é só colar e mandar para a gente.'}catch(e){t.hidden=false;t.focus();t.select();$('#cop').textContent='Copie o texto abaixo.'}});
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,reg}));
-const comeca=d=>{if(d?.S&&typeof d.S==='object')S=d.S;if(REG.includes(d?.reg))reg=d.reg;lista();abre(false)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,reg,tipo,q}));
+const comeca=d=>{if(d?.S&&typeof d.S==='object')S=d.S;if(REG.includes(d?.reg))reg=d.reg;if(TIPO.includes(d?.tipo))tipo=d.tipo;if(typeof d?.q==='string')q=$('#q').value=d.q;lista();abre(false)};
 hot?.ready?hot.ready(comeca):comeca(hot?.data);
 }
 </script>
