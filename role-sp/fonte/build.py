@@ -113,7 +113,9 @@ if __name__ == '__main__':
     # a página dos donos usa os mesmos ícones do app
     v['DES'] = v['JS'][v['JS'].index('const D='):v['JS'].index('const IC=')]
     for i in '12': v['TELA'+i] = 'data:image/webp;base64,'+b64((F/f'telas/tela{i}.webp').read_bytes()) if (F/f'telas/tela{i}.webp').exists() else ''
-    for src, out in (('app.html', 'prototipo'), ('proposta.html', 'proposta'), ('donos.html', 'donos')):
+    bs = [b for b in json.loads((R/'dados/bares.json').read_text())]
+    v['BARES'] = '[\n'+',\n'.join(map(seguro, bs))+'\n]'
+    for src, out in (('app.html', 'prototipo'), ('proposta.html', 'proposta'), ('donos.html', 'donos'), ('bares.html', 'bares')):
         if not (F/src).exists(): continue
         h = le(src)
         for k, x in v.items(): h = h.replace('{{'+k+'}}', x)

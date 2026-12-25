@@ -58,3 +58,4 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 36. **Vozes novas, gratuitas:** VoxCPM2 (licença Apache 2.0). Narrador e Duda são as opções 1 e 4 do teste; as outras falas foram gravadas a partir delas. Vozes criadas por descrição, sem imitar ninguém. Continuar avisando "vozes sintéticas".
 37. **Vídeos de história em 3D liso e brilhante** (pedido dos sócios). Bonecos de vinil, movimento contínuo, cores vivas. Stop motion, papel recortado e acabamento fosco foram testados e recusados.
 38. **Letra cheia, sem desgaste** (pedido dos sócios). Saiu a falha de tinta de posts, capas, modelos, adesivo e títulos dos vídeos. Entrega também em pasta no Google Drive.
+39. **30 bares reais para visita** (pedido dos sócios): 10 em Pinheiros, 10 na Vila Madalena, 10 em Berrini e Brooklin. Página `bares/`: sem nota, sem dizer que são parceiros, com fonte e "prévia, não publicada". O que confirmar antes de cada visita está em `pesquisa/bares.md`.
