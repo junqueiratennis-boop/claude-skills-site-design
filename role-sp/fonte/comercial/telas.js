@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),R='/home/user/claude-skills-site-design/role-sp/';const au=new Set(['Steve Mays','Rodrigo Paoletti','Mark Hillary']);const B=JSON.parse(fs.readFileSync(R+'dados/bares.json'));
+for(const q of['tarde','noite','madrugada']){const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});await p.goto('file://'+R+'site/index.html');await p.waitForTimeout(500);await p.click('#q-'+q);await p.mouse.move(0,0);await p.evaluate(()=>{document.activeElement.blur();document.querySelector('#tela').scrollTop=0});await p.waitForTimeout(700);
+await p.screenshot({path:`tela-${q}.png`});const v=await p.evaluate(()=>[...document.querySelectorAll('ul.l img')].filter(i=>i.getBoundingClientRect().top<844).map(i=>i.src.split('/').pop()));
+for(const s of v){const x=B.find(y=>JSON.stringify(y).includes(s.replace('.jpg','')));if(x)au.add(x.foto.autor)}console.log(q,v.join())}
+fs.writeFileSync('aut.json',JSON.stringify([...au]));console.log([...au].join(', '));await b.close()})()

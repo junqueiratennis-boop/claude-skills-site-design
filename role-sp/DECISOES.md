@@ -68,3 +68,4 @@ Todas podem ser mudadas pelos sócios. Números marcados com (H) são hipóteses
 46. **Um site só** (pedido dos sócios): `site/`, feito de `fonte/site.*`, junta o app proposto com os 30 bares reais e a área do dono. Saem os 40 lugares antigos, a cidade desenhada e os filtros sem dado real (vibe, com quem, grátis). `prototipo/`, `bares/` e `donos/` ficam só como histórico.
 47. **Proposta mantida** e ligada ao site único, com telas novas e os 30 bares. As páginas antigas do protótipo e do dono saem da conta; o código fica no histórico.
 48. **Vídeo 4 regravado** com o site único: foto de SP no topo, noite na Rua Augusta, story pronto e a avaliação. Voz e trilha iguais.
+49. **Vídeo 5, comercial:** 25 s, vertical, no estilo das duas referências enviadas (frases que se montam, objetos 3D, blocos de cor). Cenas em three.js, trilha original, voz aprovada. Nota só no Bar Exemplo, com aviso de fictício.
