@@ -115,7 +115,13 @@ if __name__ == '__main__':
     for i in '12': v['TELA'+i] = 'data:image/webp;base64,'+b64((F/f'telas/tela{i}.webp').read_bytes()) if (F/f'telas/tela{i}.webp').exists() else ''
     bs = [b for b in json.loads((R/'dados/bares.json').read_text())]
     v['BARES'] = '[\n'+',\n'.join(map(seguro, bs))+'\n]'
-    for src, out in (('app.html', 'prototipo'), ('proposta.html', 'proposta'), ('donos.html', 'donos'), ('bares.html', 'bares')):
+    # site único: o app com os 30 bares reais
+    PT = dict(manha='manhã', tarde='tarde', noite='noite', madrugada='madrugada')
+    site = [dict(id=b['id'], nome=b['nome'], tipo=b['tipo'], g=b['g'], cat=b['cat'], bairro=b['bairro'], regiao=b['regiao'], endereco=b['endereco'], horario=b['horario'],
+        periodos=[PT[x] for x in b['per']], descricao=b['conhecido_por'], conferido=b['conferido'], fontes=[f['url'] for f in b['fontes']], foto=dict(src=f"fotos/{b['id']}.jpg", **b['foto'])) for b in bs]
+    v['SCSS'] = le('site.css'); v['SJS'] = le('site.js').replace('{{DATA}}', '[\n'+',\n'.join(map(seguro, site))+'\n]')
+    v = {k: v[k] for k in ('SCSS', 'SJS', *[k for k in v if k not in ('SCSS', 'SJS')])}
+    for src, out in (('site.html', 'site'), ('app.html', 'prototipo'), ('proposta.html', 'proposta'), ('donos.html', 'donos'), ('bares.html', 'bares')):
         if not (F/src).exists(): continue
         h = le(src)
         for k, x in v.items(): h = h.replace('{{'+k+'}}', x)
